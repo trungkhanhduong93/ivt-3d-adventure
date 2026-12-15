@@ -1,4 +1,4 @@
-# Cổng nối `window.IVTX` (bản 1, chốt 15/12/2026)
+# Cổng nối `window.IVTX` (bản 2, chốt 15/12/2026)
 
 Game gốc nằm trong `public/assets/index.js` (bản gộp, tên biến đã nén). Phần mở rộng nằm ở `public/ext/`, nạp bằng
 `<script type="module" src="/ext/main.js">` sau bundle trong `index.html`. Phần mở rộng chỉ chạm game qua `window.IVTX`.
@@ -8,26 +8,43 @@ Không ai import three.js từ npm: dùng `IVTX.THREE` để mọi vật thể c
 
 ```js
 window.IVTX = {
-  version: 1,
+  version: 1,                // giữ 1 để tương thích bộ kiểm cũ
   ready(cb),                 // gọi cb(IVTX) một lần khi scene, camera, player đã dựng; gọi muộn vẫn chạy cb ngay
-  THREE: { Group, Mesh, BoxGeometry, CylinderGeometry, SphereGeometry, PlaneGeometry, ConeGeometry,
-           MeshStandardMaterial, MeshBasicMaterial, Color, Vector3, CanvasTexture, Sprite, SpriteMaterial },
+  THREE: { ... },            // 30 lớp/hằng có trong bundle (xem danh sách dưới)
   scene, camera, player,     // Object3D thật của game; player.position là vị trí nhân vật
   addLand({ id, minX, maxX, minZ, maxZ, y }),   // vùng đất đi được thêm vào; nhân vật không rơi, không bị chặn ở đó
   addStation({ id, land, label, x, z, object3d, radius, onInteract }), // trạm bấm được: nhãn nổi, gợi ý phím E/nút tay,
                              // radius mặc định 3; onInteract() chạy khi người chơi tương tác trong bán kính
   removeStation(id),
   setStationDone(id, done),  // đổi nhãn trạm sang dạng đã xong
+  addObstacle({ x, z, radius }), // đăng ký vật cản tròn vào this.obstacles (chặn cả đi phím và navigateToPoint), trả id
+  removeObstacle(id),        // gỡ đúng vật cản theo id trả từ addObstacle
   openQuestion(q, onDone),   // q = { id, tag, title, prompt, options: [{ text, correct }], hint, explanation }
                              // hiện bằng hộp Ticket sẵn có (phím 1-4), onDone({ id, correct }) sau khi người chơi đóng hộp
   onTick(fn),                // fn(dt giây) mỗi khung hình
   onLand(fn),                // fn(landId) khi nhân vật bước sang vùng khác; vùng gốc tên "west", "east", "tower", "bridge"
   teleport(x, z),
   pause(on),                 // dừng, chạy lại điều khiển nhân vật (dùng khi mở màn hình phủ)
+  setCameraOverride(fn|null),// fn(dt, camera) thay camera bám và khoá di chuyển; null trả camera về bám mượt 0,6 giây (không đổi pause)
+  getSky(),                  // trả { top, horizon, fog, light } (hex và hệ số cường độ đèn mặt trời)
+  setSky(p, giay = 2),       // chuyển dần sang { top, horizon, fog, light } trong giay giây
+  perf(),                    // trả chế độ máy hiện tại ("smooth" | "high" | "ultra") đọc từ localStorage "ivt_perf_mode"
+  info(),                    // trả { calls, triangles, geometries, textures } từ renderer.info
   toast(text),
   save: { get(), set(obj) }, // localStorage "ivtx_save_v1", JSON; không đụng khoá cũ "aigame3d_multiplication_save"
 };
 ```
+
+Sự kiện trên `document`:
+- `ivtx:perf`: phát khi người chơi đổi chế độ máy trong Cài đặt, `detail = { mode }`.
+
+## `IVTX.THREE`
+
+### Lớp có trong bundle (30)
+`Group`, `Mesh`, `BoxGeometry`, `CylinderGeometry`, `SphereGeometry`, `PlaneGeometry`, `ConeGeometry`, `MeshStandardMaterial`, `MeshBasicMaterial`, `Color`, `Vector3`, `CanvasTexture`, `Sprite`, `SpriteMaterial`, `InstancedMesh`, `Object3D`, `Matrix4`, `Quaternion`, `Euler`, `Vector2`, `BufferGeometry`, `BufferAttribute`, `Float32BufferAttribute`, `ShaderMaterial`, `IcosahedronGeometry`, `DodecahedronGeometry`, `OctahedronGeometry`, `AdditiveBlending`, `DoubleSide`, `MathUtils`.
+
+### Không có
+`Points`, `PointsMaterial`, `PointLight`, `TorusGeometry`, `CircleGeometry`, `RingGeometry`, `LatheGeometry`, `TubeGeometry`, `CatmullRomCurve3`, `CapsuleGeometry`, `MeshLambertMaterial`.
 
 ## Dữ liệu
 

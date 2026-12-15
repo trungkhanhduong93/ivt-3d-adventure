@@ -3836,16 +3836,16 @@ void main() {
     const _targetPr = (_savedPerf === "high" ? Math.min(devicePixelRatio || 1, 1.25) : (_savedPerf === "ultra" ? 0.9 : 1.0));
     this.renderer.setPixelRatio(_targetPr);
     this.renderer.shadowMap.enabled=(_savedPerf!=="ultra");
-    this.renderer.shadowMap.type=io;this.renderer.outputColorSpace=Ut,this.renderer.toneMapping=xl,this.renderer.toneMappingExposure=1.12,this.renderer.setClearColor(Cs),this.scene.fog=new Na(Cs,150,560),this.scene.add(new Qh(15924223,6059612,2.6)),this.sun=new nu(16773321,3.2),this.sun.castShadow=!0;const t=1024;this.sun.shadow.mapSize.set(t,t);if(_savedPerf==="ultra")this.sun.castShadow=!1;this.sun.shadow.normalBias=.045,this.sun.shadow.bias=-3e-4,this.scene.add(this.sun,this.sun.target),this.sky=this.createSky(),this.scene.add(this.sky),this.terrain(),this.village(),this.garden(),this.mathMeadow(),this.forest(),this.city(),this.tower(),this.westBank(),this.createPlayer(),this.createMilo(),this.createBridge(),this.scatter(),this.decorate(),this.createWorkstations(),this.scene.add(this.player,this.milo,this.bridge),this.mergeStatic(),this.player.position.set(-6,0,6),this.milo.position.set(-3,0,1.5),this.obstacles.push({x:-3,z:1.5,radius:.85}),this.observer=new ResizeObserver(()=>this.resize()),this.observer.observe(e.parentElement),this.resize();let n={x:0,y:0,btn:0,moved:!1,id:-1};e.addEventListener("contextmenu",r=>r.preventDefault());window.addEventListener("contextmenu",r=>{if(r.target.closest("#world,.game-shell,canvas"))r.preventDefault()});e.addEventListener("pointerdown",r=>{!this.active||this.paused||(n={x:r.clientX,y:r.clientY,btn:r.button,moved:!1,id:r.pointerId},e.setPointerCapture(r.pointerId))}),e.addEventListener("pointermove",r=>{if(n.id!==r.pointerId||!this.active||this.paused||_touchDist0>0)return;const s=r.clientX-n.x,a=r.clientY-n.y;Math.abs(s)+Math.abs(a)>2&&(n.moved=!0),this.yaw-=s*.006,this.pitch=fr.clamp(this.pitch+a*.003,.5,1.35),n.x=r.clientX,n.y=r.clientY}),e.addEventListener("pointerup",r=>{n.id===r.pointerId&&(!n.moved&&!this.paused&&r.button!==2&&this.moveToScreen(r.clientX,r.clientY),n.id=-1)}),e.addEventListener("pointercancel",()=>{n.id=-1}),e.addEventListener("wheel",r=>{if(!this.active||this.paused)return;r.preventDefault();const dw=Math.sign(r.deltaY)*Math.min(Math.abs(r.deltaY),70)*0.03;this.zoom(dw)},{passive:!1});
+    this.renderer.shadowMap.type=io;this.renderer.outputColorSpace=Ut,this.renderer.toneMapping=xl,this.renderer.toneMappingExposure=1.12,this.renderer.setClearColor(Cs),this.scene.fog=new Na(Cs,150,560),this.scene.add(new Qh(15924223,6059612,2.6)),this.sun=new nu(16773321,3.2),this.sun.castShadow=!0;const t=1024;this.sun.shadow.mapSize.set(t,t);if(_savedPerf==="ultra")this.sun.castShadow=!1;this.sun.shadow.normalBias=.045,this.sun.shadow.bias=-3e-4,this.scene.add(this.sun,this.sun.target),this.sky=this.createSky(),this.scene.add(this.sky),this.terrain(),this.village(),this.garden(),this.mathMeadow(),this.forest(),this.city(),this.tower(),this.westBank(),this.createPlayer(),this.createMilo(),this.createBridge(),this.scatter(),this.decorate(),this.createWorkstations(),this.scene.add(this.player,this.milo,this.bridge),this.mergeStatic(),this.player.position.set(-6,0,6),this.milo.position.set(-3,0,1.5),this.obstacles.push({x:-3,z:1.5,radius:.85}),this.observer=new ResizeObserver(()=>this.resize()),this.observer.observe(e.parentElement),this.resize();let n={x:0,y:0,btn:0,moved:!1,id:-1};e.addEventListener("contextmenu",r=>r.preventDefault());window.addEventListener("contextmenu",r=>{if(r.target.closest("#world,.game-shell,canvas"))r.preventDefault()});e.addEventListener("pointerdown",r=>{!this.active||this.paused||this._camOverride||(n={x:r.clientX,y:r.clientY,btn:r.button,moved:!1,id:r.pointerId},e.setPointerCapture(r.pointerId))}),e.addEventListener("pointermove",r=>{if(n.id!==r.pointerId||!this.active||this.paused||this._camOverride||_touchDist0>0)return;const s=r.clientX-n.x,a=r.clientY-n.y;Math.abs(s)+Math.abs(a)>2&&(n.moved=!0),this.yaw-=s*.006,this.pitch=fr.clamp(this.pitch+a*.003,.5,1.35),n.x=r.clientX,n.y=r.clientY}),e.addEventListener("pointerup",r=>{n.id===r.pointerId&&(!n.moved&&!this.paused&&!this._camOverride&&r.button!==2&&this.moveToScreen(r.clientX,r.clientY),n.id=-1)}),e.addEventListener("pointercancel",()=>{n.id=-1}),e.addEventListener("wheel",r=>{if(!this.active||this.paused||this._camOverride)return;r.preventDefault();const dw=Math.sign(r.deltaY)*Math.min(Math.abs(r.deltaY),70)*0.03;this.zoom(dw)},{passive:!1});
 let _touchDist0=0;
 e.addEventListener("touchstart",r=>{
-  if(!this.active||this.paused)return;
+  if(!this.active||this.paused||this._camOverride)return;
   if(r.touches&&r.touches.length===2){
     _touchDist0=Math.hypot(r.touches[0].clientX-r.touches[1].clientX,r.touches[0].clientY-r.touches[1].clientY);
   }
 },{passive:!0});
 e.addEventListener("touchmove",r=>{
-  if(!this.active||this.paused)return;
+  if(!this.active||this.paused||this._camOverride)return;
   if(r.touches&&r.touches.length===2&&_touchDist0>0){
     const d=Math.hypot(r.touches[0].clientX-r.touches[1].clientX,r.touches[0].clientY-r.touches[1].clientY);
     const delta=d-_touchDist0;
@@ -3859,7 +3859,7 @@ e.addEventListener("touchend",r=>{
   if(!r.touches||r.touches.length<2){
     _touchDist0=0;
   }
-},{passive:!0}),this.animate();this._initIVTX()}canvas;renderer;scene=new Wh;camera=new Wt(48,1,.5,1600);player=new ut;milo=new ut;bridge=new ut;goal=new F(16,0,0);keys=new Set;materials=new Map;obstacles=[];sparks=[];floaters=[];clouds=[];ripples=[];windmill=new ut;sun;sky;legs=[];shirt;hair;ponytail;clock=new ru;target=new F(8,0,0);wanted=new F;destination;jumpVelocity=0;yaw=.57;pitch=.95;distance=42;viewPitch=.85;viewDistance=130;shadowSize=0;viewShift=0;bridgeCount=0;time=0;observer;frame=0;lowPower;active=!1;paused=!1;joystick={x:0,y:0};onFrame;onJump;onSceneClick;_extraLands=[];_extStations=new Map;_tickListeners=new Set;_landListeners=new Set;_lastLand="west";_terrainMesh=null;material(e){let t=this.materials.get(e);return t||(t=new Ss({color:e,roughness:.9,metalness:0}),this.materials.set(e,t)),t}mesh(e,t,n,r,s,a){const o=new St(t,this.material(n));return o.position.set(r,s,a),o.castShadow=!0,o.receiveShadow=!0,e.add(o),o}box(e,t,n,r,s,a,o,l){return this.mesh(e,new Ni(s,a,o),l,t,n,r)}sphere(e,t,n,r,s,a){return this.mesh(e,new Yi(s,1),a,t,n,r)}cylinder(e,t,n,r,s,a,o,l,c=8){return this.mesh(e,new tr(s,a,o,c),l,t,n,r)}block(e,t,n,r){this.obstacles.push({x:e.position.x+t,z:e.position.z+n,radius:r})}regionGroup(e){const t=Ps(e),n=new ut;return n.position.set(t.center[0],0,t.center[1]),this.scene.add(n),n}sign(e,t,n,r,s,a,o="#fffbea",l="#194f42",c=0){
+},{passive:!0}),this.animate();this._initIVTX()}canvas;renderer;scene=new Wh;camera=new Wt(48,1,.5,1600);player=new ut;milo=new ut;bridge=new ut;goal=new F(16,0,0);keys=new Set;materials=new Map;obstacles=[];sparks=[];floaters=[];clouds=[];ripples=[];windmill=new ut;sun;sky;legs=[];shirt;hair;ponytail;clock=new ru;target=new F(8,0,0);wanted=new F;destination;jumpVelocity=0;yaw=.57;pitch=.95;distance=42;viewPitch=.85;viewDistance=130;shadowSize=0;viewShift=0;bridgeCount=0;time=0;observer;frame=0;lowPower;active=!1;paused=!1;joystick={x:0,y:0};onFrame;onJump;onSceneClick;_extraLands=[];_extStations=new Map;_tickListeners=new Set;_landListeners=new Set;_lastLand="west";_terrainMesh=null;_obsSeq=0;_camOverride=null;_camReturn=null;_camGoalPos=new F;_camGoalQuat=new rr;_skyBaseSun=3.2;_skyLight=1;_skyAnim=null;material(e){let t=this.materials.get(e);return t||(t=new Ss({color:e,roughness:.9,metalness:0}),this.materials.set(e,t)),t}mesh(e,t,n,r,s,a){const o=new St(t,this.material(n));return o.position.set(r,s,a),o.castShadow=!0,o.receiveShadow=!0,e.add(o),o}box(e,t,n,r,s,a,o,l){return this.mesh(e,new Ni(s,a,o),l,t,n,r)}sphere(e,t,n,r,s,a){return this.mesh(e,new Yi(s,1),a,t,n,r)}cylinder(e,t,n,r,s,a,o,l,c=8){return this.mesh(e,new tr(s,a,o,c),l,t,n,r)}block(e,t,n,r){this.obstacles.push({x:e.position.x+t,z:e.position.z+n,radius:r})}regionGroup(e){const t=Ps(e),n=new ut;return n.position.set(t.center[0],0,t.center[1]),this.scene.add(n),n}sign(e,t,n,r,s,a,o="#fffbea",l="#194f42",c=0){
   const u=document.createElement("canvas");
   u.width=512,u.height=256;
   const h=u.getContext("2d");
@@ -3905,12 +3905,13 @@ e.addEventListener("touchend",r=>{
   _sg.setAttribute("uv",new FloatAttr([0,0,1,0,1,1,0,1],2));
   _sg.setIndex([0,1,2,0,2,3]);
   class Sprite extends Object3D{constructor(m){super();this.isSprite=!0;this.type="Sprite";this.geometry=_sg;this.material=m||new SpriteMaterial;this.center=new Vector2(.5,.5)}}
+  eng._skyBaseSun=eng.sun.intensity||3.2;
   const prevQ=Array.isArray(window.IVTX?._q)?window.IVTX._q:[];
   let isReady=!1;
   const api={
     version:1,
     ready(cb){if(typeof cb!="function")return;isReady?cb(api):prevQ.push(cb)},
-    THREE:{Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,PlaneGeometry,ConeGeometry,MeshStandardMaterial,MeshBasicMaterial,Color,Vector3,CanvasTexture,Sprite,SpriteMaterial},
+    THREE:{Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,PlaneGeometry,ConeGeometry,MeshStandardMaterial,MeshBasicMaterial,Color,Vector3,CanvasTexture,Sprite,SpriteMaterial,InstancedMesh:En,Object3D:Mt,Matrix4:rt,Quaternion:rr,Euler:on,Vector2:We,BufferGeometry:Jt,BufferAttribute:kt,Float32BufferAttribute:wt,ShaderMaterial:gn,IcosahedronGeometry:Yi,DodecahedronGeometry:Oa,OctahedronGeometry:Ba,AdditiveBlending:ro,DoubleSide:tn,MathUtils:fr},
     scene:eng.scene,camera:eng.camera,player:eng.player,
     addLand(l){
       if(!l||!l.id)return;
@@ -3948,7 +3949,7 @@ e.addEventListener("touchend",r=>{
         el.setAttribute("aria-label",st.label);
         el.innerHTML=`<span class="milo-dot station-dot" style="background:#0284c7">!</span><strong>${st.label}</strong>`;
         el.onclick=()=>{
-          if(!eng.active||eng.paused)return;
+          if(!eng.active||eng.paused||eng._camOverride)return;
           const p=eng.player.position;
           if(Math.hypot(p.x-st.x,p.z-st.z)<=st.radius){st.onInteract?.()}
           else{eng.onArrival=()=>{Math.hypot(eng.player.position.x-st.x,eng.player.position.z-st.z)<=st.radius+.5&&st.onInteract?.()};eng.navigateToPoint(new Vector3(st.x,landY,st.z))}
@@ -3980,6 +3981,64 @@ e.addEventListener("touchend",r=>{
       if(eng.active){const nws=eng.nearWorkstation();if(nws?._ext)window._currentStation={_ext:nws._ext,type:nws.type,name:nws.name,hint:nws.hint,subs:[]}}
     },
     pause(on){eng.paused=!!on;if(eng.paused)eng.clearInput(!0)},
+    addObstacle(o){
+      if(!o||typeof o!=="object")return null;
+      const x=+o.x,z=+o.z,radius=+o.radius;
+      if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radius)||radius<=0)return null;
+      const id="obs_"+(++eng._obsSeq);
+      eng.obstacles.push({id,x,z,radius});
+      return id;
+    },
+    removeObstacle(id){
+      if(!id)return!1;
+      const idx=eng.obstacles.findIndex(o=>o.id===id);
+      if(idx<0)return!1;
+      eng.obstacles.splice(idx,1);
+      return!0;
+    },
+    setCameraOverride(fn){
+      if(typeof fn==="function"){
+        eng._camReturn=null;
+        eng._camOverride=fn;
+        eng.clearInput(!0);
+      }else if(eng._camOverride){
+        eng._camReturn={t:0,dur:.6,fromPos:eng.camera.position.clone(),fromQuat:eng.camera.quaternion.clone()};
+        eng._camOverride=null;
+      }
+    },
+    getSky(){
+      const u=eng.sky.material.uniforms;
+      return{
+        top:"#"+u.top.value.getHexString(),
+        horizon:"#"+u.horizon.value.getHexString(),
+        fog:"#"+eng.scene.fog.color.getHexString(),
+        light:eng._skyLight
+      };
+    },
+    setSky(p,giay=2){
+      if(!p||typeof p!=="object")return;
+      const u=eng.sky.material.uniforms;
+      const dur=giay==null?2:Math.max(0,+giay||0);
+      const fromTop=u.top.value.clone(),fromHor=u.horizon.value.clone(),fromFog=eng.scene.fog.color.clone(),fromLight=eng._skyLight;
+      const toTop=p.top!=null?new Color(p.top):fromTop.clone();
+      const toHor=p.horizon!=null?new Color(p.horizon):fromHor.clone();
+      const toFog=p.fog!=null?new Color(p.fog):fromFog.clone();
+      const toLight=(typeof p.light==="number"&&Number.isFinite(p.light))?p.light:fromLight;
+      if(dur<=0){
+        u.top.value.copy(toTop);u.horizon.value.copy(toHor);eng.scene.fog.color.copy(toFog);
+        eng.renderer.setClearColor(toFog);eng._skyLight=toLight;eng.sun.intensity=eng._skyBaseSun*toLight;
+        eng._skyAnim=null;
+      }else{
+        eng._skyAnim={t:0,dur,fromTop,fromHor,fromFog,fromLight,toTop,toHor,toFog,toLight};
+      }
+    },
+    perf(){
+      try{return localStorage.getItem("ivt_perf_mode")||window._perfMode||"smooth"}catch{return window._perfMode||"smooth"}
+    },
+    info(){
+      const i=eng.renderer.info;
+      return{calls:i.render.calls,triangles:i.render.triangles,geometries:i.memory.geometries,textures:i.memory.textures};
+    },
     toast(text){In(text)},
     save:{
       get(){try{const r=localStorage.getItem("ivtx_save_v1");return r?JSON.parse(r):null}catch{return null}},
@@ -3988,7 +4047,7 @@ e.addEventListener("touchend",r=>{
   };
   window.IVTX=api;
   queueMicrotask(()=>{isReady=!0;while(prevQ.length)prevQ.shift()(api)});
-}floorHeight(){const ex=this._extraLandAt(this.player.position.x,this.player.position.z);if(ex)return ex.y;return this.bridgeCount===yt&&this.player.position.x>=4&&this.player.position.x<=10&&Math.abs(this.player.position.z)<1.4?.36:0}jump(){this.active&&!this.paused&&this.player.position.y<=this.floorHeight()+.01&&(this.jumpVelocity=6.5,this.onJump?.())}zoom(e){this.distance=fr.clamp(this.distance+e,15,145)}clearInput(forceAll=false){
+}floorHeight(){const ex=this._extraLandAt(this.player.position.x,this.player.position.z);if(ex)return ex.y;return this.bridgeCount===yt&&this.player.position.x>=4&&this.player.position.x<=10&&Math.abs(this.player.position.z)<1.4?.36:0}jump(){this.active&&!this.paused&&!this._camOverride&&this.player.position.y<=this.floorHeight()+.01&&(this.jumpVelocity=6.5,this.onJump?.())}zoom(e){this.distance=fr.clamp(this.distance+e,15,145)}clearInput(forceAll=false){
     this.keys.clear();
     this.joystick={x:0,y:0};
     if(forceAll || !this.navigatingTarget){
@@ -4018,6 +4077,7 @@ e.addEventListener("touchend",r=>{
         obj.material.needsUpdate = true;
       }
     });
+    document.dispatchEvent(new CustomEvent("ivtx:perf",{detail:{mode}}));
   }createTargetMarker(){
   const g=new ut;
   const ringMat=new Ss({color:0x38bdf8,emissive:0x0284c7,roughness:0.2,metalness:0.1,transparent:!0,opacity:0.85});
@@ -4445,7 +4505,7 @@ if(this.masteredAuras&&this.masteredAuras.size>0){
       });
     }
   });
-};this.active&&!this.paused&&this.movement(e),this.active&&(this._checkLand(),this.wanted.copy(this.player.position).setY(this.floorHeight())),!this.active&&(this.wanted.set(8,0,0),this.yaw+=e*.03),this.target.lerp(this.wanted,1-Math.exp(-e*3));const t=1-Math.exp(-e*2.2),tDist=1-Math.exp(-e*5.5);this.viewDistance+=((this.active?this.distance:this.camera.aspect<.85?175:120)-this.viewDistance)*tDist,this.viewPitch+=((this.active?this.pitch:.72)-this.viewPitch)*t,this.viewShift+=((!this.active&&this.camera.aspect>1.25?.16:0)-this.viewShift)*t;const{clientWidth:n,clientHeight:r}=this.canvas;this.viewShift>.001?this.camera.setViewOffset(n,r,-this.viewShift*n,0,n,r):this.camera.view?.enabled&&this.camera.clearViewOffset();const s=this.viewDistance,a=this.viewPitch;this.camera.position.set(this.target.x+Math.sin(this.yaw)*Math.cos(a)*s,this.target.y+Math.sin(a)*s,this.target.z+Math.cos(this.yaw)*Math.cos(a)*s),this.camera.lookAt(this.target),this.sky.position.copy(this.camera.position),this.updateShadows(),this.windmill.rotation.z-=e*.25,this.bridge.children.forEach(o=>o.position.y=Math.max(0,o.position.y-e*5)),this.clouds.forEach((o,l)=>{o.position.x+=e*.35,o.position.x>210&&(o.position.x=-190),o.position.y+=Math.sin(this.time*.2+l)*.002}),this.floaters.forEach(o=>{o.object.position.y=o.baseY+Math.sin(this.time*o.speed)*.25,o.object.rotation.y+=e*o.spin}),this.milo.children.forEach(o=>{o.userData.beacon&&(o.position.y=3+Math.sin(this.time*2)*.15)});for(let o=this.sparks.length-1;o>=0;o--){const l=this.sparks[o];l.life-=e,l.velocity.y-=e*6,l.mesh.position.addScaledVector(l.velocity,e),l.mesh.scale.setScalar(Math.max(0,l.life)),l.life<=0&&(this.scene.remove(l.mesh),l.mesh.geometry.dispose(),this.sparks.splice(o,1))}this.ripples.forEach(o=>{o.position.z+=e*.25,o.position.z>43&&(o.position.z=-43)});for(const fn of this._tickListeners)fn(e);this.renderer.render(this.scene,this.camera),this.onFrame?.(this.nearMilo(),this.player.position.x>12&&Math.abs(this.player.position.z)<4,1/Math.max(e,.001))};dispose(){cancelAnimationFrame(this.frame),this.observer.disconnect(),this.renderer.dispose()}}const Ga=()=>({version:1,xp:0,coins:0,bridge:0,questAccepted:!1,questComplete:!1,avatar:"boy",table:0,sound:!0,music:!1,combo:0,questionStats:{},review:[],started:!1,inventory:["item_pos"],equipped:{hat:"item_pos",tool:null,armor:null}}),Gn=(i,e=1e7)=>typeof i=="number"&&Number.isFinite(i)?Math.max(0,Math.min(e,Math.floor(i))):0;function Ym(i){
+};this.active&&!this.paused&&!this._camOverride&&this.movement(e),this.active&&(this._checkLand(),this.wanted.copy(this.player.position).setY(this.floorHeight())),!this.active&&(this.wanted.set(8,0,0),this.yaw+=e*.03);if(this._camOverride){this.camera.view?.enabled&&this.camera.clearViewOffset();try{this._camOverride(e,this.camera)}catch(err){console.error(err)}}else{this.target.lerp(this.wanted,1-Math.exp(-e*3));const t=1-Math.exp(-e*2.2),tDist=1-Math.exp(-e*5.5);this.viewDistance+=((this.active?this.distance:this.camera.aspect<.85?175:120)-this.viewDistance)*tDist,this.viewPitch+=((this.active?this.pitch:.72)-this.viewPitch)*t,this.viewShift+=((!this.active&&this.camera.aspect>1.25?.16:0)-this.viewShift)*t;const{clientWidth:n,clientHeight:r}=this.canvas;this.viewShift>.001?this.camera.setViewOffset(n,r,-this.viewShift*n,0,n,r):this.camera.view?.enabled&&this.camera.clearViewOffset();const s=this.viewDistance,a=this.viewPitch;this._camGoalPos.set(this.target.x+Math.sin(this.yaw)*Math.cos(a)*s,this.target.y+Math.sin(a)*s,this.target.z+Math.cos(this.yaw)*Math.cos(a)*s);this.camera.position.copy(this._camGoalPos);this.camera.lookAt(this.target);if(this._camReturn){this._camGoalQuat.copy(this.camera.quaternion);this._camReturn.t+=e;const u=Math.min(1,this._camReturn.t/this._camReturn.dur),al=u*u*(3-2*u);this.camera.position.copy(this._camReturn.fromPos).lerp(this._camGoalPos,al);this.camera.quaternion.copy(this._camReturn.fromQuat).slerp(this._camGoalQuat,al);if(u>=1)this._camReturn=null}}if(this._skyAnim){const sa=this._skyAnim;sa.t+=e;const u=sa.dur>0?Math.min(1,sa.t/sa.dur):1,uSky=this.sky.material.uniforms;uSky.top.value.lerpColors(sa.fromTop,sa.toTop,u);uSky.horizon.value.lerpColors(sa.fromHor,sa.toHor,u);this.scene.fog.color.lerpColors(sa.fromFog,sa.toFog,u);this.renderer.setClearColor(this.scene.fog.color);this._skyLight=sa.fromLight+(sa.toLight-sa.fromLight)*u;this.sun.intensity=this._skyBaseSun*this._skyLight;if(u>=1)this._skyAnim=null}this.sky.position.copy(this.camera.position),this.updateShadows(),this.windmill.rotation.z-=e*.25,this.bridge.children.forEach(o=>o.position.y=Math.max(0,o.position.y-e*5)),this.clouds.forEach((o,l)=>{o.position.x+=e*.35,o.position.x>210&&(o.position.x=-190),o.position.y+=Math.sin(this.time*.2+l)*.002}),this.floaters.forEach(o=>{o.object.position.y=o.baseY+Math.sin(this.time*o.speed)*.25,o.object.rotation.y+=e*o.spin}),this.milo.children.forEach(o=>{o.userData.beacon&&(o.position.y=3+Math.sin(this.time*2)*.15)});for(let o=this.sparks.length-1;o>=0;o--){const l=this.sparks[o];l.life-=e,l.velocity.y-=e*6,l.mesh.position.addScaledVector(l.velocity,e),l.mesh.scale.setScalar(Math.max(0,l.life)),l.life<=0&&(this.scene.remove(l.mesh),l.mesh.geometry.dispose(),this.sparks.splice(o,1))}this.ripples.forEach(o=>{o.position.z+=e*.25,o.position.z>43&&(o.position.z=-43)});for(const fn of this._tickListeners)fn(e);this.renderer.render(this.scene,this.camera),this.onFrame?.(this.nearMilo(),this.player.position.x>12&&Math.abs(this.player.position.z)<4,1/Math.max(e,.001))};dispose(){cancelAnimationFrame(this.frame),this.observer.disconnect(),this.renderer.dispose()}}const Ga=()=>({version:1,xp:0,coins:0,bridge:0,questAccepted:!1,questComplete:!1,avatar:"boy",table:0,sound:!0,music:!1,combo:0,questionStats:{},review:[],started:!1,inventory:["item_pos"],equipped:{hat:"item_pos",tool:null,armor:null}}),Gn=(i,e=1e7)=>typeof i=="number"&&Number.isFinite(i)?Math.max(0,Math.min(e,Math.floor(i))):0;function Ym(i){
   const e=Ga();
   if(!i)return e;
   try{
@@ -5809,6 +5869,7 @@ Y("help").onclick=pg;function Ti(){
     } else {
       window._perfMode = mode;
       try{localStorage.setItem("ivt_perf_mode",mode);}catch(e){}
+      document.dispatchEvent(new CustomEvent("ivtx:perf",{detail:{mode}}));
     }
     In(`✨ Đã chuyển sang: ${label}!`);
     Ti();

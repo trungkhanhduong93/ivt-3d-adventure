@@ -1,0 +1,37 @@
+{
+  "IVT": {
+    "calls": 190,
+    "tris": 247922,
+    "geometries": 289,
+    "textures": 28,
+    "fps": 82.8
+  },
+  "ACC": {
+    "calls": 64,
+    "tris": 228332,
+    "geometries": 315,
+    "textures": 30,
+    "fps": 77.0
+  },
+  "PMKT": {
+    "calls": 47,
+    "tris": 180820,
+    "geometries": 306,
+    "textures": 30,
+    "fps": 100.2
+  },
+  "CAU1": {
+    "calls": 66,
+    "tris": 239034,
+    "geometries": 295,
+    "textures": 28,
+    "fps": 98.8
+  },
+  "CAU2": {
+    "calls": 45,
+    "tris": 180980,
+    "geometries": 305,
+    "textures": 28,
+    "fps": 97.4
+  }
+}

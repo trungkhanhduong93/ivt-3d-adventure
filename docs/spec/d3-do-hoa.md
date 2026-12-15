@@ -19,7 +19,8 @@ Trum đã chốt (15/12/2026):
   `src/` là bản cũ, không dùng, không đọc, không sửa. Code mới nằm ở `public/ext/`, nạp qua `index.html`.
 - three.js trong `node_modules` KHÔNG dùng được cho `public/ext` (file tĩnh, không bundle, hai bản three lệch
   nhau làm `instanceof` sai). Chỉ dùng lớp lấy từ `IVTX.THREE`.
-- Hợp đồng IVTX: `docs/cong-noi.md`. `IVTX.THREE` hiện chỉ có Group, Mesh, BoxGeometry, CylinderGeometry,
+- Hợp đồng IVTX: `docs/cong-noi.md`. Từ D3-LOI `IVTX.THREE` có 30 lớp, danh sách và
+  lớp không có ghi trong `docs/cong-noi.md`. Trước đó chỉ có Group, Mesh, BoxGeometry, CylinderGeometry,
   SphereGeometry, PlaneGeometry, ConeGeometry, MeshStandardMaterial, MeshBasicMaterial, Color, Vector3,
   CanvasTexture, Sprite, SpriteMaterial (`index.js:3913`).
 - Chỗ nối trong bundle: `_initIVTX` và `_checkLand` ở `index.js:3890`, `createSky` (uniform `top`, `horizon`)
@@ -144,24 +145,32 @@ Mong muốn:
 2. `chung/lap.js`: `lapVat(T, hinh, vl, viTri[])` dựng một `InstancedMesh` từ mảng `{x,y,z,ry,s}`, trả mesh;
    ở chế độ `ultra` chỉ lấy nửa số phần tử (bỏ xen kẽ).
 3. `chung/hat.js`: `taoHat(ivtx, {so, mau, kichCo, vung:{x,z,r,yMin,yMax}, kieu:"bay-len"|"xoay"|"vong-cung"|"roi"})`
-   trả `{group, capNhat(dt), bat(bool)}`; dựng bằng `Points` hoặc `InstancedMesh`, không tạo đối tượng mới mỗi khung.
+   trả `{group, capNhat(dt), bat(bool)}`; dựng bằng `InstancedMesh`, không tạo đối tượng mới mỗi khung.
 4. `chung/hoat-canh.js`: `dangKy(dao, fn, {nang})` gom mọi hoạt cảnh của đảo vào một `onTick`; chỉ chạy khi người
    chơi ở đảo đó hoặc cách mép < 40; `nang:true` tắt ở `ultra`. Nghe `ivtx:perf`.
 5. `chung/mep-dao.js`: `taoMepDao(ivtx, dao)` dựng viền cát uốn lượn, đá mép, vách đất, cỏ tràn mép quanh ranh
    chữ nhật (chuẩn 4). Dùng cho cả ACC và PMKT.
 6. `chung/ghi-nhan.js`: `ghiTrangTri(dao, x, z)` đẩy vào `window.__ivtxTrangTri[dao]`, `vatCan(ivtx, x, z, r)`
    gọi `IVTX.addObstacle` và đẩy vào `window.__ivtxVatCan`. Hai mảng này chỉ cho `kiem_do_hoa.py` đọc.
-7. `acc/index.js` xuất `buildAcc(ivtx)`, gọi `taoMepDao`, rồi `dungKhuA(ivtx, nhom)` từ `acc/khu-a.js` và
+7. `chung/hinh.js`: bundle không có Torus, Ring, Circle, Tube, Lathe, Points, PointLight, nên tự dựng bằng `BufferGeometry`
+   (có normal, uv): `hinhVanh(T, R, r, n1, n2)`, `hinhNhan(T, rTrong, rNgoai, n)`, `hinhOng(T, diem[], r, nVong)` đi theo đường cong
+   Catmull-Rom qua các điểm `[x,y,z]`, `hinhTien(T, [[r,y],...], n)`, `gopHinh(T, [{hinh, x,y,z,rx,ry,rz,sx,sy,sz, mau}])` gộp nhiều hình
+   thành một hình có màu theo đỉnh (`vertexColors`) để cả công trình chỉ tốn 1 draw call. `chung/quang-sang.js`:
+   `quangSang(T, mau, kichCo, doMo)` trả Sprite quầng sáng cộng màu (`AdditiveBlending`), thay cho đèn điểm; tắt ở `ultra`.
+8. `docs/chung.md`: mỗi hàm trong `chung/` một dòng chữ ký và một ví dụ gọi. Ba anti đợt sau chỉ đọc file này.
+9. `acc/index.js` xuất `buildAcc(ivtx)`, gọi `taoMepDao`, rồi `dungKhuA(ivtx, nhom)` từ `acc/khu-a.js` và
    `dungKhuB(ivtx, nhom)` từ `acc/khu-b.js`. `pmkt/` y hệt với `buildPmkt(ivtx)`. Bốn file khu lúc này là hàm rỗng. `dia-hinh.js` giữ `addLand` + `clearFloatingScatter`, bỏ khối nhà cũ của ACC, PMKT, gọi hai hàm trên.
 Nghiệm thu:
 - `python scripts/kiem_dao.py` in `DAO OK`, exit 0.
 - `python scripts/kiem_do_hoa.py --dao ACC` và `--dao PMKT` chụp được ảnh, thấy viền cát và đá quanh đảo, in số
   `CALLS=` không quá gốc + 40.
 - Trong trang ở chế độ `ultra`, `lapVat` với 10 vị trí trả mesh có `count` = 5.
+- Trong trang: gọi đủ 5 hàm của `hinh.js`, `gopHinh` 20 hộp khác màu, đặt vào cảnh: `IVTX.info().calls` tăng ≤ 5, console không lỗi,
+  mặt ngoài sáng đúng chiều (normal hướng ra).
 Không đụng: `mo-hinh.js`, `cau.js`, `index.js` của dao, bundle.
 Bị chặn bởi: D3-LOI.
 Quyền sửa: `public/ext/dao/dia-hinh.js`, `public/ext/dao/chung/*`, `public/ext/dao/acc/*`,
-`public/ext/dao/pmkt/*`.
+`public/ext/dao/pmkt/*`, `docs/chung.md`, `docs/anh/d3-ACC-*`, `docs/anh/d3-PMKT-*`.
 
 ## Việc D3-HUD: tên vùng, bảng nhiệm vụ, bản đồ nhỏ
 
