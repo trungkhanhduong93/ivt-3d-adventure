@@ -672,11 +672,35 @@ body.ivtx-overlay-open #interact {
     display: none;
   }
 
-  .zoom-group {
+  .zoom-group,
+  .mobile-zoom-controls {
     display: none !important;
   }
 
+  body.hud-modal-open .toolbar,
   body:has(.quest-card:not(.collapsed)) .joystick {
     visibility: hidden;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 769px) and (orientation: landscape) {
+  .toast {
+    left: 366px !important;
+    max-width: calc(100vw - 460px) !important;
+    transform: none !important;
+  }
+}
+
+/* Nút phóng to thu nhỏ nằm dưới cụm nút Sổ, Bản đồ */
+@media (max-width: 768px) and (orientation: portrait) {
+  .mobile-zoom-controls {
+    top: 290px !important;
+  }
+}
+
+/* Đang mở thẻ nhiệm vụ hoặc thẻ nhân vật trên điện thoại: cất các nút khác để thẻ không bị che */
+@media (max-width: 768px) {
+  body.hud-modal-open :is(.ivtx-hud, #minimap, #minimap-canvas, .mobile-zoom-controls, .joystick, #jump, #area-label, .toast) {
+    visibility: hidden !important;
   }
 }
