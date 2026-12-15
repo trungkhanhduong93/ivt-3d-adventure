@@ -1,0 +1,38 @@
+# Cổng nối `window.IVTX` (bản 1, chốt 15/12/2026)
+
+Game gốc nằm trong `public/assets/index.js` (bản gộp, tên biến đã nén). Phần mở rộng nằm ở `public/ext/`, nạp bằng
+`<script type="module" src="/ext/main.js">` sau bundle trong `index.html`. Phần mở rộng chỉ chạm game qua `window.IVTX`.
+Không ai import three.js từ npm: dùng `IVTX.THREE` để mọi vật thể cùng một bản three.js với scene.
+
+## Hợp đồng
+
+```js
+window.IVTX = {
+  version: 1,
+  ready(cb),                 // gọi cb(IVTX) một lần khi scene, camera, player đã dựng; gọi muộn vẫn chạy cb ngay
+  THREE: { Group, Mesh, BoxGeometry, CylinderGeometry, SphereGeometry, PlaneGeometry, ConeGeometry,
+           MeshStandardMaterial, MeshBasicMaterial, Color, Vector3, CanvasTexture, Sprite, SpriteMaterial },
+  scene, camera, player,     // Object3D thật của game; player.position là vị trí nhân vật
+  addLand({ id, minX, maxX, minZ, maxZ, y }),   // vùng đất đi được thêm vào; nhân vật không rơi, không bị chặn ở đó
+  addStation({ id, land, label, x, z, object3d, radius, onInteract }), // trạm bấm được: nhãn nổi, gợi ý phím E/nút tay,
+                             // radius mặc định 3; onInteract() chạy khi người chơi tương tác trong bán kính
+  removeStation(id),
+  setStationDone(id, done),  // đổi nhãn trạm sang dạng đã xong
+  openQuestion(q, onDone),   // q = { id, tag, title, prompt, options: [{ text, correct }], hint, explanation }
+                             // hiện bằng hộp Ticket sẵn có (phím 1-4), onDone({ id, correct }) sau khi người chơi đóng hộp
+  onTick(fn),                // fn(dt giây) mỗi khung hình
+  onLand(fn),                // fn(landId) khi nhân vật bước sang vùng khác; vùng gốc tên "west", "east", "tower", "bridge"
+  teleport(x, z),
+  pause(on),                 // dừng, chạy lại điều khiển nhân vật (dùng khi mở màn hình phủ)
+  toast(text),
+  save: { get(), set(obj) }, // localStorage "ivtx_save_v1", JSON; không đụng khoá cũ "aigame3d_multiplication_save"
+};
+```
+
+## Dữ liệu
+
+- `public/ext/data/de.json`: chép bằng `python scripts/chep_de.py`. Khoá `phan_mem.{ACC,IVT,PMKT}` có `ngay[].hoi_nhanh[]`,
+  `thi_viet[]`, `hotline[]`. Mỗi câu có `id` cố định: `IVT-TV-03`, `ACC-HN-2-01`, `PMKT-HL-05`.
+- `public/ext/data/dap-an-sai/<ACC|IVT|PMKT>.json`: `{ "<id câu TV hoặc HN>": ["sai 1", "sai 2", "sai 3"],
+  "<id HL>": { "nguyen_nhan": [3 câu sai], "huong_xu_ly": [3 câu sai] } }`. Trum duyệt trước khi dùng.
+- 90 câu cũ của game: `window.IVT_QUESTIONS` (dòng 1 bundle), giữ làm nhiệm vụ phụ ở đảo IVT.
