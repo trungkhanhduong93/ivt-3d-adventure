@@ -258,7 +258,7 @@ Mong muốn:
 2. **Dãy tủ rack**: 4 dãy × 6 tủ trong vùng x150..172, z-162..-138, thân than, mặt trước có dải LED xanh lơ, hồng nhấp
    nháy lệch pha. Dùng `InstancedMesh`, không tạo vật liệu mỗi khung hình. Giữa các dãy có lối đi rộng 3. Có vật cản.
 3. **Cáp phát sáng** trên mặt đất nối rack, vòm, mốc 17 tới 20: vệt sáng chạy dọc cáp về phía vòm.
-4. **Hoàng hôn**: vào PMKT gọi `IVTX.setSky({top:"#312e81", horizon:"#fb923c", fog:"#7c3aed", light:0.32}, 2)`, rời đảo
+4. **Hoàng hôn**: vào PMKT gọi `IVTX.setSky({top:"#312e81", horizon:"#fb923c", fog:"#c2708a", light:0.32}, 2)`, rời đảo
    trả về giá trị `getSky()` lưu lúc tải trang. Vật phát sáng của khu A tăng sáng 30% khi trời hoàng hôn.
 Nghiệm thu:
 - `python scripts/kiem_do_hoa.py --port 4195 --dao PMKT`: `CALLS=` ≤ gốc + 90, `TRIS=` ≤ gốc + 45.000, `FPS=` ≥ 50.

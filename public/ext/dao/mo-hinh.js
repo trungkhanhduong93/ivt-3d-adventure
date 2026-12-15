@@ -28,7 +28,7 @@ function makeBadgeSprite(T, text, bgColor, width = 192, height = 96, sx = 1.6, s
 
 export function buildMoHinh(ivtx) {
   const T = ivtx.THREE;
-  const root = new T.Group();
+  const cum = [];
 
   const pillarGeo = new T.CylinderGeometry(0.28, 0.34, 1.5, 8);
   const daiBaseGeo = new T.CylinderGeometry(1.6, 1.8, 0.35, 12);
@@ -50,6 +50,7 @@ export function buildMoHinh(ivtx) {
   for (const pm of THU_TU) {
     const pmMat = new T.MeshStandardMaterial({ color: PM_COLOR[pm], roughness: 0.55 });
     const hex = PM_HEX[pm];
+    const root = new T.Group();
 
     // Cot moc theo ngay
     for (const [so, [x, z]] of Object.entries(MOC[pm])) {
@@ -95,7 +96,19 @@ export function buildMoHinh(ivtx) {
     const bsp = makeBadgeSprite(T, "Bến Tàu", "#92400e", 224, 84, 2.1, 0.8);
     bsp.position.set(bx, 1.9, bz);
     root.add(dock, p1, p2, bsp);
+
+    ivtx.scene.add(root);
+    const moc = Object.values(MOC[pm]);
+    cum.push({
+      root,
+      x: moc.reduce((s, m) => s + m[0], 0) / moc.length,
+      z: moc.reduce((s, m) => s + m[1], 0) / moc.length,
+    });
   }
 
-  ivtx.scene.add(root);
+  // Đảo ở xa thì cột mốc nhỏ hơn vài điểm ảnh: ẩn cả cụm, bớt khoảng 25 lượt vẽ mỗi đảo.
+  ivtx.onTick(() => {
+    const c = ivtx.camera.position;
+    for (const k of cum) k.root.visible = Math.hypot(c.x - k.x, c.z - k.z) < 170;
+  });
 }

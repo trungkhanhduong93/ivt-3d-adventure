@@ -68,6 +68,17 @@ def answer_matching(page, expected_text: str) -> None:
     page.wait_for_function("() => !document.getElementById('dialog')?.open", timeout=3000)
 
 
+def bo_qua_canh(page) -> None:
+    page.evaluate("""() => {
+        const s = window.IVTX.save.get() || {};
+        s.canh_dao_ACC = true;
+        s.canh_dao_PMKT = true;
+        s['canh_cau_IVT-ACC'] = true;
+        s['canh_cau_ACC-PMKT'] = true;
+        window.IVTX.save.set(s);
+    }""")
+
+
 def trigger_station(page, station_id: str, x: float, z: float) -> None:
     page.evaluate("([x, z]) => window.IVTX.teleport(x, z)", [x, z])
     page.wait_for_timeout(150)
@@ -106,6 +117,7 @@ def run_desktop(browser) -> None:
     }""")
 
     enter_game(page)
+    bo_qua_canh(page)
     page.wait_for_timeout(400)
 
     # (a) Check 20 milestones, 3 dai, 3 tong-dai stations exist
@@ -258,6 +270,7 @@ def run_mobile(browser) -> None:
     page.goto(BASE_URL, wait_until="networkidle")
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
     enter_game(page)
+    bo_qua_canh(page)
     page.wait_for_timeout(400)
     page.wait_for_function("""() => {
         const els = [...document.querySelectorAll('[id^="ivtx-st-"]')];

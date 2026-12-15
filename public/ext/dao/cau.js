@@ -2,6 +2,7 @@ import { CAU, DAO } from "../ban-do.js";
 import { vatLieu, vatLieuPhatSang } from "./chung/vat-lieu.js";
 import { gopHinh, hinhOng, hinhTien, hinhVanh } from "./chung/hinh.js";
 import { quangSang } from "./chung/quang-sang.js";
+import { chayCanhMoCau } from "./canh-cau.js";
 
 function taoBienBao(T, chu) {
   const cv = document.createElement("canvas");
@@ -482,12 +483,6 @@ export function buildCau(ivtx) {
     if (info) {
       ivtx.removeStation(info.stationId);
       ivtx.removeObstacle(info.obsId);
-      info.raoObj.removeFromParent();
-    }
-
-    const b = bridges[c.id];
-    if (b) {
-      for (let i = 0; i < b.soDoan; i++) b.datDen(i, true);
     }
 
     ivtx.addLand({
@@ -498,6 +493,21 @@ export function buildCau(ivtx) {
       maxZ: c.maxZ,
       y: 0,
     });
+
+    const b = bridges[c.id];
+    const flagKey = `canh_cau_${c.tu}-${c.den}`;
+    const dangChoi = document.body.classList.contains("playing");
+    const daCoCo = Boolean(ivtx.save.get()?.[flagKey]);
+
+    if (!dangChoi || daCoCo) {
+      info?.raoObj.removeFromParent();
+      if (b) {
+        for (let i = 0; i < b.soDoan; i++) b.datDen(i, true);
+      }
+      return;
+    }
+
+    chayCanhMoCau(ivtx, { c, bridge: b, raoObj: info?.raoObj, flagKey });
   });
 
   return bridges;

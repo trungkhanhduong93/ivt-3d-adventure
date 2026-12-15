@@ -115,6 +115,17 @@ def run_case_a(browser, viewport=None, take_shot=False) -> None:
     ctx.close()
 
 
+def bo_qua_canh(page) -> None:
+    page.evaluate("""() => {
+        const s = window.IVTX.save.get() || {};
+        s.canh_dao_ACC = true;
+        s.canh_dao_PMKT = true;
+        s['canh_cau_IVT-ACC'] = true;
+        s['canh_cau_ACC-PMKT'] = true;
+        window.IVTX.save.set(s);
+    }""")
+
+
 def run_case_b_and_c(browser) -> None:
     ctx = browser.new_context(viewport={"width": 1280, "height": 720})
     page = ctx.new_page()
@@ -132,6 +143,7 @@ def run_case_b_and_c(browser) -> None:
     assert "Kỹ Thuật" in (role_text or ""), f"Role switch to tech failed: {role_text}"
 
     enter_game(page)
+    bo_qua_canh(page)
     page.wait_for_timeout(300)
 
     # Teleport onto test land (x=400, z=0) and check onLand

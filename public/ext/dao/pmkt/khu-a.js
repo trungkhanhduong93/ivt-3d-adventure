@@ -11,7 +11,7 @@ const BAN_KINH_VOM = 11;
 const BAU_TROI_HOANG_HON = {
   top: "#312e81",
   horizon: "#fb923c",
-  fog: "#7c3aed",
+  fog: "#c2708a",
   light: 0.32,
 };
 
@@ -74,9 +74,9 @@ function dungVom(ivtx, nhom, dsPhatSang) {
   deMesh.receiveShadow = true;
   vom.add(deMesh);
 
-  const vlXanhLo = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x22d3ee, 1.15));
-  const vlTim = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0xa855f7, 1.35));
-  const vlHong = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0xfb7185, 1.05));
+  const vlXanhLo = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x0891b2, 0.72));
+  const vlTim = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x7e22ce, 0.78));
+  const vlHong = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0xe11d48, 0.72));
 
   const vanhChan = new T.Mesh(hinhVanh(T, 9.75, 0.22, 8, 24), vlXanhLo);
   vanhChan.rotation.x = Math.PI / 2;
@@ -124,12 +124,12 @@ function dungVom(ivtx, nhom, dsPhatSang) {
 
   const cotSangLoi = new T.Mesh(
     new T.CylinderGeometry(0.18, 0.82, 24, 8, 1, true),
-    dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x22d3ee, 1.55))
+    dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x0891b2, 0.78))
   );
   cotSangLoi.position.y = 14.2;
   const vlAoCot = dangKyPhatSang(
     dsPhatSang,
-    vatLieu(T, 0xa855f7, { phatSang: 0x22d3ee, trongSuot: 0.22 })
+    vatLieu(T, 0x7e22ce, { phatSang: 0x06b6d4, trongSuot: 0.24 })
   );
   const cotSangAo = new T.Mesh(
     new T.CylinderGeometry(0.45, 1.45, 22, 10, 1, true),
@@ -138,9 +138,9 @@ function dungVom(ivtx, nhom, dsPhatSang) {
   cotSangAo.position.y = 13.5;
   vom.add(cotSangLoi, cotSangAo);
 
-  const qLoi = quangSang(T, 0xa855f7, 9, 0.5);
+  const qLoi = quangSang(T, 0x9333ea, 9, 0.4);
   qLoi.position.y = 6.2;
-  const qDinh = quangSang(T, 0x22d3ee, 8.5, 0.45);
+  const qDinh = quangSang(T, 0x06b6d4, 8.5, 0.38);
   qDinh.position.y = 11.4;
   vom.add(qLoi, qDinh);
 
@@ -182,8 +182,21 @@ function dungDayRack(ivtx, nhom, dsPhatSang, layHeSoHoangHon) {
     { hinh: new T.BoxGeometry(19.5, 0.03, 0.16), x: 161, y: 0.23, z: -150.0, mau: 0xffffff },
     { hinh: new T.BoxGeometry(19.5, 0.03, 0.16), x: 161, y: 0.23, z: -145.2, mau: 0xffffff },
   ]);
-  const vachVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x22d3ee, 0.68));
+  const vachVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x0891b2, 0.55));
   nhom.add(new T.Mesh(vachLoiDi, vachVl));
+
+  const quangRack = [
+    [154, 3.3, -155, 0x06b6d4],
+    [168, 3.3, -155, 0xf43f5e],
+    [154, 3.3, -145, 0x9333ea],
+    [168, 3.3, -145, 0x06b6d4],
+  ];
+  for (let i = 0; i < quangRack.length; i++) {
+    const [qx, qy, qz, qm] = quangRack[i];
+    const q = quangSang(T, qm, 13, 0.42);
+    q.position.set(qx, qy, qz);
+    nhom.add(q);
+  }
 
   // Hinh tu rack: than than, nap tan nhiet bac, vien chan, khe tan nhiet tren noc
   const rackGeo = gopHinh(T, [
@@ -374,7 +387,7 @@ function dungCap(ivtx, nhom, dsPhatSang) {
     bangMau.push(layMauDuong(T, diem, 48));
   }
 
-  const capVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x0ea5e9, 0.65));
+  const capVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x0284c7, 0.52));
   nhom.add(new T.Mesh(gopHinh(T, phanCap), capVl));
   nhom.add(
     new T.Mesh(
@@ -385,7 +398,7 @@ function dungCap(ivtx, nhom, dsPhatSang) {
 
   // Vet sang chay doc cap ve phia vom
   const vetGeo = new T.BoxGeometry(0.28, 0.16, 1.35);
-  const vetVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x22d3ee, 1.35));
+  const vetVl = dangKyPhatSang(dsPhatSang, vatLieuPhatSang(T, 0x06b6d4, 0.78));
   const soVetMoiTuyen = 5;
   const tongVet = bangMau.length * soVetMoiTuyen;
   const vetMesh = new T.InstancedMesh(vetGeo, vetVl, tongVet);

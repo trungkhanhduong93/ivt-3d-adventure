@@ -3,6 +3,7 @@ import { buildDiaHinh } from "./dia-hinh.js";
 import { buildMoHinh } from "./mo-hinh.js";
 import { buildCau } from "./cau.js";
 import { buildBien } from "./bien.js";
+import { thuCanhLenDao } from "./canh-den.js";
 
 const LAND_TO_DAO = {
   west: "IVT",
@@ -25,7 +26,8 @@ window.IVTX?.ready((ivtx) => {
     const dao = LAND_TO_DAO[landId];
     if (dao && dao !== lastDao) {
       lastDao = dao;
-      ivtx.toast(DAO[dao].ten);
+      const chayCanh = (dao === "ACC" || dao === "PMKT") && thuCanhLenDao(ivtx, dao);
+      if (!chayCanh) ivtx.toast(DAO[dao].ten);
     }
   });
 

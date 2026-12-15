@@ -45,6 +45,17 @@ def enter_game(page) -> None:
     page.wait_for_function("() => document.body.classList.contains('playing')", timeout=5000)
 
 
+def bo_qua_canh(page) -> None:
+    page.evaluate("""() => {
+        const s = window.IVTX.save.get() || {};
+        s.canh_dao_ACC = true;
+        s.canh_dao_PMKT = true;
+        s['canh_cau_IVT-ACC'] = true;
+        s['canh_cau_ACC-PMKT'] = true;
+        window.IVTX.save.set(s);
+    }""")
+
+
 def check_desktop(browser) -> None:
     ctx = browser.new_context(viewport={"width": 1280, "height": 720})
     page = ctx.new_page()
@@ -55,6 +66,7 @@ def check_desktop(browser) -> None:
     page.goto(BASE_URL, wait_until="networkidle")
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
     enter_game(page)
+    bo_qua_canh(page)
     page.wait_for_timeout(300)
 
     IMG_DIR.mkdir(parents=True, exist_ok=True)
@@ -115,6 +127,7 @@ def check_mobile_fps(browser) -> None:
     page.goto(BASE_URL, wait_until="networkidle")
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
     enter_game(page)
+    bo_qua_canh(page)
     page.evaluate("() => document.dispatchEvent(new CustomEvent('ivtx:toi', { detail: { pm: 'ACC', so: '' } }))")
     page.wait_for_timeout(500)
 

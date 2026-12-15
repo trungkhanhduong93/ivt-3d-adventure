@@ -74,6 +74,19 @@ def press_btn(page, locator, label: str, use_touch: bool = False) -> None:
         locator.click()
 
 
+def bo_qua_canh(page) -> None:
+    page.evaluate(
+        """() => {
+            const s = window.IVTX.save.get() || {};
+            s.canh_dao_ACC = true;
+            s.canh_dao_PMKT = true;
+            s['canh_cau_IVT-ACC'] = true;
+            s['canh_cau_ACC-PMKT'] = true;
+            window.IVTX.save.set(s);
+        }"""
+    )
+
+
 def enter_island(page, pm: str, use_touch: bool = False, continue_save: bool = False) -> None:
     btn_sel = '[data-ivtx-btn="tiep-tuc"]' if continue_save else '[data-ivtx-btn="choi-moi"]'
     press_btn(page, page.locator(btn_sel), f"nut {btn_sel}", use_touch=use_touch)
@@ -229,6 +242,7 @@ def ca2_bridge_and_walk_to_acc(browser) -> tuple[bool, str]:
         page.reload(wait_until="networkidle")
         page.wait_for_function("() => !!window.IVTX", timeout=10000)
         enter_island(page, "IVT", use_touch=False, continue_save=False)
+        bo_qua_canh(page)
 
         step = "ghi xong moi hoi nhanh IVT qua tien-do.js"
         page.evaluate(
@@ -261,6 +275,7 @@ def ca2_bridge_and_walk_to_acc(browser) -> tuple[bool, str]:
         bang_diem.wait_for(state="detached", timeout=5000)
 
         step = "di bo tu (60, 0) sang dong 12 giay qua cau"
+        bo_qua_canh(page)
         page.evaluate("() => window.IVTX.teleport(60, 0)")
         page.wait_for_function(
             "() => Math.abs(window.IVTX.player.position.x - 60) < 0.5",
@@ -336,6 +351,7 @@ def ca3_acc_exam(browser) -> tuple[bool, str]:
         page.reload(wait_until="networkidle")
         page.wait_for_function("() => !!window.IVTX", timeout=10000)
         enter_island(page, "ACC", use_touch=False, continue_save=False)
+        bo_qua_canh(page)
 
         step = "toi Dai Sat Hach ACC va mo man thi"
         page.evaluate(
@@ -434,6 +450,7 @@ def ca4_pmkt_hotline_and_overlays(browser) -> tuple[bool, str]:
         page.reload(wait_until="networkidle")
         page.wait_for_function("() => !!window.IVTX", timeout=10000)
         enter_island(page, "PMKT", use_touch=False, continue_save=False)
+        bo_qua_canh(page)
 
         step = "Tong Dai PMKT -> 2 buoc hotline dung"
         page.evaluate(
@@ -553,6 +570,7 @@ def ca5_mobile_touch_and_fps(browser) -> tuple[bool, str]:
             raise AssertionError(f"FPS IVT qua thap: {fps_ivt}")
 
         step = "do FPS 5 giay tren Dao So Quy ACC"
+        bo_qua_canh(page)
         page.evaluate("() => document.dispatchEvent(new CustomEvent('ivtx:toi', { detail: { pm: 'ACC', so: '' } }))")
         page.wait_for_function(
             "() => (document.querySelector('[data-ivtx-hud-dao=\"1\"]')?.textContent || '').includes('Đảo Sổ Quỹ ACC')",
