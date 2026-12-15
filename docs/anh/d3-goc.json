@@ -1,37 +1,37 @@
 {
   "IVT": {
-    "calls": 190,
-    "tris": 247922,
-    "geometries": 289,
+    "calls": 366,
+    "tris": 264434,
+    "geometries": 294,
     "textures": 28,
-    "fps": 82.8
+    "fps": 85.1
   },
   "ACC": {
-    "calls": 64,
-    "tris": 228332,
-    "geometries": 315,
+    "calls": 397,
+    "tris": 266972,
+    "geometries": 314,
     "textures": 30,
-    "fps": 77.0
+    "fps": 95.4
   },
   "PMKT": {
-    "calls": 47,
-    "tris": 180820,
-    "geometries": 306,
+    "calls": 454,
+    "tris": 269620,
+    "geometries": 304,
     "textures": 30,
     "fps": 100.2
   },
   "CAU1": {
-    "calls": 66,
-    "tris": 239034,
-    "geometries": 295,
+    "calls": 315,
+    "tris": 264516,
+    "geometries": 303,
     "textures": 28,
-    "fps": 98.8
+    "fps": 99.4
   },
   "CAU2": {
-    "calls": 45,
-    "tris": 180980,
-    "geometries": 305,
+    "calls": 399,
+    "tris": 267286,
+    "geometries": 313,
     "textures": 28,
-    "fps": 97.4
+    "fps": 82.3
   }
 }

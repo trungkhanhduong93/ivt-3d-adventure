@@ -304,7 +304,9 @@ Mong muốn:
    PMKT, cổng vòm phát sáng ở đầu PMKT.
 3. **Rào khoá**: cổng chắn, ổ khoá xoay chậm, biển "Xong ngày 9 để mở" (cầu 1), "Xong ngày 16 để mở" (cầu 2).
 4. `buildCau` trả thêm cho mỗi cầu `{id, rao, datDen(i, sang), soDoan}`: `datDen` bật sáng đoạn thứ `i`, D3-CAU-B dùng.
-5. **Sóng biển**: vòng bọt trắng quanh mép 2 đảo phập phồng, lưới gợn sóng thưa quanh đảo, 6 phao. `ultra`: bọt đứng yên,
+5. **Bờ nước**: nhìn từ trên cao (`docs/anh/d3-ACC-2.png`, góc phải), mặt nước quanh đảo mới bị cắt thành đường thẳng sát đồi
+   xanh. Làm bờ phía ngoài uốn lượn tự nhiên, có cát và đá, không còn cạnh thẳng nào quanh ACC, PMKT.
+6. **Sóng biển**: vòng bọt trắng quanh mép 2 đảo phập phồng, lưới gợn sóng thưa quanh đảo, 6 phao. `ultra`: bọt đứng yên,
    bỏ lưới gợn.
 Nghiệm thu:
 - `python scripts/kiem_do_hoa.py --port 4196 --dao CAU1 --kiem` in `DO HOA CAU1 OK`; `--dao CAU2 --kiem` in `DO HOA CAU2 OK`.
@@ -314,7 +316,8 @@ Nghiệm thu:
 - `python scripts/kiem_dao.py` in `DAO OK`.
 Không đụng: ranh đi được của cầu, luật mở cầu (`public/ext/tram/cau.js`), `acc/`, `pmkt/`, `chung/`.
 Bị chặn bởi: D3-CHUNG.
-Quyền sửa: `public/ext/dao/cau.js`, `public/ext/dao/bien.js`, `public/ext/dao/index.js`, `docs/anh/d3-CAU*`.
+Quyền sửa: `public/ext/dao/cau.js`, `public/ext/dao/bien.js`, `public/ext/dao/index.js`, `public/ext/dao/dia-hinh.js` (chỉ phần mặt nước),
+`docs/anh/d3-CAU*`.
 
 ## Việc D3-CAU-B: hoạt cảnh mở cầu và camera lên đảo
 

@@ -22,8 +22,8 @@ TARGETS = {
     "ACC": {
         "center": (200.0, 0.0),
         "bounds": (130.0, 270.0, -50.0, 50.0),
-        "cam2": (148.0, 34.0, 46.0),
-        "cam3": (254.0, 32.0, -46.0),
+        "cam2": (120.0, 55.0, 80.0),
+        "cam3": (280.0, 45.0, -75.0),
         "stations": [
             (138.0, -20.0), (200.0, 0.0), (150.0, 22.0),
             (150.0, -25.0), (180.0, -38.0), (215.0, -38.0),
@@ -33,8 +33,8 @@ TARGETS = {
     "PMKT": {
         "center": (200.0, -155.0),
         "bounds": (145.0, 255.0, -200.0, -110.0),
-        "cam2": (152.0, 34.0, -112.0),
-        "cam3": (248.0, 32.0, -198.0),
+        "cam2": (130.0, 50.0, -80.0),
+        "cam3": (270.0, 42.0, -225.0),
         "stations": [
             (175.0, -118.0), (180.0, -185.0), (230.0, -125.0),
             (180.0, -125.0), (200.0, -145.0), (220.0, -165.0), (235.0, -185.0),
@@ -167,7 +167,7 @@ def check_layout_rules(dao: str, trang_tri, vat_can) -> list[str]:
     return errors
 
 
-def measure_target(browser, base_url: str, dao: str) -> dict:
+def measure_target(browser, base_url: str, dao: str, chup=None) -> dict:
     cfg = TARGETS[dao]
     cx, cz = cfg["center"]
     IMG_DIR.mkdir(parents=True, exist_ok=True)
@@ -192,23 +192,28 @@ def measure_target(browser, base_url: str, dao: str) -> dict:
     )
     page.screenshot(path=str(IMG_DIR / f"d3-{dao}-1.png"))
 
-    for idx, cam_key in [(2, "cam2"), (3, "cam3")]:
-        px, py, pz = cfg[cam_key]
+    # Anh 2, 3 va --chup: toan canh, an HUD de thay ro hinh
+    page.add_style_tag(content="body *{visibility:hidden!important} canvas:not(#minimap-canvas){visibility:visible!important}")
+    views = [(f"{i}", (*cfg[f"cam{i}"], cx, 1.0, cz)) for i in (2, 3)] + (chup or [])
+    for ten, (px, py, pz, tx, ty, tz) in views:
         page.evaluate(
-            """([px, py, pz, tx, tz]) => {
+            """([px, py, pz, tx, ty, tz]) => {
                 window.IVTX.setCameraOverride((dt, c) => {
                     c.position.set(px, py, pz);
-                    c.lookAt(tx, 1, tz);
+                    c.lookAt(tx, ty, tz);
                 });
             }""",
-            [px, py, pz, cx, cz],
+            [px, py, pz, tx, ty, tz],
         )
-        page.evaluate(
+        canh = page.evaluate(
             """() => new Promise(resolve => {
-                requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.IVTX.info()))));
             })"""
         )
-        page.screenshot(path=str(IMG_DIR / f"d3-{dao}-{idx}.png"))
+        if ten in ("2", "3"):
+            for k in ("calls", "triangles"):
+                info[k] = max(info[k], canh[k])
+        page.screenshot(path=str(IMG_DIR / f"d3-{dao}-{ten}.png"))
 
     page.evaluate("() => window.IVTX.setCameraOverride(null)")
     extra = page.evaluate(
@@ -270,8 +275,10 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=4191)
     parser.add_argument("--dao", choices=list(TARGETS.keys()))
     parser.add_argument("--goc", action="store_true")
+    parser.add_argument("--chup", action="append", default=[], help="ten:x,y,z,tx,ty,tz - chup them goc may, ghi d3-<dao>-<ten>.png")
     parser.add_argument("--kiem", action="store_true")
     args = parser.parse_args()
+    chup = [(t, tuple(float(v) for v in toa.split(","))) for t, toa in (c.split(":", 1) for c in args.chup)]
 
     dao_list = [args.dao] if args.dao else list(TARGETS.keys())
     base_url = f"http://127.0.0.1:{args.port}"
@@ -292,7 +299,7 @@ def main() -> int:
             browser = p.chromium.launch(headless=True, channel="chrome")
             try:
                 for dao in dao_list:
-                    res = measure_target(browser, base_url, dao)
+                    res = measure_target(browser, base_url, dao, chup)
                     results[dao] = res
                     print(
                         f"[{dao}] CALLS={res['calls']} TRIS={res['tris']} "

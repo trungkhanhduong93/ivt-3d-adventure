@@ -1,7 +1,7 @@
 // HUD thêm ở góc trên phải: tên đảo, ngày đang học, điểm, nút điện thoại, bản đồ, sổ tay.
-import { DAO, daoTai } from "../ban-do.js";
+import { DAO, MOC, DAI_SAT_HACH, TONG_DAI, daoTai } from "../ban-do.js";
 import { napDe, ngay } from "../de.js";
-import { lay, ngayDangHoc } from "../tien-do.js";
+import { lay, ngayDangHoc, trangThai } from "../tien-do.js";
 import { dangKyPhim, napCss, phatAm } from "./goc.js";
 import { moBanDoLon } from "./ban-do-lon.js";
 import { moSoTay } from "./so-tay.js";
@@ -71,14 +71,76 @@ export function khoiTaoHud(ivtx) {
   document.body.appendChild(root);
 
   let deSanSang = false;
+  let hudKey = "";
   napDe().then(() => {
     deSanSang = true;
     capNhatViTri();
   });
 
+  function capNhatHudDao(pm) {
+    if (pm !== "ACC" && pm !== "PMKT") {
+      if (hudKey !== "IVT") {
+        hudKey = "IVT";
+        ivtx.setHud(null);
+      }
+      return;
+    }
+    if (!deSanSang) {
+      const k = `${pm}:loading`;
+      if (hudKey === k) return;
+      hudKey = k;
+      ivtx.setHud({
+        vung: DAO[pm].ten,
+        vungPhu: "Đang tải nhiệm vụ…",
+        nhiemVu: DAO[pm].ten,
+        moTa: "Đang tải danh sách câu hỏi…",
+        buoc: [],
+        nutDan: "",
+        onDan: null,
+      });
+      return;
+    }
+    const dsNgay = ngay(pm);
+    const ngayHoc = ngayDangHoc(dsNgay);
+    if (ngayHoc === null) {
+      const k = `${pm}:done`;
+      if (hudKey === k) return;
+      hudKey = k;
+      ivtx.setHud({
+        vung: DAO[pm].ten,
+        vungPhu: "Đã xong tất cả ngày",
+        nhiemVu: DAO[pm].ten,
+        moTa: "Đã hoàn thành hết câu hỏi nhanh trên đảo. Đến Đài Sát Hạch để thi lấy huy hiệu.",
+        buoc: [],
+        nutDan: "",
+        onDan: null,
+      });
+      return;
+    }
+    const d = dsNgay.find((item) => item.so === ngayHoc) || dsNgay[0];
+    const buoc = d.hoi_nhanh.map((id) => trangThai(id) === "xong");
+    const k = `${pm}:${d.so}:${buoc.map(Number).join("")}`;
+    if (hudKey === k) return;
+    hudKey = k;
+    const tenNgay = d.chu_de.join(" · ");
+    const conLai = buoc.filter((x) => !x).length;
+    ivtx.setHud({
+      vung: DAO[pm].ten,
+      vungPhu: `Ngày ${d.so} · ${tenNgay}`,
+      nhiemVu: `Ngày ${d.so}: ${tenNgay}`,
+      moTa: `Còn ${conLai} / ${d.hoi_nhanh.length} câu ở cột mốc ngày ${d.so}`,
+      buoc,
+      nutDan: `Tự dẫn đường: Cột mốc ngày ${d.so}`,
+      onDan: () => {
+        document.getElementById(`ivtx-st-moc-${pm}-${d.so}`)?.click();
+      },
+    });
+  }
+
   function capNhatViTri() {
     const pos = ivtx.player?.position;
     const pm = pos ? daoTai(pos.x, pos.z) : null;
+    capNhatHudDao(pm);
     if (!pm) {
       daoEl.textContent = "Quần đảo iPOS";
       return;
@@ -109,6 +171,137 @@ export function khoiTaoHud(ivtx) {
       tichLuy = 0;
       capNhatViTri();
     }
+  });
+
+  ivtx.onLand(() => {
+    capNhatViTri();
+  });
+
+  ivtx.onMinimap((ctx, toPx) => {
+    const pos = ivtx.player?.position;
+    const pm = pos ? daoTai(pos.x, pos.z) : null;
+    if (pm !== "ACC" && pm !== "PMKT") return;
+
+    const canvas = ctx.canvas;
+    const w = canvas.clientWidth || canvas.width || 176;
+    const h = canvas.clientHeight || canvas.height || 176;
+    const d = DAO[pm];
+    const cx = (d.minX + d.maxX) / 2;
+    const cz = (d.minZ + d.maxZ) / 2;
+    const hw = (d.maxX - d.minX) / 2;
+    const hh = (d.maxZ - d.minZ) / 2;
+
+    // Nước biển nền
+    ctx.fillStyle = "#48b8cf";
+    ctx.fillRect(0, 0, w, h);
+
+    // Hình đảo màu cỏ + viền cát theo đúng tâm và góc xoay của toPx
+    const o = toPx(cx, cz);
+    const px = toPx(cx + 1, cz);
+    const scale = Math.hypot(px.x - o.x, px.y - o.y);
+    const rot = Math.atan2(px.y - o.y, px.x - o.x);
+
+    ctx.save();
+    ctx.translate(o.x, o.y);
+    ctx.rotate(rot);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4e1b5";
+    ctx.beginPath();
+    ctx.roundRect(-hw - 5, -hh - 5, (hw + 5) * 2, (hh + 5) * 2, 18);
+    ctx.fill();
+
+    ctx.fillStyle = pm === "ACC" ? "#9ed36a" : "#7cc35a";
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hh, hw * 2, hh * 2, 14);
+    ctx.fill();
+    ctx.restore();
+
+    // Đường nối các cột mốc theo thứ tự ngày
+    const mocList = Object.entries(MOC[pm]).sort((a, b) => Number(a[0]) - Number(b[0]));
+    if (mocList.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = "#f1e2b8";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      mocList.forEach(([, [mx, mz]], idx) => {
+        const pt = toPx(mx, mz);
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Chấm cột mốc: xanh lá đã xong, cam đang học, xám chưa mở
+    const dsNgay = deSanSang ? ngay(pm) : [];
+    const ngayHoc = deSanSang ? ngayDangHoc(dsNgay) : null;
+    for (const [soStr, [mx, mz]] of mocList) {
+      const pt = toPx(mx, mz);
+      let color = "#94a3b8";
+      if (deSanSang) {
+        const dObj = dsNgay.find((item) => String(item.so) === soStr);
+        const xong = dObj && dObj.hoi_nhanh.every((id) => trangThai(id) === "xong");
+        if (xong) color = "#22c55e";
+        else if (String(ngayHoc) === soStr) color = "#f59e0b";
+      }
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    // Chấm Đài Sát Hạch và Tổng Đài
+    const daiPt = toPx(DAI_SAT_HACH[pm][0], DAI_SAT_HACH[pm][1]);
+    ctx.beginPath();
+    ctx.arc(daiPt.x, daiPt.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#6366f1";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+
+    const tdPt = toPx(TONG_DAI[pm][0], TONG_DAI[pm][1]);
+    ctx.beginPath();
+    ctx.arc(tdPt.x, tdPt.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#dc2626";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+
+    // Mũi tên người chơi
+    const pPt = toPx(pos.x, pos.z);
+    const ry = ivtx.player.rotation.y || 0;
+    const fwd = toPx(pos.x + Math.sin(ry), pos.z + Math.cos(ry));
+    const ang = Math.atan2(fwd.y - pPt.y, fwd.x - pPt.x);
+    const f = 8.5;
+
+    ctx.fillStyle = "#ffffff66";
+    ctx.beginPath();
+    ctx.arc(pPt.x, pPt.y, f * 1.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(pPt.x, pPt.y);
+    ctx.rotate(ang + Math.PI / 2);
+    ctx.fillStyle = "#e8562f";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -f);
+    ctx.lineTo(f * 0.72, f * 0.75);
+    ctx.lineTo(0, f * 0.38);
+    ctx.lineTo(-f * 0.72, f * 0.75);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fill();
+    ctx.restore();
   });
 
   document.addEventListener("ivtx:tien-do", () => {

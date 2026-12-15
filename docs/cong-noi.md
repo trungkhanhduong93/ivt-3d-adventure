@@ -31,6 +31,8 @@ window.IVTX = {
   perf(),                    // trả chế độ máy hiện tại ("smooth" | "high" | "ultra") đọc từ localStorage "ivt_perf_mode"
   info(),                    // trả { calls, triangles, geometries, textures } từ renderer.info
   toast(text),
+  setHud(p),                 // p = { vung, vungPhu, nhiemVu, moTa, buoc, nutDan, onDan } hoặc null để trả HUD đảo IVT
+  onMinimap(fn),             // fn(ctx, toPx) gọi sau khi vẽ nền bản đồ nhỏ; toPx(x, z) đổi toạ độ thế giới ra { x, y } pixel canvas
   save: { get(), set(obj) }, // localStorage "ivtx_save_v1", JSON; không đụng khoá cũ "aigame3d_multiplication_save"
 };
 ```
