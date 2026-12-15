@@ -52,12 +52,6 @@ export function buildDiaHinh(ivtx) {
     return m;
   };
 
-  // Water covering new islands & bridges (past x=270, z=-200)
-  const water = new T.Mesh(new T.PlaneGeometry(280, 360), vatLieu(T, 0x48b8cf, { nham: 0.55 }));
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(205, -0.22, -75);
-  root.add(water);
-
   // Paths connecting milestones in day order
   const addPath = ([x1, z1], [x2, z2], color = 0xe4cfa0) => {
     const dx = x2 - x1;

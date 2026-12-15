@@ -258,7 +258,7 @@ Mong muốn:
 2. **Dãy tủ rack**: 4 dãy × 6 tủ trong vùng x150..172, z-162..-138, thân than, mặt trước có dải LED xanh lơ, hồng nhấp
    nháy lệch pha. Dùng `InstancedMesh`, không tạo vật liệu mỗi khung hình. Giữa các dãy có lối đi rộng 3. Có vật cản.
 3. **Cáp phát sáng** trên mặt đất nối rack, vòm, mốc 17 tới 20: vệt sáng chạy dọc cáp về phía vòm.
-4. **Hoàng hôn**: vào PMKT gọi `IVTX.setSky({top:"#312e81", horizon:"#fb923c", fog:"#7c3aed", light:0.75}, 2)`, rời đảo
+4. **Hoàng hôn**: vào PMKT gọi `IVTX.setSky({top:"#312e81", horizon:"#fb923c", fog:"#7c3aed", light:0.32}, 2)`, rời đảo
    trả về giá trị `getSky()` lưu lúc tải trang. Vật phát sáng của khu A tăng sáng 30% khi trời hoàng hôn.
 Nghiệm thu:
 - `python scripts/kiem_do_hoa.py --port 4195 --dao PMKT`: `CALLS=` ≤ gốc + 90, `TRIS=` ≤ gốc + 45.000, `FPS=` ≥ 50.
@@ -283,6 +283,8 @@ Mong muốn:
 4. **Tháp làm mát**: 2 tháp nón cụt ở [244,-150] và [244,-162], hơi nước trắng bốc lên. Có vật cản.
 5. **Nền**: gạch vân mạch điện (CanvasTexture lặp) ở lối đi và quanh vòm, cỏ #6fae4f, đèn đường dạng thanh phát sáng,
    cây tán nón, bụi thấp, lấp hết ô trống theo chuẩn 5. Thêm 3 drone bay vòng.
+6. **Màu phát sáng**: lõi, vành, cột sáng, cáp của khu A đang cháy thành gần trắng (tone mapping). Hạ cường độ, dùng màu đậm hơn để lên
+   đúng xanh lơ #22d3ee, tím #a855f7, hồng #fb7185; thêm quầng sáng quanh tủ rack để nhìn từ xa thấy phố rực đèn trong hoàng hôn.
 Nghiệm thu:
 - `python scripts/kiem_do_hoa.py --port 4195 --dao PMKT --kiem` in `DO HOA PMKT OK`, exit 0 (tính cả khu A).
 - Ảnh `docs/anh/d3-PMKT-1..3.png` thấy ăng-ten, hologram, hơi nước, nền mạch điện. Ghi mỗi ảnh thấy gì.
@@ -290,7 +292,7 @@ Nghiệm thu:
 - `python scripts/kiem_dao.py` in `DAO OK`; `python scripts/kiem_tram.py` in `TRAM OK`.
 Không đụng: file của khu A, `pmkt/index.js`, `chung/`, `mo-hinh.js`, cầu.
 Bị chặn bởi: D3-PMKT-A.
-Quyền sửa: `public/ext/dao/pmkt/khu-b.js` và file con mới của khu B; `docs/anh/d3-PMKT-*`.
+Quyền sửa: `public/ext/dao/pmkt/khu-b.js` và file con mới của khu B; `public/ext/dao/pmkt/khu-a.js` (chỉ màu, độ sáng vật phát sáng); `docs/anh/d3-PMKT-*`.
 
 ## Việc D3-CAU-A: hình 2 cầu, rào khoá, sóng biển
 

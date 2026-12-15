@@ -2,6 +2,7 @@ import { DAO, MOC, daoTai } from "../ban-do.js";
 import { buildDiaHinh } from "./dia-hinh.js";
 import { buildMoHinh } from "./mo-hinh.js";
 import { buildCau } from "./cau.js";
+import { buildBien } from "./bien.js";
 
 const LAND_TO_DAO = {
   west: "IVT",
@@ -15,6 +16,7 @@ const LAND_TO_DAO = {
 window.IVTX?.ready((ivtx) => {
   buildDiaHinh(ivtx);
   buildMoHinh(ivtx);
+  buildBien(ivtx);
   buildCau(ivtx);
 
   let lastDao = daoTai(ivtx.player.position.x, ivtx.player.position.z) || "IVT";
