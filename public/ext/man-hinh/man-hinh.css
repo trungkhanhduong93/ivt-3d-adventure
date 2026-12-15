@@ -637,3 +637,46 @@ body.ivtx-overlay-open #interact {
     padding: 14px 16px 16px;
   }
 }
+
+.ivtx-chu-rong {
+  font-weight: inherit;
+}
+
+@media (max-width: 700px) {
+  .ivtx-chu-rong {
+    display: none;
+  }
+}
+
+/* Điện thoại cầm ngang: cụm nút sát bản đồ nhỏ, thẻ nhiệm vụ gọn một dòng để chừa chỗ cho cần gạt */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ivtx-hud {
+    top: 76px;
+    right: 132px;
+  }
+
+  .ivtx-hud-btn kbd {
+    display: none;
+  }
+
+  #area-label {
+    left: 366px !important;
+    transform: none !important;
+  }
+
+  .quest-card.collapsed h2 {
+    display: none;
+  }
+
+  .quest-card.collapsed .quest-bottom {
+    display: none;
+  }
+
+  .zoom-group {
+    display: none !important;
+  }
+
+  body:has(.quest-card:not(.collapsed)) .joystick {
+    visibility: hidden;
+  }
+}

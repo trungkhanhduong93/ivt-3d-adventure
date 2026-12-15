@@ -193,7 +193,12 @@ export function chayCanhMoCau(ivtx, { c, bridge, raoObj, flagKey }) {
     let daKetThuc = false;
 
     // Đang giữ phím đi thì keydown lặp liên tục, không tính là bấm bỏ qua
-    const boQua = (e) => { if (!e?.repeat) ketThuc(); };
+    const boQua = (e) => {
+      if (e?.repeat) return;
+      // Phím dùng để bỏ qua cảnh không được mở luôn Cài đặt, Bản đồ, Sổ tay
+      if (e?.type === "keydown") e.stopImmediatePropagation();
+      ketThuc();
+    };
 
     const ketThuc = () => {
       if (daKetThuc) return;
