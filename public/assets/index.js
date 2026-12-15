@@ -4055,7 +4055,9 @@ showClickEffect(x,z){
 }
 navigateToPoint(target){
   const exTarget=this._extraLandAt(target.x,target.z);
+  const inBase=(x,z)=>x>=fe.west.minX&&x<=fe.east.maxX&&z>=fe.minZ&&z<=fe.maxZ;
   if(!exTarget){
+    if(target.x<fe.west.minX-3||target.x>fe.east.maxX+3||target.z<fe.minZ-3||target.z>fe.maxZ+3)return;
     const minX=fe.west.minX+fe.margin;
     const maxX=fe.east.maxX-fe.margin;
     const minZ=fe.minZ+fe.margin;
@@ -4076,8 +4078,13 @@ navigateToPoint(target){
     }
   }
 
-  if(exTarget||this._extraLandAt(this.player.position.x,this.player.position.z)){
+  const pOut=!inBase(this.player.position.x,this.player.position.z);
+  if((exTarget&&!inBase(target.x,target.z))||pOut){
     this.path=[target];
+    if(pOut&&inBase(target.x,target.z)){
+      const gate=new F(fe.east.maxX-fe.margin,0,0);
+      this.path=target.x<Qe.riverMin?[gate,new F(10.8,0,0),new F(3.2,0,0),target]:[gate,target];
+    }
     this.destination=this.path.shift();
     this.showClickEffect(target.x,target.z);
     if(typeof xt!=="undefined"&&xt.tone) xt.tone(659.25,0.08,0,0.04);

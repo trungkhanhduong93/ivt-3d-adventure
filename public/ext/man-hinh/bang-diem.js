@@ -131,7 +131,7 @@ export function khoiTaoBangDiem() {
     const ngays = ngay(pm);
     const ngayCuoi = ngays[ngays.length - 1];
     if (!ngayCuoi) return;
-    const xongNgayCuoi = ngayCuoi.hoi_nhanh.every((id) => trangThai(id) === "xong");
+    const xongNgayCuoi = ngays.every((d) => d.hoi_nhanh.every((id) => trangThai(id) === "xong"));
     if (!xongNgayCuoi) return;
 
     const co = docCoGD();

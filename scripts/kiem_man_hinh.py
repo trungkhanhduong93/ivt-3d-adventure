@@ -216,14 +216,22 @@ def case_bang_diem_va_xoa(page) -> None:
         page.locator("#close-dialog").click()
         page.wait_for_function("() => !document.getElementById('dialog')?.open", timeout=3000)
 
-    # Hoàn thành ngày 9 (ngày cuối IVT) qua ghiKetQua để kiểm tra bảng điểm cuối đảo hiện đúng 1 lần
+    # Bảng điểm chỉ hiện khi xong mọi ngày: làm ngày 9 trước, chưa được hiện; làm nốt các ngày còn lại thì hiện đúng 1 lần
     page.evaluate(
         """async () => {
             const de = await import('/ext/de.js');
             const td = await import('/ext/tien-do.js');
             await de.napDe();
-            const ngay9 = de.ngay('IVT').at(-1);
-            for (const id of ngay9.hoi_nhanh) td.ghiKetQua(id, true);
+            for (const id of de.ngay('IVT').at(-1).hoi_nhanh) td.ghiKetQua(id, true);
+        }"""
+    )
+    page.wait_for_timeout(500)
+    assert page.locator('[data-ivtx-man="bang-diem"]').count() == 0, "Bang diem hien khi con ngay chua xong"
+    page.evaluate(
+        """async () => {
+            const de = await import('/ext/de.js');
+            const td = await import('/ext/tien-do.js');
+            for (const d of de.ngay('IVT').slice(0, -1)) for (const id of d.hoi_nhanh) td.ghiKetQua(id, true);
         }"""
     )
     bd = page.locator('[data-ivtx-man="bang-diem"]')

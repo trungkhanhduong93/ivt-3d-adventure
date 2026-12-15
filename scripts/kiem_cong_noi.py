@@ -24,7 +24,12 @@ def wait_port(host: str, port: int, timeout: float = 15.0) -> None:
 
 
 def enter_game(page) -> None:
-    page.locator("#play").click()
+    # Từ đợt 1 có màn mở đầu che #play: vào qua Chơi mới, chọn Đảo Kho IVT
+    if page.locator('[data-ivtx-btn="choi-moi"]').count():
+        page.locator('[data-ivtx-btn="choi-moi"]').click()
+        page.locator('[data-ivtx-pm="IVT"]').click()
+    else:
+        page.locator("#play").click()
     # Legal modal shows on first session if ivt_legal_seen is not set
     accept_legal = page.locator("#legal-confirm")
     try:

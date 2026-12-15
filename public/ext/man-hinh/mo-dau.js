@@ -103,3 +103,8 @@ export function moManMoDau() {
 
   body.append(actions, boxThiThu);
 }
+
+// Xoá tiến độ (Cài đặt) khi màn mở đầu đang mở: vẽ lại để ẩn nút Tiếp tục.
+document.addEventListener("ivtx:tien-do", (e) => {
+  if (e.detail?.id === null && document.querySelector('[data-ivtx-man="mo-dau"]')) moManMoDau();
+});
