@@ -1,0 +1,352 @@
+{
+  "PMKT-TV-01": [
+    "Ba khái niệm là Kiểm kê, Định mức và Kết chuyển. Bên PMKT có 2 kiểu kiểm kê: cả số lượng lẫn giá trị tại Kho > Tồn kho thực tế, và chỉ số lượng tại Kho > Kiểm kê (không cần tính giá vốn trước); bên IVT có 2 kiểu kiểm kê riêng.",
+    "Ba khái niệm là Kiểm kê, Doanh thu và Xuất kho hỏng huỷ. Bên PMKT chỉ có 1 kiểu kiểm kê duy nhất tại Kho > Tồn kho thực tế để chỉnh cả số lượng lẫn giá trị; bên IVT có 2 kiểu tại Menu > Kiểm kê > Kiểm kê và Tồn kho thực tế.",
+    "Ba khái niệm là Hàng bán thẳng, Giá vốn và Bảng kê thuế. Bên PMKT có 2 kiểu kiểm kê tại Kho > Kiểm kê (chỉ số lượng) và Kho > Tồn kho thực tế (kiểm kê sau cùng mà không cần tính giá vốn); bên IVT cũng kiểm kê tại Kho > Kiểm kê."
+  ],
+  "PMKT-TV-02": [
+    "Thứ tự 6 bước: (1) Nhập liệu hết chứng từ trong tháng, (2) Kiểm kê và điều chỉnh chênh lệch, (3) Kéo dữ liệu POS và chạy Tạo xuất kho định lượng. Ba bước sau: (4) Tính giá vốn, (5) Kết chuyển cuối kỳ, (6) Tính khấu hao TSCĐ và phân bổ CCDC.",
+    "Thứ tự 6 bước: (1) Nhập liệu hết chứng từ trong tháng, (2) Tính giá vốn, (3) Kéo dữ liệu POS và chạy Tạo xuất kho định lượng. Ba bước sau: (4) Tính khấu hao TSCĐ và phân bổ CCDC, (5) Kiểm kê và điều chỉnh chênh lệch, (6) Kết chuyển cuối kỳ.",
+    "Thứ tự 6 bước: (1) Kéo dữ liệu POS và chạy Tạo xuất kho định lượng, (2) Nhập liệu hết chứng từ trong tháng, (3) Tính khấu hao TSCĐ và phân bổ CCDC. Ba bước sau: (4) Tính giá vốn, (5) Kết chuyển cuối kỳ, (6) Kiểm kê và điều chỉnh chênh lệch."
+  ],
+  "PMKT-TV-03": [
+    "Ba bước đầu: (1) Kiểm chế độ kéo là chi tiết hay tổng hợp, (2) Kiểm đã chạy Tạo xuất kho định lượng chưa, (3) Đối chiếu bằng Báo cáo > Sổ kế toán > 1.3 Sổ ngân hàng. Hai bước sau: (4) Kéo lại toàn bộ tháng ở POS > Nhận dữ liệu từ POS, (5) Kiểm thanh toán voucher ở Phiếu báo có.",
+    "Ba bước đầu: (1) Đối chiếu ngay bằng báo cáo 2.6 Bảng tổng hợp phát sinh công nợ, (2) Chạy lại Kết chuyển cuối kỳ, (3) Kiểm đã tính giá vốn cuối kỳ chưa. Hai bước sau: (4) Kiểm đã kéo đúng điểm bán ở Danh mục phương thức thanh toán chưa, (5) Kiểm thanh toán tiền mặt ở Phiếu thu.",
+    "Ba bước đầu: (1) Xoá dữ liệu POS trong tháng để kéo lại từ đầu, (2) Kiểm có thanh toán voucher cần lập Phiếu thu không, (3) Kiểm tồn kho vật tư hàng hoá. Hai bước sau: (4) Mở báo cáo 6.1 kiểm tra hoá đơn GTGT, (5) Đổi chế độ kéo từ chi tiết sang tổng hợp để gộp chứng từ."
+  ],
+  "PMKT-TV-04": [
+    "Khi đồng bộ POS, doanh thu treo trên tài khoản 3311. Ở Cách 2, nguyên nhân treo công nợ là do chưa chạy Tiện ích > Tạo xuất kho định lượng nên chưa sinh phiếu thu. Ở Cách 1, phần mềm tự sinh phiếu thu nhưng hay gán nhầm vào đối tượng 'thu ngân nhà hàng' thay vì từng khách hàng.",
+    "Ở Cách 2, kế toán phải tự lập từng Phiếu thu, Báo có và thường chọn nhầm đối tượng khách hàng thay vì 'thu ngân nhà hàng'. Ở Cách 1, phần mềm tự sinh phiếu theo Danh mục phương thức thanh toán nên chỉ bị treo công nợ khi quên bật công tắc đồng bộ trên báo cáo 3.5.",
+    "Ở Cách 2, chỉ cần đặt tên phương thức thanh toán giống nhau ở POS > Nhận dữ liệu từ POS mà không cần khai báo mã hay tích thêm ô Thu/Cnợ. Nguyên nhân treo là do chưa chạy Kết chuyển cuối kỳ. Ở Cách 1, kế toán không dùng được đối tượng 'thu ngân nhà hàng' mà phải tạo mã mới."
+  ],
+  "PMKT-TV-05": [
+    "Restart SQL giúp xoá cache cũ để tăng tốc ngay lập tức và giúp đọc wait stats sạch hơn sau 5 phút uptime. Thứ tự 6 bước: (1) Xoá bớt index dư, (2) Blocking giờ hành chính, (3) Đĩa trống/tempdb/VLF, (4) AUTO_SHRINK và AUTO_CLOSE, (5) Wait stats, (6) Uptime.",
+    "Restart SQL chỉ làm reset wait stats trong 15 phút đầu nên sau 15 phút uptime là đo chính xác ngay. Thứ tự 6 bước: (1) Index và rebuild index, (2) Wait stats và mức dùng index, (3) Uptime, (4) Đĩa trống/tempdb/VLF, (5) Blocking giờ hành chính, (6) AUTO_SHRINK và AUTO_CLOSE.",
+    "Restart SQL chỉ làm chậm 10 phút đầu do cold cache và không làm mất chỉ số sử dụng index. Thứ tự 6 bước: (1) Blocking giờ hành chính, (2) Uptime, (3) Index, (4) AUTO_SHRINK (không cần kiểm DB model), (5) Đĩa trống/tempdb/VLF, (6) Wait stats và mức dùng index."
+  ],
+  "PMKT-TV-06": [
+    "Chỉ check file bảo trì khi khách yêu cầu tách data. Xử lý online tối đa 30 phút (20 phút chưa xong báo leader), tiếp nhận tối đa 5 khách cùng lúc; lỗi trên 45 phút mới phải báo khách. Tạo ticket trong vòng 3 ngày sau khi hỗ trợ và chỉ cần đóng ticket vào cuối quý.",
+    "Không cần check file bảo trì trước khi hỗ trợ nếu gọi qua tổng đài nhánh 3. Xử lý online tối đa 20 phút (15 phút chưa xong tự xin backup về kiểm mà không cần báo leader), tiếp nhận tối đa 2 khách cùng lúc. Tạo ticket ngay trong ngày, chỉ điền nội dung lỗi mà không cần điền Contact.",
+    "Check file bảo trì sau khi đã kết thúc hỗ trợ xong. Xử lý online tối đa 10 phút (5 phút chưa xong báo leader), chỉ tiếp nhận tối đa 1 khách tại một thời điểm; nếu cần trên 15 phút phải từ chối hỗ trợ. Tạo ticket chậm nhất cuối tuần và không bắt buộc đóng hết ticket cuối tháng."
+  ],
+  "PMKT-HN-17-01": [
+    "Chỉ nhập 1 dòng duy nhất bằng hiệu số giữa tổng dư Nợ và tổng dư Có trên màn hình Số dư tài khoản, rồi bấm vào cột Chi tiết để phân bổ lại theo từng khách hàng.",
+    "Vào cột Chi tiết trên màn hình Số dư tài khoản nhập từng khách hàng trước, phần mềm sẽ tự động cộng gộp ra 1 dòng số dư tổng ở ngoài sau khi bấm Lưu.",
+    "Không nhập số dư trên màn hình Số dư tài khoản mà phải lập Phiếu thu và Phiếu kế toán tại ngày đầu năm để ghi nhận công nợ 1311 cho từng khách."
+  ],
+  "PMKT-HN-17-02": [
+    "Chọn đúng ngày đầu tiên của năm tài chính bắt đầu dùng phần mềm.",
+    "Chọn ngày kết thúc tháng đầu tiên của năm tài chính sử dụng phần mềm.",
+    "Chọn ngày mua CCDC ghi trên hoá đơn gốc kể cả trước đó nhiều năm."
+  ],
+  "PMKT-HN-17-03": [
+    "Bấm nút Mới trước rồi điền mã hàng hoá, số lượng, giá trị, sau đó mới chọn kho cho từng dòng ở cột Kho phía trên.",
+    "Không cần chọn kho trên màn hình này vì phần mềm tự mặc định nhập tất cả vào kho chính, sau khi bấm Lưu mới chuyển kho.",
+    "Vào Phân hệ nghiệp vụ → Mua hàng → Hoá đơn để nhập tồn đầu năm rồi bấm Tính giá vốn thay vì màn hình Tồn kho vật tư hàng hoá."
+  ],
+  "PMKT-HN-17-04": [
+    "Do chưa chạy bước Tính giá vốn cuối kỳ và Kết chuyển cuối kỳ nên báo cáo 6.1 chưa tổng hợp hoá đơn GTGT mua vào.",
+    "Do phiếu nhập mua đó lập bằng tiền mặt thay vì chuyển khoản qua ngân hàng nên không hiển thị trên bảng kê thuế 6.1.",
+    "Do chưa bấm vào màn hình Hoá đơn trong phân hệ Mua hàng để duyệt lại trạng thái hoá đơn trước khi mở báo cáo 6.1."
+  ],
+  "PMKT-HN-17-05": [
+    "Vào Phân hệ nghiệp vụ → Mua hàng → Nhập mua sơ chế để ghi nhận thẳng vào tài khoản kho rồi cuối tháng tự xuất kho hỏng huỷ.",
+    "Vào Phân hệ nghiệp vụ → Mua hàng → Hoá đơn, giữ nguyên Tài khoản mua mặc định vì màn hình này tự hạch toán về tài khoản kho trước khi phân bổ.",
+    "Vào Phân hệ nghiệp vụ → Kho → Xuất kho hỏng huỷ để lập chứng từ và chỉ cần chọn Mục chi phí, không dùng phân hệ Mua hàng."
+  ],
+  "PMKT-HN-17-06": [
+    "Có. Màn hình Nhập mua sơ chế cho phép tách tối đa 5 loại bán thành phẩm khác nhau từ cùng một nguyên liệu thô.",
+    "Có, miễn là tổng tỷ lệ thu hồi của các bán thành phẩm cộng lại đúng bằng 100% khối lượng nguyên liệu thô.",
+    "Không dùng được cho 1 loại mà chỉ áp dụng khi sau sơ chế thu được từ 2 loại bán thành phẩm trở lên."
+  ],
+  "PMKT-HN-17-07": [
+    "Có. Sửa trực tiếp trên dòng định lượng cũ rồi đổi Ngày hiệu lực sang ngày mới để phần mềm tự tách hai giai đoạn.",
+    "Phải xoá dòng định lượng cũ đi rồi mới nhập lại dòng định lượng mới, nếu không phần mềm sẽ cộng dồn cả hai công thức.",
+    "Có thể sửa thẳng vào dòng định lượng cũ nếu chưa chạy Kết chuyển cuối kỳ, còn các chứng từ trước đó vẫn giữ nguyên."
+  ],
+  "PMKT-HN-17-08": [
+    "Phải chạy lại ngay Kết chuyển cuối kỳ cho toàn bộ tháng đó.",
+    "Phải xoá dữ liệu POS rồi vào POS → Nhận dữ liệu từ POS kéo lại.",
+    "Không cần chạy lại gì vì phần mềm tự cập nhật phiếu xuất kho."
+  ],
+  "PMKT-HN-17-09": [
+    "Chỉ cần khai báo tên phương thức thanh toán ở POS > Nhận dữ liệu từ POS và bỏ trống ô Thu/Cnợ để phần mềm tự động hạch toán công nợ.",
+    "Không cần khai báo trong Danh mục phương thức thanh toán trước, chỉ cần tích ô Thu/Cnợ khi Nhận dữ liệu thì phần mềm tự tạo mã mới.",
+    "Khai báo phương thức thanh toán trong mục Kết chuyển cuối kỳ rồi chạy Tiện ích > Tạo xuất kho định lượng ngay sau khi Nhận dữ liệu."
+  ],
+  "PMKT-HN-18-01": [
+    "Có. Bạn sửa trực tiếp vào bảng định mức cũ rồi chạy lại Tính giá vốn cuối kỳ là các chứng từ mới tự nhận công thức mới.",
+    "Phải xoá bảng định mức cũ đi rồi nhập lại từ đầu không cần điền ngày hiệu lực, để phần mềm tự áp dụng cho cả tháng.",
+    "Có thể sửa thẳng vào bảng định mức cũ nếu đã chạy Kết chuyển cuối kỳ cho tháng trước, vì chứng từ cũ đã bị khoá."
+  ],
+  "PMKT-HN-18-02": [
+    "Chạy Bước 2 và Bước 3 cho thành phẩm bán trước, rồi mới chạy ngược lại bán thành phẩm cấp cuối, cấp 2, cấp 1 và cuối cùng là Bước 1.",
+    "Chỉ cần chạy Bước 1, Bước 2 và Bước 3 một lần duy nhất cho thành phẩm bán, phần mềm sẽ tự động tính dây chuyền qua mọi cấp bán thành phẩm.",
+    "Chạy đồng thời Bước 2 cho tất cả các cấp từ cấp 1 đến thành phẩm bán xong hết một lượt, sau đó mới quay lại chạy Bước 3 và cuối cùng mới tính Bước 1."
+  ],
+  "PMKT-HN-18-03": [
+    "Tổng số tiền sau phân bổ phải lớn hơn tổng số tiền trước phân bổ do cộng thêm giá vốn nguyên liệu, và chỉ cần gắn mã sản phẩm cho chi phí trực tiếp.",
+    "Kiểm tra số dư cuối kỳ trên báo cáo 1.3 Sổ ngân hàng và đối chiếu xem tổng chi phí trả lại nhà cung cấp đã về 0 chưa.",
+    "Tổng số tiền sau phân bổ phải bằng 0 sau khi kết chuyển, và mọi chứng từ xuất kho đều tự động xoá khỏi màn Tập hợp và phân bổ chi phí."
+  ],
+  "PMKT-HN-18-04": [
+    "Xuất điều chuyển nội bộ có tính doanh thu cho đơn vị xuất, còn Bán nội bộ không tính doanh thu. Chỉ Bán nội bộ mới tự sinh phiếu nhập ở đơn vị nhận.",
+    "Cả Bán nội bộ và Xuất điều chuyển nội bộ đều không tính doanh thu cho đơn vị xuất, nhưng đơn vị nhận phải tự lập tay phiếu nhập kho thay vì tự sinh.",
+    "Cả hai cách đều tính doanh thu cho đơn vị xuất như bán ra ngoài, chỉ khác là Xuất điều chuyển nội bộ không tự sinh phiếu nhập ở đơn vị nhận."
+  ],
+  "PMKT-HN-18-05": [
+    "Có. Khi phiếu nhập nội bộ chưa duyệt, đơn vị nhận tự sửa thẳng số lượng thực nhận trên phiếu nhập rồi bấm Duyệt, phần mềm tự cập nhật ngược lại phiếu xuất.",
+    "Đơn vị nhận phải xoá phiếu nhập nội bộ chưa duyệt đó đi rồi vào Mua hàng > Hoá đơn tự nhập lại một phiếu nhập mua mới đúng bằng số hàng thực nhận.",
+    "Đơn vị nhận cứ bấm Duyệt phiếu nhập nội bộ theo số lượng cũ trước, rồi lập thêm một phiếu Xuất kho hỏng huỷ để trừ đi phần chênh lệch thiếu."
+  ],
+  "PMKT-HN-18-06": [
+    "Đơn vị nhận không cần xoá phiếu nhập đã duyệt mà báo đơn vị xuất sửa thẳng trên phiếu xuất gốc, hệ thống tự động ghi đè lên phiếu nhập đã duyệt.",
+    "Đơn vị xuất phải huỷ và xoá phiếu xuất gốc trước thì đơn vị nhận mới xoá được phiếu nhập nội bộ đã duyệt ở phía mình.",
+    "Không xoá được phiếu nhập đã duyệt; hai bên phải giữ nguyên chứng từ cũ và lập phiếu Xuất trả lại NCC ở cả đơn vị nhận lẫn đơn vị xuất để bù trừ."
+  ],
+  "PMKT-HN-18-07": [
+    "Vào Phân hệ & nghiệp vụ → Kho → Xuất trả lại NCC.",
+    "Vào Phân hệ nghiệp vụ → Mua hàng → Hoá đơn.",
+    "Vào Phân hệ & nghiệp vụ → Kho → Kiểm kê."
+  ],
+  "PMKT-HN-18-08": [
+    "Để phần mềm tự động khấu trừ giá trị hàng hỏng huỷ vào công nợ phải trả nhà cung cấp trên báo cáo 2.6.",
+    "Để cuối tháng khi chạy Tiện ích > Tạo xuất kho định lượng, phần mềm tự bỏ qua các món hỏng huỷ này.",
+    "Để bảng kê thuế GTGT mua vào 6.1 tự động loại bỏ các hoá đơn tương ứng với số hàng bị hỏng huỷ."
+  ],
+  "PMKT-HN-18-09": [
+    "Đặt tài khoản Nợ 1311, sau đó đối chiếu lại công nợ trên báo cáo 3.5 Bảng kê doanh thu đối chiếu với POS.",
+    "Đặt tài khoản Nợ 152, sau đó đối chiếu lại số liệu trên báo cáo 1.3 Sổ ngân hàng trong Sổ kế toán.",
+    "Đặt tài khoản Nợ 242, sau đó đối chiếu lại trên báo cáo 6.1 Bảng kê thuế GTGT mua vào."
+  ],
+  "PMKT-HN-18-10": [
+    "Do bên IVT chưa bấm duyệt công thức mới nên chưa đồng bộ sang PMKT; chỉ cần chờ 15 phút là PMKT tự động cập nhật định lượng và chạy xuất kho.",
+    "Công thức chế biến bên IVT tự động đồng bộ sang PMKT mỗi khi kéo POS > Nhận dữ liệu từ POS, nguyên nhân chỉ là khách chưa chạy Kết chuyển cuối kỳ.",
+    "Do khách chưa tắt công tắc đồng bộ ở Danh mục phương thức thanh toán; chỉ cần vào Tiện ích > Tạo xuất kho định lượng thì PMKT tự kéo định mức từ IVT về."
+  ],
+  "PMKT-HN-18-11": [
+    "Yêu cầu khách cúp máy gọi lại ngay tổng đài và bấm phím 1 để gặp bộ phận hỗ trợ phần mềm bán hàng vì kỹ thuật nhánh 3 không được phép chuyển máy.",
+    "Tự tiếp nhận và xử lý luôn lỗi máy POS bán hàng để tính vào ticket cuối tháng, đồng thời dặn khách lần sau cứ bấm phím 3 để được hỗ trợ cả POS lẫn PMKT.",
+    "Xin phép giữ máy để chuyển sang bộ phận hỗ trợ phần mềm bán hàng, đồng thời hướng dẫn khách lần sau bấm phím 4 để gặp PMBH (phím 2 gặp PMKT)."
+  ],
+  "PMKT-HN-18-12": [
+    "Thời gian tối đa xử lý hoàn thành một vấn đề online là 30 phút; sau 20 phút chưa xong mới báo leader. Nếu lỗi cần trên 45 phút mới phải xin backup dữ liệu mang về kiểm.",
+    "Thời gian tối đa xử lý hoàn thành một vấn đề online là 10 phút; sau 5 phút chưa xong phải tự ngắt kết nối và hẹn khách gọi lại vào ca sau mà không cần xin backup dữ liệu.",
+    "Không giới hạn thời gian xử lý online qua điện thoại miễn là giải quyết dứt điểm ngay trong cuộc gọi; chỉ xin backup dữ liệu khi khách chủ động yêu cầu mang về kiểm."
+  ],
+  "PMKT-HN-19-01": [
+    "Lập trên Phiếu báo nợ (Phân hệ nghiệp vụ → Kế toán tiền → Báo nợ), không lập trên Phiếu thu để tránh trùng bút toán.",
+    "Phải lập đồng thời cả Phiếu báo nợ khi rút ở ngân hàng và Phiếu thu khi nhập quỹ tiền mặt thì mới khớp hai sổ.",
+    "Lập trên Phiếu kế toán (Phân hệ nghiệp vụ → Kế toán tiền → Phiếu kế toán), vì Phiếu thu chỉ dùng cho thu bán hàng."
+  ],
+  "PMKT-HN-19-02": [
+    "Lập trên Phiếu báo có (Phân hệ nghiệp vụ → Kế toán tiền → Báo có), không lập trên Phiếu chi.",
+    "Phải lập cả Phiếu chi tiền mặt lẫn Phiếu báo có ngân hàng cùng một số tiền để ghi nhận đủ hai bên.",
+    "Lập trên Phiếu kế toán (Phân hệ nghiệp vụ → Kế toán tiền → Phiếu kế toán) thay cho Phiếu chi."
+  ],
+  "PMKT-HN-19-03": [
+    "Mở Báo cáo → Bán hàng → 3.5 Bảng kê doanh thu đối chiếu với POS để xem toàn bộ phiếu báo có và báo nợ.",
+    "Mở Báo cáo → Tài sản cố định → 7.1 Sổ chi tiết tài sản cố định hoặc bảng kê thuế GTGT mua vào 6.1.",
+    "Mở Phân hệ & nghiệp vụ → Kho → Tồn kho thực tế; nếu có công nợ thì xem trên Báo cáo đối chiếu thu ngân."
+  ],
+  "PMKT-HN-19-04": [
+    "Vào Phân hệ nghiệp vụ → Kế toán tiền → Báo nợ hoặc Phiếu chi để lập bút toán trích lương cuối tháng.",
+    "Vào Tổng hợp → Kết chuyển cuối kỳ để phần mềm tự sinh bút toán trích lương và bảo hiểm cuối tháng.",
+    "Vào Phân hệ nghiệp vụ → Mua hàng → Hoá đơn và chọn Mục chi phí lương để hạch toán vào cuối tháng."
+  ],
+  "PMKT-HN-19-05": [
+    "Dùng Phiếu báo có (Phân hệ nghiệp vụ → Kế toán tiền → Báo có), hạch toán Nợ 1121 / Có 3341.",
+    "Dùng Phiếu báo nợ (Phân hệ nghiệp vụ → Kế toán tiền → Báo nợ), hạch toán Nợ 1121 / Có 3341.",
+    "Dùng Phiếu chi (Phân hệ nghiệp vụ → Kế toán tiền → Phiếu chi), hạch toán Nợ 3341 / Có 1111."
+  ],
+  "PMKT-HN-19-06": [
+    "Gõ số lượng bằng 0 cho các mặt hàng không kiểm kê trong đợt này để phần mềm tự động giữ nguyên số tồn sổ sách.",
+    "Giữ nguyên dòng mặt hàng đó trên giao diện kiểm kê và để trống ô số lượng để phần mềm tự bỏ qua khi lưu phiếu.",
+    "Bấm Duyệt phiếu kiểm kê trước rồi sang Phân hệ & nghiệp vụ → Kho → Xuất kho hỏng huỷ để bỏ bớt mặt hàng không kiểm kê."
+  ],
+  "PMKT-HN-19-07": [
+    "Phải chạy xong Kết chuyển cuối kỳ và Khoá sổ dữ liệu tháng đó trước khi mở màn hình Kho → Kiểm kê.",
+    "Chỉ cần nhập xong số dư đầu kỳ ở Tồn kho vật tư hàng hoá, còn bước tính giá vốn phải chạy sau khi kiểm kê.",
+    "Phải lập trước phiếu Xuất kho hỏng huỷ cho toàn bộ hàng chênh lệch rồi mới vào màn Kho → Kiểm kê."
+  ],
+  "PMKT-HN-19-08": [
+    "Có. Sửa trực tiếp các phiếu nhập hoặc xuất trong tháng bình thường rồi chạy lại Kết chuyển cuối kỳ là phiếu kiểm kê tự cập nhật.",
+    "Có thể sửa phiếu xuất kho trong tháng, chỉ không được thêm mới hoặc sửa phiếu nhập mua hàng sau khi đã kiểm kê.",
+    "Chỉ cần vào Kho > Tồn kho thực tế xoá số lượng đã nhập là được quay lại sửa toàn bộ chứng từ nhập xuất trong tháng."
+  ],
+  "PMKT-HN-20-01": [
+    "Vì bước Tính giá vốn cuối kỳ tự động sinh luôn thẻ CCDC mới, không cần tập hợp phát sinh nợ 242.",
+    "Do phần mềm chỉ cho phép chạy Tính giá vốn cuối kỳ sau khi đã hoàn thành phân bổ chi phí trả trước và Kết chuyển cuối kỳ.",
+    "Vì phiếu xuất kho CCDC chỉ ghi nhận số lượng, còn đơn giá lấy từ báo cáo 7.1 Sổ chi tiết tài sản cố định sau khi kết chuyển."
+  ],
+  "PMKT-HN-20-02": [
+    "Xoá hẳn thẻ CCDC vừa tạo khỏi màn hình phân bổ trong tháng này, sang tháng sau khi nào muốn phân bổ mới vào tập hợp lại phát sinh.",
+    "Không chạy phân bổ trong tháng phát sinh mà sửa trực tiếp Ngày hiệu lực trên phiếu xuất kho sang đầu tháng sau để phần mềm tự bỏ qua.",
+    "Vẫn tập hợp phát sinh tạo thẻ và bấm Hủy kết quả kết chuyển ngay sau đó, không cần sửa cột Tháng htại trên thẻ."
+  ],
+  "PMKT-HN-20-03": [
+    "Biết rõ thẻ dùng Chi phí → Kiểm kê công cụ dụng cụ; không biết thuộc thẻ nào dùng Chi phí → Ghi giảm công cụ dụng cụ (phần mềm tự trừ vào thẻ mới nhất).",
+    "Cả hai trường hợp đều dùng chung menu Phân hệ & nghiệp vụ → Kho → Xuất kho hỏng huỷ chứ không thao tác trong mục Chi phí.",
+    "Không biết thuộc thẻ nào thì phần mềm tự trừ đều giá trị còn lại vào tất cả các thẻ đang hoạt động thay vì trừ vào thẻ lâu nhất."
+  ],
+  "PMKT-HN-20-04": [
+    "Ngày hiệu lực phải nhỏ hơn hẳn Ngày đưa vào sử dụng ít nhất 1 ngày.",
+    "Ngày hiệu lực bắt buộc trùng ngày Kết chuyển cuối kỳ của tháng đó.",
+    "Ngày đưa vào sử dụng phải lớn hơn Ngày hiệu lực và sau ngày thanh lý."
+  ],
+  "PMKT-HN-20-05": [
+    "Lập Phiếu kế toán ghi giảm nguyên giá trước rồi mới chạy Tính khấu hao TSCĐ kỳ thanh lý và cập nhật Thanh lý trên thẻ TSCĐ sau cùng.",
+    "Cập nhật Thanh lý trên thẻ TSCĐ xong thì phần mềm tự động sinh Phiếu kế toán ghi giảm nguyên giá mà không cần chạy Tính khấu hao hay xem báo cáo 7.1.",
+    "Chỉ cần lập Phiếu thu tiền bán thanh lý ở Kế toán tiền rồi bấm Ghi giảm công cụ dụng cụ, không cần cập nhật trên thẻ TSCĐ hay chạy khấu hao."
+  ],
+  "PMKT-HN-20-06": [
+    "Mở Báo cáo → Sổ kế toán → 1.3 Sổ ngân hàng hoặc báo cáo 2.6 Bảng tổng hợp phát sinh công nợ.",
+    "Mở Báo cáo → Bán hàng → 3.5 Bảng kê doanh thu đối chiếu với POS hoặc bảng kê thuế GTGT mua vào 6.1.",
+    "Mở Phân hệ & nghiệp vụ → Kho → Tồn kho thực tế hoặc màn Tập hợp và phân bổ chi phí."
+  ],
+  "PMKT-HN-20-07": [
+    "Có, chỉ cần bấm thẳng nút Chạy kết chuyển thì phần mềm tự động tính lại và ghi đè lên kết quả kết chuyển cũ.",
+    "Không được chạy lại kết chuyển trong tháng đó nữa, phải giữ nguyên kết quả cũ rồi dồn chứng từ thiếu sang tháng sau.",
+    "Chỉ cần chạy lại bước Tính giá vốn cuối kỳ và Tính khấu hao TSCĐ là bút toán kết chuyển tự động cập nhật theo."
+  ],
+  "PMKT-HN-20-08": [
+    "Vào Tổng hợp → Kết chuyển cuối kỳ trước, sau đó mới chạy Tính khấu hao TSCĐ và các bút toán phân bổ cuối tháng.",
+    "Hai bước chạy độc lập theo thứ tự nào cũng cho ra cùng một số liệu lãi lỗ cuối kỳ.",
+    "Khi bấm Tổng hợp → Kết chuyển cuối kỳ, phần mềm tự động chạy luôn Tính khấu hao TSCĐ nên không cần chạy riêng."
+  ],
+  "PMKT-HN-20-09": [
+    "Mặt hàng kiểm kê ra bằng 0 thì xoá dòng khỏi giao diện kiểm kê; mặt hàng không kiểm kê đến thì giữ nguyên dòng và gõ số lượng bằng 0.",
+    "Cả mặt hàng kiểm kê bằng 0 lẫn mặt hàng không kiểm kê đến đều để trống ô số lượng trên giao diện kiểm kê rồi bấm Lưu.",
+    "Cả hai trường hợp đều phải gõ đúng số lượng đang hiện trên sổ sách để phần mềm không tự sinh phiếu điều chỉnh."
+  ],
+  "PMKT-HN-20-10": [
+    "Vì xoá bớt index sẽ làm phần mềm mất khả năng lưu chứng từ mới và tự bật lại chế độ AUTO_CLOSE trên database model.",
+    "Vì nút thắt lưu phiếu nằm ở tốc độ đọc đĩa và ghi log quá chậm, nên phải tạo thêm thật nhiều index mới vào ban ngày để tăng tốc lưu phiếu.",
+    "Vì xoá bớt index chỉ làm chậm bước Kết chuyển cuối kỳ, còn khi lưu phiếu đơn lẻ nguyên nhân chính là client 32-bit bị tràn bộ nhớ 2.048 MB."
+  ],
+  "PMKT-HN-20-11": [
+    "Có. Chỉ cần nhập cả 2 phần bán thành phẩm trên cùng một chứng từ tại màn hình Nhập mua sơ chế rồi chia tỷ lệ giá vốn.",
+    "Có, miễn là hai phần bán thành phẩm cùng đưa vào một kho chung và chưa chạy bước Tính giá vốn cuối kỳ.",
+    "Không, màn hình Nhập mua sơ chế chỉ dùng khi sơ chế từ 2 loại bán thành phẩm trở lên, không dùng cho 1 loại."
+  ],
+  "PMKT-HL-01": {
+    "nguyen_nhan": [
+      "Khách gọi đúng nhánh tổng đài của PMBH nhưng tổng đài tự chuyển nhầm sang nhánh 3 của PMKT do lỗi cấu hình.",
+      "Khách chưa gia hạn hợp đồng bảo trì BT nên tổng đài không cho gặp trực tiếp kỹ thuật PMBH mà đẩy sang nhánh 3.",
+      "Nhánh 3 là nhánh tổng hợp kiêm cả hỗ trợ PMBH, bán phần mềm mới và tách data cho kỹ thuật viên trực tiếp xử lý."
+    ],
+    "huong_xu_ly": [
+      "Nếu hỏi PMBH: hướng dẫn khách cúp máy gọi lại phím 1. Nếu hỏi mua phần mềm: cho khách số điện thoại cá nhân của sale để tự liên hệ. Nếu xin tách data: kỹ thuật tự tách luôn trên máy khách.",
+      "Nếu hỏi PMBH: tự hỗ trợ luôn lỗi máy POS trên TeamViewer rồi tạo ticket KPI. Nếu hỏi mua phần mềm: báo giá trực tiếp qua điện thoại. Nếu xin tách data: từ chối vì ngoài phạm vi hỗ trợ.",
+      "Nếu hỏi PMBH: chuyển sang bộ phận kế toán qua phím 4 và dặn lần sau bấm phím 3. Nếu hỏi mua phần mềm hoặc tách data: yêu cầu khách gửi email tới ke.toan@ipos.vn thay vì ghi nhận thông tin."
+    ]
+  },
+  "PMKT-HL-02": {
+    "nguyen_nhan": [
+      "Do khách chưa có mã bảo trì HT/BT nên không gọi được qua tổng đài 19004766 nhánh 3.",
+      "Do máy trạm của khách bị lỗi không cài được phần mềm UltraViewer hay TeamViewer mới.",
+      "Do khách quên tên kỹ thuật viên phụ trách và mất số hợp đồng khi gọi lên nhánh 2."
+    ],
+    "huong_xu_ly": [
+      "Cho khách SĐT cá nhân nếu khách là hợp đồng BT còn hạn và giữ nguyên UltraViewer mở sẵn cả ngày để tiện hỗ trợ lần sau; nếu xin SĐT cấp trên thì chuyển thẳng máy cho trưởng phòng.",
+      "Chỉ từ chối giữ UltraViewer nhưng vẫn gửi SĐT cá nhân qua khung chat TeamViewer cho khách tiện nhắn tin; nếu xin SĐT giám đốc thì nhắn vào group Phần mềm kế toán IPOS.",
+      "Yêu cầu khách tắt máy gọi lại tổng đài 19004766 bấm phím 2 để gặp thẳng cấp quản lý hoặc giữ nguyên TeamViewer để kỹ thuật trực tiếp nhận khiếu nại."
+    ]
+  },
+  "PMKT-HL-03": {
+    "nguyen_nhan": [
+      "Do máy khách chạy bản 32-bit hết bộ nhớ 2.048 MB làm ngắt kết nối TeamViewer sau 15 phút.",
+      "Do khách hết thời hạn bảo trì KHT/KBT nên hệ thống tự động ngắt cuộc gọi tổng đài sau 10 phút.",
+      "Do kỹ thuật nhận quá 1 khách cùng lúc nên phần mềm UltraViewer tự đóng kết nối cũ."
+    ],
+    "huong_xu_ly": [
+      "Chờ khách chủ động gọi lại tổng đài nếu rớt mạng; quá 20 phút chưa xong mới báo leader và xử lý cố qua UltraViewer tới khi xong mà không xin backup DB. Chỉ tạo ticket vào cuối tháng để chốt KPI.",
+      "Tự tắt TeamViewer nếu khách không trả lời chat sau 3 phút và không cần để lại file note; chỉ kiểm tra trạng thái bảo trì sau khi đã sửa xong lỗi và bỏ qua việc tạo ticket nếu vượt quá 15 phút.",
+      "Nếu rớt mạng thì nhắn tin qua SĐT cá nhân cho khách; quá 15 phút chưa xong báo thẳng giám đốc qua email ke.toan@ipos.vn và yêu cầu khách không dùng máy cho tới hôm sau."
+    ]
+  },
+  "PMKT-HL-04": {
+    "nguyen_nhan": [
+      "Chưa chạy Tiện ích > Tạo xuất kho định lượng và chưa chạy Kết chuyển cuối kỳ nên doanh thu trên PMKT chưa cập nhật đủ từ POS.",
+      "Do thanh toán bằng voucher tự động hạch toán vào công nợ 3311 thay vì doanh thu, còn kéo chi tiết hay tổng hợp luôn ra cùng số lượng chứng từ.",
+      "Do chưa khai báo đủ thông tin hoá đơn GTGT gồm số seri và ký hiệu mẫu hoá đơn trên báo cáo 3.5 Bảng kê doanh thu đối chiếu với POS."
+    ],
+    "huong_xu_ly": [
+      "Vào POS > Nhận dữ liệu từ POS kéo gộp cả tháng một lần; mở báo cáo 6.1 đối chiếu doanh thu rồi vào Phiếu thu tự nhập lại toàn bộ giao dịch thanh toán voucher.",
+      "Xoá hết chứng từ bán hàng trong tháng, chạy lại Tiện ích > Tạo xuất kho định lượng rồi kiểm tra doanh thu bằng báo cáo 2.6 Bảng tổng hợp phát sinh công nợ.",
+      "Mở Danh mục phương thức thanh toán tạo thêm mã voucher rồi kéo đè lại POS là tự sinh doanh thu; đối chiếu lại bằng báo cáo 1.3 Sổ ngân hàng."
+    ]
+  },
+  "PMKT-HL-05": {
+    "nguyen_nhan": [
+      "Ở Cách 1: quên tích ô Thu/Cnợ khi chạy POS > Nhận dữ liệu từ POS. Ở Cách 2: lập Phiếu thu nhưng chọn nhầm đối tượng 'thu ngân nhà hàng' thay vì từng khách hàng mua lẻ.",
+      "Ở cả Cách 1 và Cách 2 đều do chưa chạy Tiện ích > Tạo xuất kho định lượng và chưa Kết chuyển cuối kỳ nên tiền thu vẫn treo trên tài khoản 3311.",
+      "Ở Cách 2: do khai báo thiếu số seri và ngày hoá đơn GTGT trong Danh mục phương thức thanh toán nên phần mềm chặn không cho sinh Phiếu thu và Báo có."
+    ],
+    "huong_xu_ly": [
+      "Không cần hỏi Cách 1 hay Cách 2, mở ngay báo cáo 6.1 đối chiếu thu ngân rồi xoá toàn bộ dữ liệu POS trong tháng để kéo lại mà không tích ô Thu/Cnợ.",
+      "Với Cách 1 thì sửa đối tượng từ 'thu ngân nhà hàng' sang tên từng khách hàng; với Cách 2 thì vào Tiện ích > Tạo xuất kho định lượng để phần mềm tự tạo phương thức thanh toán.",
+      "Mở Báo cáo > Sổ kế toán > 1.3 Sổ ngân hàng kiểm tra số dư, sau đó lập thêm Phiếu kế toán chuyển công nợ từ 'thu ngân nhà hàng' sang tài khoản 242."
+    ]
+  },
+  "PMKT-HL-06": {
+    "nguyen_nhan": [
+      "Do phiếu nhập mua chưa chạy Tính giá vốn cuối kỳ nên bảng kê 6.1 không hiện hoá đơn; còn Mua hàng > Hoá đơn luôn tự động ghi nhận vào tài khoản 242.",
+      "Do phiếu nhập mua thanh toán bằng tiền mặt nên bị ẩn khỏi bảng kê 6.1; còn Mua hàng > Hoá đơn chỉ dùng cho các mặt hàng nhập vào kho chính.",
+      "Do chưa tích ô Thu/Cnợ khi Nhận dữ liệu từ POS nên hoá đơn mua vào không lên bảng kê 6.1; còn Mua hàng > Hoá đơn không cho phép sửa Tài khoản mua."
+    ],
+    "huong_xu_ly": [
+      "Xoá phiếu nhập mua cũ đi để lập lại bên Phân hệ & nghiệp vụ > Kho > Kiểm kê; với Mua hàng > Hoá đơn phải giữ nguyên tài khoản kho mặc định để khớp báo cáo 6.1.",
+      "Chạy lại Kết chuyển cuối kỳ để hoá đơn tự nhảy vào bảng kê 6.1; với Mua hàng > Hoá đơn chỉ cần điền số seri và ký hiệu mẫu hoá đơn chứ không đổi Tài khoản mua.",
+      "Mở báo cáo 2.6 để bổ sung số hoá đơn GTGT cho phiếu nhập mua; với Mua hàng > Hoá đơn thì chuyển sang lập ở màn hình Nhập mua sơ chế để tự tách tài khoản."
+    ]
+  },
+  "PMKT-HL-07": {
+    "nguyen_nhan": [
+      "Do database đang bật AUTO_CLOSE và thiếu index trên bảng chứng từ nên phần mềm chặn không cho thêm, sửa, xoá và ẩn menu phân quyền.",
+      "Do đã bấm Tạo xuất kho định lượng ở Tiện ích nên toàn bộ chứng từ tháng trước bị khoá cứng và phải bấm Hủy kết quả kết chuyển mới phân quyền được.",
+      "Do user chưa nâng lên bản client 64-bit và chỉ bấm Lưu một lần duy nhất sau khi chọn xong toàn bộ phần hành thì phân quyền mới có hiệu lực."
+    ],
+    "huong_xu_ly": [
+      "Vào Hệ thống > Quản trị người sử dụng tích hết tất cả các tab phần hành rồi mới bấm Lưu một lần ở cuối cùng; chứng từ tự sinh thì xoá tay từng phiếu rồi nhập lại.",
+      "Khởi động lại SQL Server để nhả khoá DATE_LOCK, sau đó xoá user cũ tạo lại user mới ở Hệ thống > Quản trị người sử dụng mà không cần kiểm Danh sách đơn vị.",
+      "Vào Tổng hợp > Kết chuyển cuối kỳ bấm Hủy kết quả kết chuyển để mở khoá chứng từ tháng trước, rồi chạy Tiện ích > Tạo xuất kho định lượng để cấp lại quyền cho user."
+    ]
+  },
+  "PMKT-HL-08": {
+    "nguyen_nhan": [
+      "Uptime SQL Server trên 60 phút khiến bộ nhớ cache bị đầy làm chậm hệ thống; nút thắt lưu phiếu là đọc đĩa và ghi log quá chậm nên cần xoá bớt index.",
+      "Restart SQL Server giúp chỉ số wait stats chính xác hơn ngay lập tức; lưu phiếu chậm là do thiếu index nên cần chạy tạo và rebuild index ngay trong giờ hành chính.",
+      "Nút thắt lưu phiếu là do bản Express giới hạn 2.048 MB trên client 32-bit và AUTO_CLOSE chỉ ảnh hưởng khi mở báo cáo bán hàng."
+    ],
+    "huong_xu_ly": [
+      "Restart SQL Server ngay để làm sạch cache, sau 5 phút đọc lại wait stats rồi xoá bớt index trên các bảng ít dùng và chạy rebuild index ngay trong giờ hành chính.",
+      "Đo ngay wait stats dù uptime dưới 60 phút để không lỡ ca hỗ trợ; bật AUTO_SHRINK và AUTO_CLOSE để thu gọn dung lượng tempdb giúp lưu phiếu nhanh hơn.",
+      "Bỏ qua kiểm tra uptime và DB model, chỉ cần tạo thêm index mới ngay vào ban ngày cho bảng chứng từ rồi yêu cầu khách cài lại bản client 64-bit."
+    ]
+  },
+  "PMKT-HL-09": {
+    "nguyen_nhan": [
+      "Do máy trạm đó cài bản client 32-bit còn các máy khác chạy bản 64-bit, hoặc do chưa chạy Kết chuyển cuối kỳ cho đơn vị đó.",
+      "Do database đang thiếu index nên chỉ ảnh hưởng một vài máy trạm, còn các máy khác vẫn đọc cache từ client mà không cần kết nối SQL Server.",
+      "Do khách quên bấm Khoá sổ dữ liệu tháng trước khiến máy trạm đó bị lỗi OutOfMemoryException tại BESReport.Prepare()."
+    ],
+    "huong_xu_ly": [
+      "Restart SQL Server ngay lập tức để xoá blocking, sau đó bật cả AUTO_CLOSE lẫn AUTO_SHRINK trên database nghiệp vụ và giữ nguyên database model.",
+      "Xoá bớt index trên database nghiệp vụ để giảm tải cho máy trạm chậm, không cần kiểm tra database model hay thử sang máy nhanh.",
+      "Cài lại bộ cài PMKT và nâng cấp riêng máy trạm chậm lên client 64-bit rồi bấm Hủy kết quả kết chuyển để chạy lại báo cáo."
+    ]
+  },
+  "PMKT-HL-10": {
+    "nguyen_nhan": [
+      "Do server SQL Server đang bật AUTO_CLOSE và thiếu index trên bảng báo cáo bán hàng nên câu truy vấn chạy quá thời gian chờ và làm sập SQL Server.",
+      "Do máy trạm chỉ có 2.048 MB RAM vật lý hoặc ổ đĩa chứa tempdb bị đầy, còn BES.MainUI.exe là ứng dụng 64-bit không bị giới hạn bộ nhớ.",
+      "Do người dùng chưa chạy Kết chuyển cuối kỳ và chưa tính giá vốn nên DataTable phải đọc thêm bảng công nợ 2.6 dẫn đến tràn bộ nhớ."
+    ],
+    "huong_xu_ly": [
+      "Đề xuất tạo thêm index cho bảng báo cáo bán hàng và chạy rebuild index ngay trong giờ hành chính, hoặc bật AUTO_SHRINK để giảm dung lượng DataTable.",
+      "Dùng công cụ vá cờ LARGE_ADDRESS_AWARE trực tiếp trên file BES.MainUI.exe 32-bit để nâng trần RAM lên 4 GB mà không cần đổi bản client hay lọc bớt kỳ báo cáo.",
+      "Restart SQL Server để giải phóng RAM cho server, sau đó vẫn giữ nguyên kỳ báo cáo dài và chạy lại tất cả đơn vị (ORGANIZATION_ID) một lần."
+    ]
+  }
+}
