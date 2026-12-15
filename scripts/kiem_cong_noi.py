@@ -137,8 +137,7 @@ def run_case_b_and_c(browser) -> None:
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
     check_contract(page)
 
-    # (c) Switch to tech role (#girl) before starting
-    page.locator("#girl").click()
+    # (c) Role is fixed to tech (no more #boy/#girl buttons)
     role_text = page.locator("#player-name").text_content()
     assert "Kỹ Thuật" in (role_text or ""), f"Role switch to tech failed: {role_text}"
 

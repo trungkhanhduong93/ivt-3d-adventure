@@ -28,6 +28,7 @@ window.IVTX = {
   setCameraOverride(fn|null),// fn(dt, camera) thay camera bám và khoá di chuyển; null trả camera về bám mượt 0,6 giây (không đổi pause)
   getSky(),                  // trả { top, horizon, fog, light } (hex và hệ số cường độ đèn mặt trời)
   setSky(p, giay = 2),       // chuyển dần sang { top, horizon, fog, light } trong giay giây
+  dichTruoc(),               // dịch trước shader mọi vật (cả vật đang ẩn) để lần đầu thấy đảo không khựng
   perf(),                    // trả chế độ máy hiện tại ("smooth" | "high" | "ultra") đọc từ localStorage "ivt_perf_mode"
   info(),                    // trả { calls, triangles, geometries, textures } từ renderer.info
   toast(text),

@@ -19,6 +19,8 @@ window.IVTX?.ready((ivtx) => {
   buildMoHinh(ivtx);
   buildBien(ivtx);
   buildCau(ivtx);
+  // Các phần khác cũng dựng trong ready: chờ hết lượt rồi mới dịch trước shader
+  setTimeout(() => ivtx.dichTruoc?.(), 0);
 
   let lastDao = daoTai(ivtx.player.position.x, ivtx.player.position.z) || "IVT";
 
