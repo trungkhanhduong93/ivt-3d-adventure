@@ -9,6 +9,7 @@ Trum đã chốt (15/12/2026):
 - Phong cách low-poly hoạt hình, màu pastel, đồng bộ Đảo Kho IVT. Không làm kiểu gần thật.
 - ACC: thị trấn tài chính. PMKT: thành phố máy chủ phát sáng.
 - Hiệu ứng nhiều, giữ ≥ 50 hình/giây, máy yếu tự tắt bớt.
+- Chia 9 việc, 4 đợt (3a tới 3d). Chạy thẳng tới cuối, không dừng chờ xem ảnh giữa chừng (15/12/2026).
 - Có: camera bay lượn lần đầu lên đảo, cầu mở có hoạt cảnh, PMKT ngả màu hoàng hôn khi đứng trên đảo.
 - Sửa luôn HUD sai vùng: tên vùng, bảng nhiệm vụ, bản đồ nhỏ trên đảo mới.
 
