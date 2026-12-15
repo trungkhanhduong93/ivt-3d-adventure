@@ -8,7 +8,7 @@ export function hoiCau(ivtx, q) {
       if (xong) return;
       xong = true;
       const nutTiep = document.getElementById("next-question");
-      const daChon = !!document.querySelector("#dialog .answer.correct, #dialog .answer.wrong, #dialog .answer:disabled");
+      const daChon = !!document.querySelector("#dialog .answer.correct");
       const daTraLoi = daChon || (nutTiep ? !nutTiep.hidden : false);
       resolve({ daTraLoi, correct: !!res?.correct });
     });
