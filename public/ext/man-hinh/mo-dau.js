@@ -1,6 +1,6 @@
-// Màn mở đầu khi tải trang: Tiếp tục, Chơi mới, Thi thử, Cài đặt.
+// Nút mở đầu nằm ngay trong màn chào #welcome: Tiếp tục, Chơi mới, Thi thử, Cài đặt.
 import { lay, xoa } from "../tien-do.js";
-import { hoiXacNhan, moMan, xoaCoGD } from "./goc.js";
+import { dongMan, hoiXacNhan, napCss, xoaCoGD } from "./goc.js";
 import { moChonPM } from "./chon-pm.js";
 import { moThi } from "./thi.js";
 
@@ -16,13 +16,19 @@ export function moManMoDau() {
   const coDuLieu = Object.keys(tienDo.cau || {}).length > 0;
   const coBatKyTienDo = coDuLieu || Object.keys(tienDo.thi || {}).length > 0 || (tienDo.diem || 0) > 0;
 
-  const { body } = moMan("mo-dau", {
-    tieuDe: "Quần đảo iPOS",
-    phuDe: "Đào tạo kỹ thuật viên 20 ngày",
-    hep: true,
-    coNutDong: false,
-    khongEsc: true,
-  });
+  const welcome = document.getElementById("welcome");
+  if (!welcome) return;
+  napCss();
+  // Quay lại từ màn chọn phần mềm: màn đó chưa tự đóng.
+  dongMan("chon-pm");
+  welcome.querySelector("[data-ivtx-mo-dau]")?.remove();
+  const play = document.getElementById("play");
+  if (play) play.style.display = "none";
+
+  // data-ivtx-mo-dau để test và sự kiện tiến độ tìm được khối nút.
+  const body = document.createElement("div");
+  body.className = "ivtx-welcome-actions";
+  body.dataset.ivtxMoDau = "1";
 
   const actions = document.createElement("div");
   actions.className = "ivtx-start-actions";
@@ -102,9 +108,11 @@ export function moManMoDau() {
   actions.appendChild(btnCaiDat);
 
   body.append(actions, boxThiThu);
+  if (play) play.before(body);
+  else welcome.appendChild(body);
 }
 
 // Xoá tiến độ (Cài đặt) khi màn mở đầu đang mở: vẽ lại để ẩn nút Tiếp tục.
 document.addEventListener("ivtx:tien-do", (e) => {
-  if (e.detail?.id === null && document.querySelector('[data-ivtx-man="mo-dau"]')) moManMoDau();
+  if (e.detail?.id === null && document.querySelector("[data-ivtx-mo-dau]")) moManMoDau();
 });

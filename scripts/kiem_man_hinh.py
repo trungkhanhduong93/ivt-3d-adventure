@@ -54,9 +54,13 @@ def kiem_nut_44px(page, scope_selector: str) -> None:
 def case_a(page, shot_path: Path | None = None) -> None:
     page.goto(BASE_URL, wait_until="networkidle")
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
-    mo_dau = page.locator('[data-ivtx-man="mo-dau"]')
+    mo_dau = page.locator('[data-ivtx-mo-dau]')
     mo_dau.wait_for(state="visible", timeout=5000)
-    kiem_nut_44px(page, '[data-ivtx-man="mo-dau"]')
+    kiem_nut_44px(page, '[data-ivtx-mo-dau]')
+    # Màn chào phải thấy được: không hộp che, nút nằm trong #welcome.
+    assert page.locator('[data-ivtx-man]').count() == 0, "Hop che man chao van mo"
+    assert page.locator('#welcome [data-ivtx-mo-dau]').count() == 1, "Nut mo dau khong nam trong #welcome"
+    assert page.locator('#welcome').is_visible(), "#welcome bi an"
     if shot_path:
         IMG_DIR.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(shot_path))

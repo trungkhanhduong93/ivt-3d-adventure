@@ -178,7 +178,7 @@ def trigger_day1_and_answer_3(page, use_touch: bool = False, shot_path: Path | N
     # Reload -> Tiep tuc -> kiem tra tien do con
     page.reload(wait_until="networkidle")
     page.wait_for_function("() => !!window.IVTX", timeout=10000)
-    page.locator('[data-ivtx-man="mo-dau"]').wait_for(state="visible", timeout=5000)
+    page.locator('[data-ivtx-mo-dau]').wait_for(state="visible", timeout=5000)
     enter_island(page, "IVT", use_touch=use_touch, continue_save=True)
 
     page.wait_for_function(
@@ -214,7 +214,7 @@ def ca1_desktop_new_player(browser) -> tuple[bool, str]:
         page.wait_for_function("() => !!window.IVTX", timeout=10000)
 
         step = "man mo dau -> Choi moi -> IVT"
-        page.locator('[data-ivtx-man="mo-dau"]').wait_for(state="visible", timeout=5000)
+        page.locator('[data-ivtx-mo-dau]').wait_for(state="visible", timeout=5000)
         enter_island(page, "IVT", use_touch=False, continue_save=False)
 
         step = "ngay 1, 3 cau dung, HUD va reload Tiep tuc"
@@ -554,7 +554,7 @@ def ca5_mobile_touch_and_fps(browser) -> tuple[bool, str]:
         page.wait_for_function("() => !!window.IVTX", timeout=10000)
 
         step = "Ca 1 bang cham"
-        page.locator('[data-ivtx-man="mo-dau"]').wait_for(state="visible", timeout=5000)
+        page.locator('[data-ivtx-mo-dau]').wait_for(state="visible", timeout=5000)
         enter_island(page, "IVT", use_touch=True, continue_save=False)
         trigger_day1_and_answer_3(page, use_touch=True, shot_path=IMG_DIR / "d2-ca5.png")
 

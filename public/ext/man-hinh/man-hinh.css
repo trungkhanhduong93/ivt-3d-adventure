@@ -704,3 +704,25 @@ body.ivtx-overlay-open #interact {
     visibility: hidden !important;
   }
 }
+
+/* Nút mở đầu nằm trong màn chào */
+.ivtx-welcome-actions {
+  margin: 14px 0 8px;
+}
+
+.ivtx-welcome-actions .ivtx-start-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.ivtx-welcome-actions .ivtx-start-actions .ivtx-btn {
+  flex: 1 1 0;
+}
+
+.ivtx-welcome-actions .ivtx-start-actions .ivtx-btn.primary {
+  flex-basis: 100%;
+}
+
+.ivtx-welcome-actions .ivtx-thi-thu-box {
+  margin-top: 10px;
+}
