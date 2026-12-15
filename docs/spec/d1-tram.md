@@ -2,8 +2,8 @@ Mục tiêu: trạm chơi của kịch bản mục 4: cột mốc ngày, Đài S
 
 LỘ TRÌNH:
 1. Đọc `docs/spec/d1-chung.md`, kịch bản mục 4, 9, `ban-do.js`, `tien-do.js`, `de.js`.
-2. `public/ext/tram/moc.js`: với mỗi pm, mỗi ngày của `ngay(pm)`: `IVTX.addStation({ id: "moc-<pm>-<so>", land: pm, label:
-   "Ngày <so>", x, z theo MOC, object3d: null, onInteract })`. onInteract: `IVTX.toast` chủ đề ngày (nối các `chu_de`), rồi
+2. `public/ext/tram/moc.js`: với mỗi pm, mỗi ngày của `ngay(pm)`: `IVTX.addStation({ id: "moc-<pm>-<so>", label:
+   "Ngày <so>", x, z theo MOC, object3d: null, onInteract })` (không truyền `land`: IVTX tự tính theo khoảng cách). onInteract: `IVTX.toast` chủ đề ngày (nối các `chu_de`), rồi
    mở lần lượt bằng `IVTX.openQuestion(cauHoi(id), cb)` các câu chưa `xong` của ngày (ngày đã xong thì mở lại cả ngày để ôn).
    cb: `ghiKetQua(id, correct)`, nghỉ 400 ms rồi mở câu kế. Ngày xong thì `setStationDone`. Lúc tải: đánh dấu ngày đã xong.
 3. `dai.js`: trạm `dai-<pm>` ở `DAI_SAT_HACH`, nhãn "Đài Sát Hạch", onInteract phát `ivtx:mo-thi { pm }`. Nghe `ivtx:thi-xong`

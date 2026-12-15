@@ -3,7 +3,7 @@ Mục tiêu: dựng Đảo Sổ Quỹ ACC, Đảo Máy Chủ PMKT, 2 cầu, bế
 
 LỘ TRÌNH:
 1. Đọc `docs/spec/d1-chung.md`, kịch bản mục 2, `ban-do.js`.
-2. `public/ext/dao/dia-hinh.js`: với ACC, PMKT gọi `IVTX.addLand` theo `DAO`, dựng mặt đất (cỏ, viền cát), đường đi nối các
+2. `public/ext/dao/dia-hinh.js`: với ACC, PMKT gọi `IVTX.addLand` theo `DAO`, `id` là `"ACC"`, `"PMKT"` (dải cầu dùng `id` trong `CAU`), dựng mặt đất (cỏ, viền cát), đường đi nối các
    cột mốc theo thứ tự ngày, cảnh theo kịch bản mục 2 bằng khối đơn giản (`IVTX.THREE`, ít đa giác, dùng chung vật liệu).
    Có nước dưới các đảo mới nếu nước sẵn có không phủ tới x 270, z -200.
 3. `public/ext/dao/mo-hinh.js`: mô hình cột mốc (trụ + bảng số ngày), Đài Sát Hạch, Tổng Đài (bốt điện thoại), bến tàu,
