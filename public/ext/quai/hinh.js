@@ -1,8 +1,4 @@
-import { taoBoVatLieu, dongGoiThu } from "./mau-chung.js";
-import { dungGio } from "./mau-gio.js";
-import { dungLua } from "./mau-lua.js";
-import { dungDat } from "./mau-dat.js";
-import { dungNuoc } from "./mau-nuoc.js";
+import { taiThuGlb } from "./glb.js";
 
 const NGUYEN_TO = ["gio", "lua", "dat", "nuoc"];
 const SO_LUONG_THEO_HANG = [
@@ -20,27 +16,75 @@ export const MAU_THUONG = NGUYEN_TO.flatMap((nt) =>
   )
 );
 
-const HAM_DUNG = {
-  gio: dungGio,
-  lua: dungLua,
-  dat: dungDat,
-  nuoc: dungNuoc,
-};
+const MAU_TRUM = ["trum-IVT", "trum-ACC", "trum-PMKT", "trum-TONG"];
+const MA_HOP_LE = new Set([...MAU_THUONG, ...MAU_TRUM]);
 
-export function dungThu(T, mau, tuyChon = {}) {
+let bangKePromise = null;
+
+function layBangKe() {
+  if (!bangKePromise) {
+    bangKePromise = fetch(new URL("../data/quai-glb.json", import.meta.url))
+      .then((res) => {
+        if (!res.ok) throw new Error(`Khong tai duoc quai-glb.json (${res.status})`);
+        return res.json();
+      })
+      .catch((err) => {
+        bangKePromise = null;
+        throw err;
+      });
+  }
+  return bangKePromise;
+}
+
+export function dungThu(T, ma, tuyChon = {}) {
   if (!T) throw new Error("Thieu tham so THREE (T)");
-  const maHopLe = MAU_THUONG.includes(mau) ? mau : MAU_THUONG[0];
-  const [nguyenTo, hang, sttStr] = maHopLe.split("-");
-  const stt = Number(sttStr) || 1;
-  const coHat = tuyChon?.hatSang !== false;
+  const maHopLe = MA_HOP_LE.has(ma) ? ma : MAU_THUONG[0];
+  const laTrum = maHopLe.startsWith("trum-");
+  const [nguyenTo, hang] = laTrum ? ["tong", "TRUM"] : maHopLe.split("-");
 
   const goc = new T.Group();
   goc.name = `quai_${maHopLe}`;
-  const boVL = taoBoVatLieu(T);
-  const dsDong = [];
 
-  const ham = HAM_DUNG[nguyenTo] || dungGio;
-  ham(T, hang, stt, goc, boVL, dsDong, coHat);
+  let daHuy = false;
+  let conGlb = null;
 
-  return dongGoiThu(T, goc, dsDong, boVL);
+  goc.userData.capNhat = (t = 0) => {
+    conGlb?.userData?.capNhat?.(t);
+  };
+
+  goc.userData.huy = () => {
+    daHuy = true;
+    if (conGlb) {
+      conGlb.userData?.huy?.();
+      goc.remove(conGlb);
+      conGlb = null;
+    }
+  };
+
+  goc.userData.sanSang = (async () => {
+    const bk = await layBangKe();
+    if (daHuy) return;
+    const thongTin = bk?.mau?.[maHopLe];
+    if (!thongTin?.file) throw new Error(`Thieu du lieu GLB cho ${maHopLe}`);
+
+    const fileUrl = new URL(`./glb/${thongTin.file}`, import.meta.url).href;
+    const con = await taiThuGlb(T, {
+      file: fileUrl,
+      hang,
+      nguyenTo,
+      cuDong: thongTin.cu_dong || "Idle",
+      mau: thongTin.mau || {},
+      hatSang: tuyChon?.hatSang !== false,
+    });
+
+    if (daHuy) {
+      con.userData?.huy?.();
+      return;
+    }
+
+    conGlb = con;
+    goc.add(con);
+  })();
+
+  return goc;
 }

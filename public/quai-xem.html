@@ -68,6 +68,7 @@
     .the[data-nt="lua"] { border-color: rgba(249, 115, 22, 0.35); }
     .the[data-nt="dat"] { border-color: rgba(132, 204, 22, 0.35); }
     .the[data-nt="nuoc"] { border-color: rgba(56, 189, 248, 0.35); }
+    .the[data-nt="trum"] { border-color: rgba(244, 63, 94, 0.45); }
     .khung3d {
       width: 100%;
       height: 114px;
@@ -95,6 +96,12 @@
       color: #f1f5f9;
       border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
+    .thong-so {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
     canvas#xem-canvas {
       position: fixed;
       inset: 0;
@@ -119,23 +126,28 @@
   <canvas id="xem-canvas"></canvas>
 
   <script type="module">
-    import * as THREE from "/node_modules/three/build/three.module.js";
-    import { MAU_THUONG, dungThu } from "/ext/quai/hinh.js";
+    import * as THREE from "/ext/lib/three/three.module.js";
+    import { dungThu } from "/ext/quai/hinh.js";
 
-    const CAO_MUC = { D: 0.7, C: 0.9, B: 1.1, A: 1.4, S: 2.6 };
-    const MAU_DE = { gio: 0x134e4a, lua: 0x451a03, dat: 0x365314, nuoc: 0x0c4a6e };
+    const CAO_MUC = { D: 0.7, C: 0.9, B: 1.1, A: 1.4, S: 2.6, trum: 3.2 };
+    const MAU_DE = { gio: 0x134e4a, lua: 0x451a03, dat: 0x365314, nuoc: 0x0c4a6e, trum: 0x4c0519 };
 
     const canvas = document.getElementById("xem-canvas");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
 
+    const phanHoi = await fetch("/ext/data/quai-glb.json");
+    if (!phanHoi.ok) throw new Error(`Khong tai duoc quai-glb.json: ${phanHoi.status}`);
+    const bangKe = await phanHoi.json();
+    const dsMa = Object.keys(bangKe?.mau || {});
+
     const thamSoMau = new URLSearchParams(window.location.search).get("mau");
     const dsChon = thamSoMau
-      ? thamSoMau.split(",").map((s) => s.trim()).filter((s) => MAU_THUONG.includes(s))
+      ? thamSoMau.split(",").map((s) => s.trim()).filter((s) => dsMa.includes(s))
       : [];
     const cheDoLon = dsChon.length > 0;
-    const dsHienThi = cheDoLon ? dsChon : MAU_THUONG;
+    const dsHienThi = cheDoLon ? dsChon : dsMa;
 
     const luoiEl = document.getElementById("luoi");
     if (cheDoLon) luoiEl.classList.add("luoi-lon");
@@ -158,7 +170,10 @@
     }
 
     dsHienThi.forEach((ma, idx) => {
-      const [nt, hang] = ma.split("-");
+      const phan = ma.split("-");
+      const laTrum = ma.startsWith("trum-");
+      const nt = phan[0] || "gio";
+      const hang = laTrum ? "trum" : (phan[1] || "D");
       const the = document.createElement("div");
       the.className = "the";
       the.dataset.nt = nt;
@@ -168,7 +183,12 @@
 
       const nhan = document.createElement("div");
       nhan.className = "nhan";
-      nhan.textContent = ma;
+      const tenMa = document.createElement("div");
+      tenMa.textContent = ma;
+      const thongSo = document.createElement("div");
+      thongSo.className = "thong-so";
+      thongSo.textContent = "Đang tải…";
+      nhan.append(tenMa, thongSo);
 
       the.append(khung, nhan);
       luoiEl.appendChild(the);
@@ -192,10 +212,20 @@
       const thu = dungThu(THREE, ma, { hatSang: true });
       scene.add(thu);
 
-      const { luotVe, tamGiac } = demThongSo(thu);
-      console.log(`${ma}: ${luotVe} lượt vẽ, ${tamGiac} tam giác`);
+      (async () => {
+        try {
+          await (thu.userData?.sanSang ?? Promise.resolve());
+          const { luotVe, tamGiac } = demThongSo(thu);
+          const dong = `${luotVe} lượt vẽ, ${tamGiac} tam giác`;
+          thongSo.textContent = dong;
+          console.log(`${ma}: ${dong}`);
+        } catch (err) {
+          thongSo.textContent = "Lỗi tải";
+          console.error(`${ma}: loi tai`, err);
+        }
+      })();
 
-      const cao = CAO_MUC[hang] || 1.0;
+      const cao = CAO_MUC[hang] ?? 1.0;
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
       const tamY = cao * 0.48;
       const kc = Math.max(1.55, cao * (cheDoLon ? 1.85 : 1.65));
@@ -236,7 +266,7 @@
         o.camera.aspect = width / height;
         o.camera.updateProjectionMatrix();
         o.thu.rotation.y = t * (cheDoLon ? 0.24 : 0.7) + o.pha;
-        o.thu.userData.capNhat(t);
+        o.thu.userData?.capNhat?.(t);
 
         renderer.setViewport(left, bottom, width, height);
         renderer.setScissor(left, bottom, width, height);

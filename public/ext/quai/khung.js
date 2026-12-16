@@ -1,3 +1,4 @@
+import * as T from "../lib/three/three.module.js";
 import { dungThu } from "../quai/hinh.js";
 
 function donVatThe(goc) {
@@ -12,7 +13,6 @@ function donVatThe(goc) {
 }
 
 export function moKhungThu(ivtx, thu, cha) {
-  const T = ivtx?.THREE;
   if (!T?.WebGLRenderer || !cha) return () => {};
 
   const canvas = document.createElement("canvas");
@@ -37,6 +37,7 @@ export function moKhungThu(ivtx, thu, cha) {
   scene.add(denChinh);
 
   const nhom = dungThu(T, thu?.mau);
+  nhom.userData.sanSang?.catch((loi) => console.warn("Khong nap duoc thu GLB:", loi));
   scene.add(nhom);
 
   const capNhatCo = () => {
@@ -59,6 +60,7 @@ export function moKhungThu(ivtx, thu, cha) {
     const dt = Math.min((gio - truoc) / 1000, 0.1);
     truoc = gio;
     nhom.rotation.y += dt * 0.75;
+    nhom.userData?.capNhat?.(gio / 1000);
     renderer.render(scene, cam);
     rafId = requestAnimationFrame(vongLap);
   };
@@ -71,6 +73,7 @@ export function moKhungThu(ivtx, thu, cha) {
     daDong = true;
     cancelAnimationFrame(rafId);
     ro?.disconnect();
+    nhom.userData?.huy?.();
     donVatThe(nhom);
     renderer.dispose();
     canvas.remove();
