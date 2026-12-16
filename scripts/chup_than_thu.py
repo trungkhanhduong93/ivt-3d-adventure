@@ -10,7 +10,19 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     pg = b.new_page(viewport={"width": 1600, "height": 900})
     loi = []
-    pg.on("console", lambda m: loi.append(m.text) if m.type == "error" and "favicon" not in m.text and "404" not in m.text else None)
+    nt = next((a[3:] for a in sys.argv[2:] if a.startswith("nt=")), None)
+
+    def ghiLoi(m):
+        t = m.text
+        if m.type != "error" or "favicon" in t or "404" in t:
+            return
+        # File he khac dang viet do: khong tinh la loi cua he dang chup
+        if nt and t.startswith("Loi nap ./thu-") and f"thu-{nt}.js" not in t:
+            print("BO QUA:", t[:120])
+            return
+        loi.append(t)
+
+    pg.on("console", ghiLoi)
     pg.on("pageerror", lambda e: loi.append(str(e)))
     pg.goto(f"http://localhost:3000/than-thu-xem.html?xoay=0&{thamSo}")
     pg.wait_for_function("document.body.dataset.sanSang === '1'", timeout=60000)

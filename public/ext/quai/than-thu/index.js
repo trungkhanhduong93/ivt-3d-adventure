@@ -1,15 +1,19 @@
 // Bang ke than thu dung bang code: ma (dat-D-1 ... trum-TONG) -> ham dung
 import { taoBoVatLieu, dongGoiThu } from "../mau-chung.js";
 import { MAU_XEM } from "./mau-thu.js";
-import { THU_DAT } from "./thu-dat.js";
-import { THU_NUOC } from "./thu-nuoc.js";
-import { THU_LUA } from "./thu-lua.js";
-import { THU_GIO } from "./thu-gio.js";
-import { THU_TRUM } from "./thu-trum.js";
+
+// Nap tung file rieng: 1 file loi (dang viet do) khong lam sap ca bang ke
+const FILE_HE = [["./thu-dat.js", "THU_DAT"], ["./thu-nuoc.js", "THU_NUOC"], ["./thu-lua.js", "THU_LUA"], ["./thu-gio.js", "THU_GIO"], ["./thu-trum.js", "THU_TRUM"]];
+const KET_QUA = await Promise.allSettled(FILE_HE.map(([f]) => import(f)));
+const DS_HE = KET_QUA.flatMap((kq, i) => {
+  if (kq.status === "fulfilled") return kq.value[FILE_HE[i][1]] || [];
+  console.error(`Loi nap ${FILE_HE[i][0]}:`, kq.reason);
+  return [];
+});
 
 const THU_TU_HANG = { D: 0, C: 1, B: 2, A: 3, S: 4, TRUM: 5 };
 
-export const DS_THAN_THU = [...MAU_XEM, ...THU_DAT, ...THU_NUOC, ...THU_LUA, ...THU_GIO, ...THU_TRUM]
+export const DS_THAN_THU = [...MAU_XEM, ...DS_HE]
   .sort((a, b) => a.nt.localeCompare(b.nt) || THU_TU_HANG[a.hang] - THU_TU_HANG[b.hang] || a.ma.localeCompare(b.ma));
 
 const BANG = new Map(DS_THAN_THU.map((m) => [m.ma, m]));
