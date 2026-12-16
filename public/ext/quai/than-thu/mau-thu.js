@@ -1,11 +1,11 @@
-// Ban thu than thu dung bang code (4 con mau: D, C, B, S)
+// Than thu dung bang code: helper chung + 4 con mau (D, C, B, S)
 import {
   taoBoVatLieu, taoKhoi, taoNhom, themHatSang, themHaoQuang, dongGoiThu,
   hinhXoay, hinhOng, longVu, matCute, gopTheoVatLieu,
 } from "../mau-chung.js";
 
 // Mau doc than theo v (0 duoi -> 1 tren)
-function texDoc(T, dsMau) {
+export function texDoc(T, dsMau) {
   const c = document.createElement("canvas");
   c.width = 8;
   c.height = 128;
@@ -20,7 +20,7 @@ function texDoc(T, dsMau) {
 }
 
 // Mat than thanh: hinh hanh nhan hien tu, mi tren khep nhe, trong vang kim sang o tam, duoi mi vut len
-function matThanThanh(T, boVL, { kichThuoc = 0.12, khoangCach = 0.08, xoayY = 0.5 } = {}) {
+export function matThanThanh(T, boVL, { kichThuoc = 0.12, khoangCach = 0.08, xoayY = 0.5 } = {}) {
   const nhom = new T.Group();
   const g = new T.PlaneGeometry(kichThuoc * 1.5, kichThuoc, 2, 2);
   const pA = g.attributes.position;
@@ -255,12 +255,12 @@ function dungPhuongHoang(T, goc, boVL, dsDong) {
 }
 
 // Than nam ngang: tien dien hinhXoay theo truc Y roi xoay cho truc nam doc +Z (dau o +Z)
-function thanNgang(T, cha, diem, vl, tuyChon = {}) {
+export function thanNgang(T, cha, diem, vl, tuyChon = {}) {
   const m = taoKhoi(T, hinhXoay(T, diem, 24), vl, { rx: Math.PI / 2, ...tuyChon, cha });
   return m;
 }
 
-function vongDat(T, cha, boVL, dsDong, { r = 0.7, mau = 0xfbbf24, y = 0.02 } = {}) {
+export function vongDat(T, cha, boVL, dsDong, { r = 0.7, mau = 0xfbbf24, y = 0.02 } = {}) {
   const n = taoNhom(T, cha, 0, y, 0);
   taoKhoi(T, new T.TorusGeometry(r, 0.018, 6, 48), boVL.vlSang(mau, 1.3), { rx: Math.PI / 2, cha: n });
   taoKhoi(T, new T.TorusGeometry(r * 0.82, 0.01, 6, 40), boVL.vlSang(mau, 0.9), { rx: Math.PI / 2, cha: n });
@@ -274,7 +274,7 @@ function vongDat(T, cha, boVL, dsDong, { r = 0.7, mau = 0xfbbf24, y = 0.02 } = {
 }
 
 // Van vay ca: vang cam, mang trang, dau do cam
-function texVayCa(T) {
+export function texVayCa(T) {
   const c = document.createElement("canvas");
   c.width = 256;
   c.height = 256;
@@ -468,18 +468,8 @@ function dungKimNguu(T, goc, boVL, dsDong) {
 }
 
 export const MAU_XEM = [
-  { ma: "dat-D-cun", ten: "Cún Tuất", hang: "D", nt: "dat", dung: dungCunTuat },
-  { ma: "nuoc-C-chep", ten: "Cá Chép Vàng", hang: "C", nt: "nuoc", dung: dungCaChep },
-  { ma: "dat-B-nguu", ten: "Kim Ngưu Giáp Vàng", hang: "B", nt: "dat", dung: dungKimNguu },
-  { ma: "lua-S-phung", ten: "Phượng Hoàng", hang: "S", nt: "lua", dung: dungPhuongHoang },
+  { ma: "dat-D-2", ten: "Cún Tuất", hang: "D", nt: "dat", dung: dungCunTuat },
+  { ma: "nuoc-C-1", ten: "Cá Chép Vàng", hang: "C", nt: "nuoc", dung: dungCaChep },
+  { ma: "dat-B-1", ten: "Kim Ngưu Giáp Vàng", hang: "B", nt: "dat", dung: dungKimNguu },
+  { ma: "lua-S-1", ten: "Phượng Hoàng", hang: "S", nt: "lua", dung: dungPhuongHoang },
 ];
-
-export function dungThanThu(T, ma) {
-  const mau = MAU_XEM.find((m) => m.ma === ma) || MAU_XEM[0];
-  const goc = new T.Group();
-  goc.name = `than_thu_${mau.ma}`;
-  const boVL = taoBoVatLieu(T);
-  const dsDong = [];
-  mau.dung(T, goc, boVL, dsDong);
-  return dongGoiThu(T, goc, dsDong, boVL);
-}

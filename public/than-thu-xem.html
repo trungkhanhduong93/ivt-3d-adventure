@@ -6,43 +6,53 @@
 <style>
   body { margin: 0; background: #0b1224; color: #e2e8f0; font-family: system-ui, sans-serif; }
   h1 { font-size: 18px; margin: 14px 18px; }
-  .luoi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 14px 14px; }
+  .luoi { display: grid; grid-template-columns: repeat(var(--cot, 4), 1fr); gap: 12px; padding: 0 14px 14px; }
   .the { background: #111a33; border: 1px solid #1e2b4d; border-radius: 12px; overflow: hidden; }
   .the canvas { width: 100%; aspect-ratio: 1; display: block; }
   .nhan { padding: 8px 12px; font-size: 15px; font-weight: 600; }
   .phu { padding: 0 12px 10px; font-size: 12px; color: #94a3b8; }
+  .loi { color: #f87171; }
 </style>
 </head>
 <body>
-<h1>Thần thú dựng bằng code: 4 con mẫu</h1>
+<h1 id="tieuDe">Thần thú dựng bằng code</h1>
 <main class="luoi" id="luoi"></main>
 <script type="module">
+// ?nt=dat | nuoc | lua | gio | tong  ·  ?ma=dat-D-1,lua-S-1  ·  ?cot=4  ·  ?xoay=0 (đứng yên, nhìn chéo trước)
 import * as T from "/ext/lib/three/three.module.js";
-import { MAU_XEM, dungThanThu } from "/ext/quai/than-thu/mau-thu.js";
+import { DS_THAN_THU, dungThanThu } from "/ext/quai/than-thu/index.js";
 
-const MAU_DE = { dat: 0x5b8a3a, nuoc: 0x2563eb, lua: 0xc2410c, gio: 0x0d9488 };
-const TEN_HE = { dat: "Đất", nuoc: "Nước", lua: "Lửa", gio: "Gió" };
+const MAU_DE = { dat: 0x5b8a3a, nuoc: 0x2563eb, lua: 0xc2410c, gio: 0x0d9488, tong: 0xa16207 };
+const TEN_HE = { dat: "Đất", nuoc: "Nước", lua: "Lửa", gio: "Gió", tong: "Tổng" };
+const q = new URLSearchParams(location.search);
+const loc = q.get("nt");
+const dsMa = q.get("ma")?.split(",");
+const xoay = q.get("xoay") !== "0";
+document.getElementById("luoi").style.setProperty("--cot", q.get("cot") || 4);
+const dsMau = DS_THAN_THU.filter((m) => (!loc || m.nt === loc) && (!dsMa || dsMa.includes(m.ma)));
+document.getElementById("tieuDe").textContent = `Thần thú dựng bằng code: ${dsMau.length} con`;
+
+const KT = 480;
+const r = new T.WebGLRenderer({ antialias: true });
+r.setPixelRatio(1);
+r.setSize(KT, KT, false);
+r.toneMapping = T.ACESFilmicToneMapping;
+r.shadowMap.enabled = true;
 const dsCanh = [];
 
-for (const mau of MAU_XEM) {
+for (const mau of dsMau) {
   const the = document.createElement("div");
   the.className = "the";
   const cv = document.createElement("canvas");
-  cv.width = 640; cv.height = 640;
-  the.append(cv);
+  cv.width = KT; cv.height = KT;
   const nhan = document.createElement("div");
   nhan.className = "nhan";
-  nhan.textContent = `${mau.ten} · hạng ${mau.hang} · ${TEN_HE[mau.nt]}`;
+  nhan.textContent = `${mau.ten} · ${mau.hang === "TRUM" ? "trùm" : "hạng " + mau.hang} · ${TEN_HE[mau.nt]}`;
   const phu = document.createElement("div");
   phu.className = "phu";
-  the.append(nhan, phu);
+  the.append(cv, nhan, phu);
   document.getElementById("luoi").append(the);
 
-  const r = new T.WebGLRenderer({ canvas: cv, antialias: true });
-  r.setPixelRatio(1);
-  r.setSize(640, 640, false);
-  r.toneMapping = T.ACESFilmicToneMapping;
-  r.shadowMap.enabled = true;
   const canh = new T.Scene();
   canh.background = new T.Color(0x111a33);
   canh.add(new T.HemisphereLight(0xdbeafe, 0x3b2a1a, 1.3));
@@ -54,17 +64,24 @@ for (const mau of MAU_XEM) {
   vien.position.set(-3, 2, -3);
   canh.add(vien);
 
-  const de = new T.Mesh(new T.CylinderGeometry(0.85, 0.92, 0.08, 40), new T.MeshStandardMaterial({ color: MAU_DE[mau.nt], roughness: 0.9 }));
-  de.position.y = -0.04;
-  de.receiveShadow = true;
-  canh.add(de);
-
-  const thu = dungThanThu(T, mau.ma);
+  let thu;
+  try {
+    thu = dungThanThu(T, mau.ma);
+  } catch (e) {
+    phu.innerHTML = `<span class="loi">${mau.ma}: ${e.message}</span>`;
+    console.error(mau.ma, e);
+    continue;
+  }
   canh.add(thu);
   const hop = new T.Box3().setFromObject(thu);
   const kt = hop.getSize(new T.Vector3());
   const tam = hop.getCenter(new T.Vector3());
-  const cam = new T.PerspectiveCamera(32, 1, 0.05, 50);
+  const rDe = Math.max(0.85, Math.max(kt.x, kt.z) * 0.55);
+  const de = new T.Mesh(new T.CylinderGeometry(rDe, rDe * 1.08, 0.08, 40), new T.MeshStandardMaterial({ color: MAU_DE[mau.nt] || 0x475569, roughness: 0.9 }));
+  de.position.y = -0.04;
+  de.receiveShadow = true;
+  canh.add(de);
+  const cam = new T.PerspectiveCamera(32, 1, 0.05, 80);
   const xa = Math.max(kt.x, kt.y, kt.z, 1.4) * 2.1;
   cam.position.set(tam.x + xa * 0.55, tam.y + xa * 0.25, tam.z + xa * 0.85);
   cam.lookAt(tam.x, tam.y * 0.9, tam.z);
@@ -77,16 +94,17 @@ for (const mau of MAU_XEM) {
       tamGiac += (g.index ? g.index.count : g.attributes.position.count) / 3;
     }
   });
-  phu.textContent = `${luoi} lượt vẽ, ${Math.round(tamGiac)} tam giác, cao ${kt.y.toFixed(2)} m`;
-  dsCanh.push({ r, canh, cam, thu });
+  phu.textContent = `${mau.ma} · ${luoi} lượt vẽ, ${Math.round(tamGiac)} tam giác, cao ${kt.y.toFixed(2)} m`;
+  dsCanh.push({ ctx: cv.getContext("2d"), canh, cam, thu });
 }
 
 function ve() {
   const t = performance.now() / 1000;
   for (const c of dsCanh) {
     c.thu.userData.capNhat?.(t);
-    c.thu.rotation.y = Math.sin(t * 0.4) * 0.5;
-    c.r.render(c.canh, c.cam);
+    c.thu.rotation.y = xoay ? Math.sin(t * 0.4) * 0.5 : 0;
+    r.render(c.canh, c.cam);
+    c.ctx.drawImage(r.domElement, 0, 0);
   }
   requestAnimationFrame(ve);
 }
