@@ -44,6 +44,7 @@ function layBangKe() {
 
 export function dungThu(T, ma, tuyChon = {}) {
   if (!T) throw new Error("Thieu tham so THREE (T)");
+  if (!MA_HOP_LE.has(ma)) console.warn(`Ma thu la "${ma}", dung ${MAU_THUONG[0]}`);
   const maHopLe = MA_HOP_LE.has(ma) ? ma : MAU_THUONG[0];
   const laTrum = maHopLe.startsWith("trum-");
   const [nguyenTo, hang] = laTrum ? [NGUYEN_TO_TRUM[maHopLe] || "tong", "TRUM"] : maHopLe.split("-");

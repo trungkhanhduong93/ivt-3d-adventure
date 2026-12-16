@@ -40,20 +40,17 @@ function doLinkTuPoly(polyId) {
   return `https://static.poly.pizza/${model.ResourceID}.glb`;
 }
 
+// GLB hop le: 4 byte dau "glTF", byte 8-11 la tong do dai file
+function laGlbDu(file) {
+  const b = fs.readFileSync(file);
+  return b.length >= 12 && b.toString("ascii", 0, 4) === "glTF" && b.readUInt32LE(8) === b.length;
+}
+
 function taiFile(url, dest) {
   const tmp = `${dest}.tmp`;
   try {
     execFileSync("curl", ["-sL", "-f", ...CURL_RETRY, "-o", tmp, url], { stdio: "pipe" });
-    const head = Buffer.alloc(4);
-    const fd = fs.openSync(tmp, "r");
-    try {
-      fs.readSync(fd, head, 0, 4, 0);
-    } finally {
-      fs.closeSync(fd);
-    }
-    if (head.toString("ascii") !== "glTF") {
-      throw new Error(`File tai ve khong phai GLB (${head.toString("hex")})`);
-    }
+    if (!laGlbDu(tmp)) throw new Error("File tai ve khong phai GLB hoac bi cut");
     fs.renameSync(tmp, dest);
   } catch (err) {
     if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
@@ -83,7 +80,7 @@ function main() {
 
   for (const [file, item] of theoFile.entries()) {
     const dest = path.join(THU_MUC_GLB, file);
-    if (fs.existsSync(dest) && fs.statSync(dest).size > 0) continue;
+    if (fs.existsSync(dest) && laGlbDu(dest)) continue;
     canTai++;
     try {
       const url = tsvMap.get(item.poly) || doLinkTuPoly(item.poly);
