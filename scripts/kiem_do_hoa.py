@@ -174,6 +174,8 @@ def measure_target(browser, base_url: str, dao: str, chup=None) -> dict:
 
     # 1. Desktop 1280x720: 3 angles + renderer.info
     ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+    # Đo ở chế độ "smooth" cố định: máy mạnh giờ tự chọn "high" (không ẩn đảo xa) nên số đo lệch mốc gốc
+    ctx.add_init_script("localStorage.setItem('ivt_perf_mode','smooth');localStorage.setItem('ivt_perf_tay','1')")
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))

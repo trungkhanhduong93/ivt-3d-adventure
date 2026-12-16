@@ -1,10 +1,10 @@
 {
   "IVT": {
-    "calls": 366,
-    "tris": 264434,
-    "geometries": 294,
-    "textures": 28,
-    "fps": 85.1
+    "calls": 492,
+    "tris": 189580,
+    "geometries": 362,
+    "textures": 29,
+    "fps": 98.4
   },
   "ACC": {
     "calls": 397,

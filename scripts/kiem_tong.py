@@ -382,13 +382,15 @@ def ca3_acc_exam(browser) -> tuple[bool, str]:
                 });
             }"""
         )
-        if len(q_list) != 12:
-            raise AssertionError(f"co {len(q_list)} cau ACC — 12 cau")
+        n = len(q_list)  # đề viết ACC đổi số câu theo de.json (77 câu: 14 câu thi)
+        if n < 10:
+            raise AssertionError(f"co {n} cau ACC — >= 10 cau")
+        pt_dung = round((n - 2) / n * 100)
 
-        for idx in range(12):
+        for idx in range(n):
             prompt_now = thi_man.inner_text()
             matched = next((q for q in q_list if q["prompt"] in prompt_now), q_list[idx])
-            target_text = matched["correct"] if idx < 10 else matched["wrong"]
+            target_text = matched["correct"] if idx < n - 2 else matched["wrong"]
             opts = thi_man.locator(".ivtx-opt")
             picked = False
             for j in range(opts.count()):
@@ -398,7 +400,7 @@ def ca3_acc_exam(browser) -> tuple[bool, str]:
                     break
             if not picked:
                 raise AssertionError(f"khong tim thay lua chon cau {idx+1}")
-            if idx < 11:
+            if idx < n - 1:
                 thi_man.locator('button:has-text("Câu sau")').click()
 
         page.locator('[data-ivtx-btn="nop-bai"]').click()
@@ -408,8 +410,8 @@ def ca3_acc_exam(browser) -> tuple[bool, str]:
         step = "kiem ket qua 83%, dat, dai xong, huy hieu ACC"
         pt = kq.locator("[data-ivtx-ket-qua-pt]").get_attribute("data-ivtx-ket-qua-pt")
         kq_text = kq.inner_text()
-        if pt != "83" or "Đạt" not in kq_text:
-            raise AssertionError(f"pt={pt}, text='{kq_text[:120]}' — 83% va Dat")
+        if pt != str(pt_dung) or "Đạt" not in kq_text:
+            raise AssertionError(f"pt={pt}, text='{kq_text[:120]}' — {pt_dung}% va Dat")
 
         state = page.evaluate(
             """() => {
