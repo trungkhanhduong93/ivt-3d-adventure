@@ -3,6 +3,7 @@ import { vatLieu, vatLieuPhatSang } from "../chung/vat-lieu.js";
 import { gopHinh } from "../chung/hinh.js";
 import { dangKy } from "../chung/hoat-canh.js";
 import { ghiTrangTri, vatCan } from "../chung/ghi-nhan.js";
+import { taoHat } from "../chung/hat.js";
 
 const MAU_DA = 0xb8b2a7;
 const MAU_DA_DAM = 0x8f897f;
@@ -49,10 +50,25 @@ function themCuaSo(T, dsThuong, dsPhatSang, x, y, z, gocY, rong, cao) {
   const lech = (d) => [x + s * d, z + c * d];
   const [kx, kz] = lech(0.05);
   const [px, pz] = lech(0.11);
+  const rVomKhung = rong * 0.5 + 0.12;
+  const rVomKinh = rong * 0.5;
+  const caoThang = cao * 0.72;
+  const yVom = y + caoThang * 0.5;
+
   dsThuong.push({
-    hinh: new T.BoxGeometry(rong + 0.24, cao + 0.24, 0.18),
+    hinh: new T.BoxGeometry(rong + 0.24, caoThang + 0.14, 0.18),
     x: kx,
     y,
+    z: kz,
+    ry: gocY,
+    mau: MAU_KHUNG_CUA,
+  });
+  const vomKhung = new T.CylinderGeometry(rVomKhung, rVomKhung, 0.18, 10);
+  vomKhung.rotateX(Math.PI * 0.5);
+  dsThuong.push({
+    hinh: vomKhung,
+    x: kx,
+    y: yVom,
     z: kz,
     ry: gocY,
     mau: MAU_KHUNG_CUA,
@@ -60,19 +76,181 @@ function themCuaSo(T, dsThuong, dsPhatSang, x, y, z, gocY, rong, cao) {
   dsThuong.push({
     hinh: new T.BoxGeometry(rong + 0.36, 0.14, 0.24),
     x: kx,
-    y: y - cao * 0.5 - 0.1,
+    y: y - caoThang * 0.5 - 0.1,
     z: kz,
     ry: gocY,
     mau: MAU_MAI_TIM,
   });
+
   dsPhatSang.push({
-    hinh: new T.BoxGeometry(rong, cao, 0.1),
+    hinh: new T.BoxGeometry(rong, caoThang, 0.1),
     x: px,
     y,
     z: pz,
     ry: gocY,
     mau: MAU_XANH_LO,
   });
+  const vomKinh = new T.CylinderGeometry(rVomKinh, rVomKinh, 0.1, 10);
+  vomKinh.rotateX(Math.PI * 0.5);
+  dsPhatSang.push({
+    hinh: vomKinh,
+    x: px,
+    y: yVom,
+    z: pz,
+    ry: gocY,
+    mau: MAU_XANH_LO,
+  });
+}
+
+const DOAN_THAN = [
+  { rDuoi: 2.36, rTren: 2.08, h: 2.08, ox: 0.0, oz: 0.0, rx: 0.0, rz: 0.0, ry: 0.08, mau: MAU_TUONG },
+  { rDuoi: 2.08, rTren: 1.82, h: 2.08, ox: 0.08, oz: -0.04, rx: -0.02, rz: -0.03, ry: 0.24, mau: MAU_DA },
+  { rDuoi: 1.82, rTren: 1.58, h: 2.08, ox: 0.15, oz: -0.1, rx: -0.02, rz: -0.02, ry: 0.4, mau: MAU_TUONG },
+  { rDuoi: 1.58, rTren: 1.44, h: 2.08, ox: 0.16, oz: -0.14, rx: 0.01, rz: 0.02, ry: 0.56, mau: MAU_DA },
+  { rDuoi: 1.44, rTren: 1.56, h: 2.08, ox: 0.11, oz: -0.1, rx: 0.03, rz: 0.04, ry: 0.72, mau: MAU_TUONG },
+  { rDuoi: 1.56, rTren: 1.82, h: 2.0, ox: 0.04, oz: -0.04, rx: 0.02, rz: 0.03, ry: 0.88, mau: MAU_DA },
+];
+
+function thongTinThanTaiY(y) {
+  if (y < 0.5) return { r: 3.22, ox: 0, oz: 0 };
+  if (y < 2.4) {
+    const u = (y - 0.5) / 1.9;
+    const rCoSo = 2.95 + (2.42 - 2.95) * u;
+    return { r: y < 2.18 ? Math.max(rCoSo, 2.96) : rCoSo, ox: 0, oz: 0 };
+  }
+  let yDoan = 2.4;
+  for (let i = 0; i < DOAN_THAN.length; i++) {
+    const d = DOAN_THAN[i];
+    if (y <= yDoan + d.h || i === DOAN_THAN.length - 1) {
+      const u = Math.max(0, Math.min(1, (y - yDoan) / d.h));
+      return { r: d.rDuoi + (d.rTren - d.rDuoi) * u + 0.12, ox: d.ox, oz: d.oz };
+    }
+    yDoan += d.h;
+  }
+  return { r: 1.82, ox: 0.04, oz: -0.04 };
+}
+
+function dungCauThangXoan(T, tx, tz, dsThuong) {
+  const soBac = 32;
+  const gocDau = 0.42;
+  const gocQuay = Math.PI * 2.24;
+  const yDau = 0.25;
+  const yCuoi = 10.65;
+  const rongBac = 0.74;
+  const cotTayVin = [];
+
+  const trucZ = new T.Vector3(0, 0, 1);
+  const huong = new T.Vector3();
+  const q = new T.Quaternion();
+
+  for (let i = 0; i < soBac; i++) {
+    const u = i / (soBac - 1);
+    const y = yDau + (yCuoi - yDau) * u;
+    const goc = gocDau + gocQuay * u;
+    const { r, ox, oz } = thongTinThanTaiY(y);
+    const rIn = r + 0.14;
+    const rGiua = rIn + rongBac * 0.5;
+    const rNgoai = rIn + rongBac;
+    const sa = Math.sin(goc);
+    const ca = Math.cos(goc);
+    const bx = tx + ox + sa * rGiua;
+    const bz = tz + oz + ca * rGiua;
+
+    dsThuong.push({
+      hinh: new T.BoxGeometry(0.62, 0.12, rongBac),
+      x: bx,
+      y,
+      z: bz,
+      ry: goc,
+      mau: i % 2 === 0 ? MAU_GO : MAU_GO_DAM,
+    });
+
+    dsThuong.push({
+      hinh: new T.BoxGeometry(0.16, 0.2, rongBac * 0.85),
+      x: tx + ox + sa * (rIn + rongBac * 0.32),
+      y: y - 0.14,
+      z: tz + oz + ca * (rIn + rongBac * 0.32),
+      ry: goc,
+      mau: MAU_DA_DAM,
+    });
+
+    if (i % 2 === 0 || i === soBac - 1) {
+      const px = tx + ox + sa * (rNgoai - 0.06);
+      const pz = tz + oz + ca * (rNgoai - 0.06);
+      dsThuong.push({
+        hinh: new T.BoxGeometry(0.09, 0.76, 0.09),
+        x: px,
+        y: y + 0.42,
+        z: pz,
+        ry: goc,
+        mau: MAU_GO_DAM,
+      });
+      cotTayVin.push([px, y + 0.78, pz]);
+    }
+  }
+
+  for (let i = 0; i < cotTayVin.length - 1; i++) {
+    const [x1, y1, z1] = cotTayVin[i];
+    const [x2, y2, z2] = cotTayVin[i + 1];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dz = z2 - z1;
+    const dai = Math.hypot(dx, dy, dz);
+    huong.set(dx / dai, dy / dai, dz / dai);
+    q.setFromUnitVectors(trucZ, huong);
+    const thanh = new T.BoxGeometry(0.08, 0.08, dai + 0.06);
+    thanh.applyQuaternion(q);
+    thanh.translate((x1 + x2) * 0.5, (y1 + y2) * 0.5, (z1 + z2) * 0.5);
+    dsThuong.push({ hinh: thanh, mau: MAU_GO });
+  }
+}
+
+function dungOngKinhThienVan(T, xBC, yBanCong, zBC, dsThuong, dsPhatSang) {
+  const gocOV = -0.36;
+  const rOV = 1.82;
+  const ox = xBC + Math.sin(gocOV) * rOV;
+  const oz = zBC + Math.cos(gocOV) * rOV;
+  const ySan = yBanCong + 0.12;
+  const yTruc = ySan + 0.78;
+
+  for (let i = 0; i < 3; i++) {
+    const a = gocOV + (i * Math.PI * 2) / 3;
+    const chan = new T.CylinderGeometry(0.035, 0.045, 0.88, 6);
+    chan.rotateX(0.28);
+    chan.translate(0, -0.4, 0.11);
+    chan.rotateY(a);
+    chan.translate(ox, yTruc, oz);
+    dsThuong.push({ hinh: chan, mau: MAU_GO_DAM });
+  }
+
+  dsThuong.push({
+    hinh: new T.CylinderGeometry(0.11, 0.13, 0.16, 8),
+    x: ox,
+    y: yTruc + 0.02,
+    z: oz,
+    mau: MAU_VANG,
+  });
+
+  const thanOng = new T.CylinderGeometry(0.15, 0.09, 1.18, 8);
+  thanOng.rotateX(Math.PI * 0.5 - 0.58);
+  thanOng.translate(0, 0.16, 0.24);
+  thanOng.rotateY(gocOV);
+  thanOng.translate(ox, yTruc + 0.08, oz);
+  dsThuong.push({ hinh: thanOng, mau: 0x0f766e });
+
+  const vienDau = new T.CylinderGeometry(0.17, 0.17, 0.12, 8);
+  vienDau.rotateX(Math.PI * 0.5 - 0.58);
+  vienDau.translate(0, 0.44, 0.68);
+  vienDau.rotateY(gocOV);
+  vienDau.translate(ox, yTruc + 0.08, oz);
+  dsThuong.push({ hinh: vienDau, mau: MAU_VANG });
+
+  const kinhOV = new T.CylinderGeometry(0.12, 0.12, 0.06, 8);
+  kinhOV.rotateX(Math.PI * 0.5 - 0.58);
+  kinhOV.translate(0, 0.47, 0.73);
+  kinhOV.rotateY(gocOV);
+  kinhOV.translate(ox, yTruc + 0.08, oz);
+  dsPhatSang.push({ hinh: kinhOV, mau: MAU_XANH_LO });
 }
 
 function dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang) {
@@ -127,18 +305,9 @@ function dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang) {
   });
 
   // Than thap thuon hoi xoan/nghieng (y = 2.4 -> 14.8, tong than + chan = 14.8)
-  const doanThan = [
-    { rDuoi: 2.36, rTren: 2.08, h: 2.08, ox: 0.0, oz: 0.0, rx: 0.0, rz: 0.0, ry: 0.08, mau: MAU_TUONG },
-    { rDuoi: 2.08, rTren: 1.82, h: 2.08, ox: 0.08, oz: -0.04, rx: -0.02, rz: -0.03, ry: 0.24, mau: MAU_DA },
-    { rDuoi: 1.82, rTren: 1.58, h: 2.08, ox: 0.15, oz: -0.1, rx: -0.02, rz: -0.02, ry: 0.4, mau: MAU_TUONG },
-    { rDuoi: 1.58, rTren: 1.44, h: 2.08, ox: 0.16, oz: -0.14, rx: 0.01, rz: 0.02, ry: 0.56, mau: MAU_DA },
-    { rDuoi: 1.44, rTren: 1.56, h: 2.08, ox: 0.11, oz: -0.1, rx: 0.03, rz: 0.04, ry: 0.72, mau: MAU_TUONG },
-    { rDuoi: 1.56, rTren: 1.82, h: 2.0, ox: 0.04, oz: -0.04, rx: 0.02, rz: 0.03, ry: 0.88, mau: MAU_DA },
-  ];
-
   let yHienTai = 2.4;
-  for (let i = 0; i < doanThan.length; i++) {
-    const d = doanThan[i];
+  for (let i = 0; i < DOAN_THAN.length; i++) {
+    const d = DOAN_THAN[i];
     const cy = yHienTai + d.h * 0.5;
     dsThuong.push({
       hinh: new T.CylinderGeometry(d.rTren, d.rDuoi, d.h, 8),
@@ -194,23 +363,53 @@ function dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang) {
       mau: MAU_GO_DAM,
     });
     const gocKe = goc + Math.PI / 8;
-    dsThuong.push({
-      hinh: new T.BoxGeometry(1.74, 0.12, 0.14),
-      x: xBC + Math.sin(gocKe) * 2.04,
-      y: yBanCong + 0.8,
-      z: zBC + Math.cos(gocKe) * 2.04,
-      ry: gocKe,
-      mau: MAU_GO,
-    });
+    if (i !== 1) {
+      dsThuong.push({
+        hinh: new T.BoxGeometry(1.74, 0.12, 0.14),
+        x: xBC + Math.sin(gocKe) * 2.04,
+        y: yBanCong + 0.8,
+        z: zBC + Math.cos(gocKe) * 2.04,
+        ry: gocKe,
+        mau: MAU_GO,
+      });
+    }
   }
 
-  // Cua so phat sang xanh lo nam giua cac tang (khong de len dai vien)
-  themCuaSo(T, dsThuong, dsPhatSang, tx + 1.56, 5.45, tz + 1.15, 0.92, 0.54, 1.05);
-  themCuaSo(T, dsThuong, dsPhatSang, tx + 0.98, 7.6, tz + 1.38, 0.55, 0.5, 0.98);
-  themCuaSo(T, dsThuong, dsPhatSang, tx + 1.5, 7.6, tz - 0.68, 2.0, 0.5, 0.98);
-  themCuaSo(T, dsThuong, dsPhatSang, tx + 1.44, 13.6, tz + 0.9, 0.98, 0.48, 0.96);
-  themCuaSo(T, dsThuong, dsPhatSang, tx + 1.42, 13.6, tz - 0.88, 2.15, 0.48, 0.96);
-  themCuaSo(T, dsThuong, dsPhatSang, tx - 1.42, 13.6, tz + 0.8, -1.05, 0.48, 0.96);
+  dungCauThangXoan(T, tx, tz, dsThuong);
+  dungOngKinhThienVan(T, xBC, yBanCong, zBC, dsThuong, dsPhatSang);
+
+  // Cua so vom phat sang xanh lo nhieu hon, dat dung ban kinh than va tranh cau thang
+  const danhSachCuaSo = [
+    [3.55, 0.68, 0.46, 0.92],
+    [3.55, -1.12, 0.46, 0.92],
+    [5.45, 0.86, 0.52, 1.02],
+    [5.45, -0.78, 0.5, 0.98],
+    [7.6, 0.58, 0.48, 0.96],
+    [7.6, 2.05, 0.48, 0.96],
+    [9.6, 2.0, 0.44, 0.9],
+    [9.6, -1.45, 0.44, 0.9],
+    [12.0, 0.42, 0.46, 0.92],
+    [12.0, -1.25, 0.46, 0.92],
+    [13.65, 0.96, 0.48, 0.96],
+    [13.65, 2.15, 0.48, 0.96],
+    [13.65, -1.05, 0.48, 0.96],
+  ];
+  for (let i = 0; i < danhSachCuaSo.length; i++) {
+    const [yC, gC, rC, hC] = danhSachCuaSo[i];
+    const tt = thongTinThanTaiY(yC);
+    const rDat = (tt.r - 0.12) * 0.92;
+    themCuaSo(
+      T,
+      dsThuong,
+      dsPhatSang,
+      tx + tt.ox + Math.sin(gC) * rDat,
+      yC,
+      tz + tt.oz + Math.cos(gC) * rDat,
+      gC,
+      rC,
+      hC
+    );
+  }
 
   // Mai chop nhon tim dam cong mui (mu phu thuy) tu y = 14.8 len ~ 21.8 (>= 20)
   const yMai = yHienTai;
@@ -267,6 +466,24 @@ function dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang) {
   }
 
   taoSaoVang(T, dsThuong, xDinh, yDot + 0.24, zDinh);
+
+  // Can co tren mui chop
+  dsThuong.push({
+    hinh: new T.CylinderGeometry(0.035, 0.045, 1.7, 6),
+    x: xDinh,
+    y: yDot + 1.15,
+    z: zDinh,
+    mau: MAU_VANG,
+  });
+  dsThuong.push({
+    hinh: new T.OctahedronGeometry(0.11, 0),
+    x: xDinh,
+    y: yDot + 2.04,
+    z: zDinh,
+    mau: MAU_SAO,
+  });
+
+  return { xDinh, yDinh: yDot, zDinh };
 }
 
 function dungHinhVongPhep(T) {
@@ -329,12 +546,14 @@ function dungHinhVongPhep(T) {
 
 function dungDaQuanhVong(T, vx, vz) {
   const dsDa = [];
-  // 4 da dung nho quanh vong (ban kinh <= 3.55, ne duong di z = 0 va duong cheo phia tay)
+  const dsRune = [];
+  // 5 da dung nho quanh vong (ban kinh <= 3.65 <= 4.0, ne duong di z = 0 va duong cheo phia tay)
   const cauHinhDa = [
-    { goc: 0.3, r: 3.22, cao: 1.15, nghieng: 0.12 },
-    { goc: 1.55, r: 3.25, cao: 0.95, nghieng: -0.1 },
-    { goc: 2.55, r: 3.2, cao: 1.28, nghieng: 0.14 },
-    { goc: 5.65, r: 3.22, cao: 1.05, nghieng: -0.12 },
+    { goc: 0.3, r: 3.22, cao: 1.25, nghieng: 0.12 },
+    { goc: 1.55, r: 3.25, cao: 1.05, nghieng: -0.1 },
+    { goc: 2.55, r: 3.2, cao: 1.38, nghieng: 0.14 },
+    { goc: 3.72, r: 3.22, cao: 1.15, nghieng: 0.1 },
+    { goc: 5.65, r: 3.22, cao: 1.18, nghieng: -0.12 },
   ];
   for (let i = 0; i < cauHinhDa.length; i++) {
     const c = cauHinhDa[i];
@@ -372,10 +591,120 @@ function dungDaQuanhVong(T, vx, vz) {
       rz,
       mau: MAU_MAI_TIM,
     });
+
+    // Rune sang khac tren ca mat trong va mat ngoai da dung
+    const huongTrong = Math.atan2(-Math.cos(c.goc), -Math.sin(c.goc));
+    for (const [tyLeY, rMat, rongR, caoR] of [
+      [0.44, 0.24, 0.18, 0.07],
+      [0.64, 0.2, 0.07, 0.22],
+      [0.82, 0.17, 0.14, 0.07],
+    ]) {
+      const hRel = c.cao * tyLeY;
+      const lx = Math.sin(rz) * (-hRel);
+      const lz = Math.sin(rx) * hRel;
+      for (const chieu of [1, -1]) {
+        dsRune.push({
+          hinh: new T.BoxGeometry(rongR, caoR, 0.06),
+          x: sx + lx - chieu * Math.cos(c.goc) * rMat,
+          y: 0.18 + hRel,
+          z: sz + lz - chieu * Math.sin(c.goc) * rMat,
+          ry: huongTrong,
+        });
+      }
+    }
+    dsRune.push({
+      hinh: new T.OctahedronGeometry(0.11, 0),
+      x: sx + lechX * 1.9,
+      y: 0.18 + c.cao + 0.28,
+      z: sz + lechZ * 1.9,
+    });
   }
   const meshDa = new T.Mesh(gopHinh(T, dsDa), vatLieu(T, null, { nham: 0.9 }));
   meshDa.receiveShadow = true;
-  return meshDa;
+
+  const vlRuneDa = new T.MeshStandardMaterial({
+    color: MAU_XANH_LO,
+    emissive: MAU_XANH_LO,
+    emissiveIntensity: 1.55,
+    roughness: 0.3,
+    metalness: 0.1,
+  });
+  const meshRuneDa = new T.Mesh(gopHinh(T, dsRune), vlRuneDa);
+  return { meshDa, meshRuneDa, vlRuneDa };
+}
+
+function dungHinhVongRune(T, banKinh, soRune) {
+  const ds = [];
+  const soDoan = 24;
+  const dai = 2 * banKinh * Math.sin(Math.PI / soDoan) + 0.02;
+  for (let i = 0; i < soDoan; i++) {
+    const goc = (i * Math.PI * 2) / soDoan;
+    ds.push({
+      hinh: new T.BoxGeometry(dai, 0.07, 0.1),
+      x: Math.sin(goc) * banKinh,
+      y: 0,
+      z: Math.cos(goc) * banKinh,
+      ry: goc,
+    });
+    if (i % 2 === 0) {
+      const rTrong = banKinh - 0.18;
+      ds.push({
+        hinh: new T.BoxGeometry(dai * 0.72, 0.05, 0.06),
+        x: Math.sin(goc) * rTrong,
+        y: 0,
+        z: Math.cos(goc) * rTrong,
+        ry: goc,
+      });
+    }
+  }
+  for (let i = 0; i < soRune; i++) {
+    const goc = (i * Math.PI * 2) / soRune + 0.1;
+    const rG = banKinh - 0.09;
+    ds.push({
+      hinh: new T.BoxGeometry(i % 2 === 0 ? 0.09 : 0.2, 0.18, 0.11),
+      x: Math.sin(goc) * rG,
+      y: 0.08,
+      z: Math.cos(goc) * rG,
+      ry: goc,
+    });
+  }
+  return gopHinh(T, ds);
+}
+
+function taoHinhSach(T) {
+  return gopHinh(T, [
+    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: -0.17, y: 0.04, z: 0, rz: 0.32, mau: 0x7c3aed },
+    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: 0.17, y: 0.04, z: 0, rz: -0.32, mau: 0x7c3aed },
+    { hinh: new T.BoxGeometry(0.08, 0.05, 0.44), x: 0, y: 0, z: 0, mau: MAU_VANG },
+    { hinh: new T.BoxGeometry(0.27, 0.05, 0.4), x: -0.16, y: 0.08, z: 0, rz: 0.28, mau: 0xfef3c7 },
+    { hinh: new T.BoxGeometry(0.27, 0.05, 0.4), x: 0.16, y: 0.08, z: 0, rz: -0.28, mau: 0xfef3c7 },
+    { hinh: new T.BoxGeometry(0.05, 0.02, 0.24), x: 0.06, y: 0.11, z: 0.2, rx: 0.25, mau: 0xec4899 },
+  ]);
+}
+
+function taoHinhCo(T) {
+  return gopHinh(T, [
+    { hinh: new T.BoxGeometry(0.85, 0.46, 0.04), x: 0.42, y: 0, z: 0, mau: 0xec4899 },
+    { hinh: new T.BoxGeometry(0.65, 0.14, 0.05), x: 0.32, y: 0.17, z: 0, mau: MAU_VANG },
+    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: 0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xec4899 },
+    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: -0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xec4899 },
+  ]);
+}
+
+function taoTextureCotSang(T) {
+  const cv = document.createElement("canvas");
+  cv.width = 64;
+  cv.height = 256;
+  const ctx = cv.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0.0, "rgba(147, 51, 234, 0)");
+  grad.addColorStop(0.22, "rgba(168, 85, 247, 0.06)");
+  grad.addColorStop(0.62, "rgba(168, 85, 247, 0.34)");
+  grad.addColorStop(0.92, "rgba(192, 132, 252, 0.72)");
+  grad.addColorStop(1.0, "rgba(192, 132, 252, 0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 256);
+  return new T.CanvasTexture(cv);
 }
 
 export function dungThapPhep(ivtx, nhom) {
@@ -386,11 +715,12 @@ export function dungThapPhep(ivtx, nhom) {
   ghiTrangTri("IVT", tx, tz);
   ghiTrangTri("IVT", vx, vz);
   vatCan(ivtx, tx, tz, 3.4);
+  vatCan(ivtx, tx + Math.sin(0.45) * 3.55, tz + Math.cos(0.45) * 3.55, 0.55);
 
-  // 1 & 2. Than thap (thuong + phat sang)
+  // 1 & 2. Than thap + cau thang xoan + cua so vom + ong kinh thien van (thuong + phat sang)
   const dsThuong = [];
   const dsPhatSang = [];
-  dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang);
+  const dinh = dungKhoiThap(T, tx, tz, dsThuong, dsPhatSang);
 
   const meshThap = new T.Mesh(gopHinh(T, dsThuong), vatLieu(T, null, { nham: 0.82 }));
   meshThap.castShadow = true;
@@ -399,6 +729,11 @@ export function dungThapPhep(ivtx, nhom) {
 
   const meshCuaSang = new T.Mesh(gopHinh(T, dsPhatSang), vatLieuPhatSang(T, MAU_XANH_LO, 1.35));
   nhom.add(meshCuaSang);
+
+  // Co duoi nheo tren mui chop
+  const meshCo = new T.Mesh(taoHinhCo(T), vatLieu(T, null, { nham: 0.6 }));
+  meshCo.position.set(dinh.xDinh, dinh.yDinh + 1.68, dinh.zDinh);
+  nhom.add(meshCo);
 
   // 3. Vien pha le xanh lo phat sang lo lung quanh dinh thap
   const hinhPhaLe = gopHinh(T, [
@@ -409,6 +744,68 @@ export function dungThapPhep(ivtx, nhom) {
   meshPhaLe.position.set(tx + 2.55, 19.6, tz + 0.8);
   nhom.add(meshPhaLe);
 
+  // 4. Ba vong rune phat sang xoay nguoc chieu quanh than thap
+  const cauHinhVong = [
+    { y: 5.2, r: 3.38, soRune: 12, rx: 0.14, rz: -0.09, tocDo: 0.45, mau: MAU_XANH_LO },
+    { y: 9.0, r: 2.98, soRune: 10, rx: -0.24, rz: 0.18, tocDo: -0.58, mau: 0xc084fc },
+    { y: 16.3, r: 2.75, soRune: 10, rx: 0.14, rz: 0.16, tocDo: 0.72, mau: 0x38bdf8 },
+  ];
+  const vongRune = [];
+  for (let i = 0; i < cauHinhVong.length; i++) {
+    const cfg = cauHinhVong[i];
+    const khung = new T.Group();
+    khung.position.set(tx + 0.1, cfg.y, tz - 0.08);
+    khung.rotation.set(cfg.rx, 0, cfg.rz);
+    const vl = new T.MeshStandardMaterial({
+      color: cfg.mau,
+      emissive: cfg.mau,
+      emissiveIntensity: 1.5,
+      roughness: 0.3,
+      metalness: 0.1,
+    });
+    const mesh = new T.Mesh(dungHinhVongRune(T, cfg.r, cfg.soRune), vl);
+    khung.add(mesh);
+    nhom.add(khung);
+    vongRune.push({ mesh, tocDo: cfg.tocDo });
+  }
+
+  // 5. 8 cuon sach bay quanh dinh (InstancedMesh, quy dao nhap nho)
+  const soSach = 8;
+  const meshSach = new T.InstancedMesh(taoHinhSach(T), vatLieu(T, null, { nham: 0.65 }), soSach);
+  meshSach.frustumCulled = false;
+  nhom.add(meshSach);
+  const dummySach = new T.Object3D();
+  const capNhatSach = (t) => {
+    for (let k = 0; k < soSach; k++) {
+      const a = (k * Math.PI * 2) / soSach + t * (0.42 + (k % 2) * 0.08);
+      const rBay = 2.75 + (k % 3) * 0.42;
+      const yBay = 17.6 + (k % 3) * 0.95 + Math.sin(t * 1.9 + k * 1.2) * 0.42;
+      dummySach.position.set(tx + Math.cos(a) * rBay, yBay, tz - 0.3 + Math.sin(a) * rBay);
+      dummySach.rotation.set(
+        Math.sin(t * 1.5 + k) * 0.22,
+        -a + Math.PI * 0.5,
+        Math.cos(t * 1.4 + k) * 0.18
+      );
+      dummySach.scale.setScalar(1.15);
+      dummySach.updateMatrix();
+      meshSach.setMatrixAt(k, dummySach.matrix);
+    }
+    meshSach.instanceMatrix.needsUpdate = true;
+  };
+  capNhatSach(0);
+
+  // 6. Cot sang manh tim trong suot tu dinh chieu len troi (cao 30, mo dan)
+  const vlCotSang = new T.MeshBasicMaterial({
+    map: taoTextureCotSang(T),
+    transparent: true,
+    opacity: 0.72,
+    depthWrite: false,
+    side: T.DoubleSide,
+  });
+  const meshCotSang = new T.Mesh(new T.CylinderGeometry(0.55, 0.16, 30, 12, 1, true), vlCotSang);
+  meshCotSang.position.set(dinh.xDinh, dinh.yDinh + 17.05, dinh.zDinh);
+  nhom.add(meshCotSang);
+
   dangKy("IVT", (_dt, t) => {
     const goc = t * 0.65 + 0.3;
     meshPhaLe.position.set(
@@ -417,9 +814,15 @@ export function dungThapPhep(ivtx, nhom) {
       tz + Math.sin(goc) * 2.55
     );
     meshPhaLe.rotation.y = t * 1.2;
+    meshCo.rotation.y = 0.5 + Math.sin(t * 2.8) * 0.22;
+    for (let i = 0; i < vongRune.length; i++) {
+      vongRune[i].mesh.rotation.y = t * vongRune[i].tocDo;
+    }
+    capNhatSach(t);
+    vlCotSang.opacity = 0.62 + Math.sin(t * 2.1) * 0.12;
   });
 
-  // 4. Vong phep phat sang tim (vat lieu rieng de khong anh huong dao khac)
+  // 7. Vong phep phat sang tim (vat lieu rieng de khong anh huong dao khac)
   const vlVong = new T.MeshStandardMaterial({
     color: MAU_TIM_VONG,
     emissive: MAU_TIM_VONG,
@@ -431,11 +834,24 @@ export function dungThapPhep(ivtx, nhom) {
   meshVong.position.set(vx, 0.03, vz);
   nhom.add(meshVong);
 
-  dangKy("IVT", (_dt, t) => {
+  // 8. Da dung quanh vong co rune sang + hat sang bay len (nang)
+  const { meshDa, meshRuneDa, vlRuneDa } = dungDaQuanhVong(T, vx, vz);
+  nhom.add(meshDa);
+  nhom.add(meshRuneDa);
+
+  const hatVong = taoHat(ivtx, {
+    so: 26,
+    mau: 0xc084fc,
+    kichCo: 0.24,
+    vung: { x: vx, z: vz, r: 2.65, yMin: 0.15, yMax: 4.8 },
+    kieu: "bay-len",
+  });
+  nhom.add(hatVong.group);
+
+  dangKy("IVT", (dt, t) => {
     meshVong.rotation.y = t * 0.25;
     vlVong.emissiveIntensity = 0.85 + Math.sin(t * 2.4) * 0.55;
+    vlRuneDa.emissiveIntensity = 1.0 + Math.sin(t * 2.4 + 1.2) * 0.5;
+    hatVong.capNhat(dt);
   }, { nang: true });
-
-  // 5. Da dung nho quanh vong
-  nhom.add(dungDaQuanhVong(T, vx, vz));
 }
