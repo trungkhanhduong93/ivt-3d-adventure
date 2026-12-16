@@ -30,7 +30,7 @@ Hạng D cũng không được tầm thường, phải có nét đẹp riêng. H
 | | dat-D-4 | Bê Đồng | bê con, lớn lên thành Kim Ngưu |
 | | dat-C-1 | Trâu Sửu | |
 | | dat-C-2 | Dê Sấm Tanngrisnir | dê kéo xe thần Thor, tia sét |
-| | dat-C-3 | Ma Kết Sừng Xoắn | dê sừng xoắn, đuôi cá |
+| | dat-C-3 | Tỳ Hưu Chiêu Tài | tỳ hưu mũm mĩm, một sừng, cánh nhỏ |
 | | dat-B-1 | Kim Ngưu Giáp Vàng | xong, ở mau-thu.js |
 | | dat-B-2 | Gấu Đá | gấu có giáp đá, rêu |
 | | dat-A-1 | Voi Thần Trắng | voi trắng ngà vàng, yên gấm |
@@ -73,8 +73,8 @@ Hạng D cũng không được tầm thường, phải có nét đẹp riêng. H
 | | gio-B-2 | Ngựa Bay Pegasus | |
 | | gio-A-1 | Griffin | đầu, cánh đại bàng, thân sư tử |
 | | gio-A-2 | Kỳ Lân Một Sừng | Unicorn |
-| | gio-S-1 | Thanh Long (Long) | rồng Á Đông, tứ linh |
-| | trum-PMKT | Đại Bàng Gió Hræsvelgr | trùm |
+| | gio-S-1 | Đại Bàng Gió Hræsvelgr | đại bàng huy hiệu, bay đập cánh |
+| | trum-PMKT | Thanh Long (Long) | trùm, rồng Á Đông, tứ linh |
 | Tổng | trum-TONG | Hoàng Long Tứ Sắc | trùm tổng |
 
 ## Luật phong cách

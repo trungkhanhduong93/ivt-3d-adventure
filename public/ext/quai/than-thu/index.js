@@ -1,6 +1,7 @@
 // Bang ke than thu dung bang code: ma (dat-D-1 ... trum-TONG) -> ham dung
 import { taoBoVatLieu, dongGoiThu } from "../mau-chung.js";
 import { MAU_XEM } from "./mau-thu.js";
+import { themNangLuong } from "./nang-luong.js";
 
 // Nap tung file rieng: 1 file loi (dang viet do) khong lam sap ca bang ke
 const FILE_HE = [["./thu-dat.js", "THU_DAT"], ["./thu-nuoc.js", "THU_NUOC"], ["./thu-lua.js", "THU_LUA"], ["./thu-gio.js", "THU_GIO"], ["./thu-trum.js", "THU_TRUM"]];
@@ -30,5 +31,20 @@ export function dungThanThu(T, ma) {
   const boVL = taoBoVatLieu(T);
   const dsDong = [];
   mau.dung(T, goc, boVL, dsDong);
-  return dongGoiThu(T, goc, dsDong, boVL);
+  if (mau.hang !== "S" && mau.hang !== "TRUM") return dongGoiThu(T, goc, dsDong, boVL);
+  // Hang S, trum: gan hieu ung nang luong theo he, co theo khung than
+  const hop = new T.Box3().setFromObject(goc);
+  const H = Math.max(1, hop.max.y);
+  const R = Math.min(1.6, Math.max(0.7, Math.max(hop.max.x - hop.min.x, hop.max.z - hop.min.z) * 0.42));
+  const nangLuong = new T.Group();
+  nangLuong.name = "nang_luong";
+  goc.add(nangLuong);
+  const dsHam = themNangLuong(T, nangLuong, { he: mau.nt, cap: mau.hang, H, R });
+  dongGoiThu(T, goc, dsDong, boVL);
+  const capNhatGoc = goc.userData.capNhat;
+  goc.userData.capNhat = (t = 0) => {
+    capNhatGoc(t);
+    for (const f of dsHam) f(t);
+  };
+  return goc;
 }

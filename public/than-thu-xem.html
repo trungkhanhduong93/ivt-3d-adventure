@@ -73,6 +73,9 @@ for (const mau of dsMau) {
     continue;
   }
   canh.add(thu);
+  // Do khung than khong tinh hieu ung nang luong (cot sang, set cao hon than)
+  const nangLuong = thu.getObjectByName("nang_luong");
+  if (nangLuong) thu.remove(nangLuong);
   const hop = new T.Box3().setFromObject(thu);
   const kt = hop.getSize(new T.Vector3());
   const tam = hop.getCenter(new T.Vector3());
@@ -94,6 +97,7 @@ for (const mau of dsMau) {
       tamGiac += (g.index ? g.index.count : g.attributes.position.count) / 3;
     }
   });
+  if (nangLuong) thu.add(nangLuong);
   phu.textContent = `${mau.ma} · ${luoi} lượt vẽ, ${Math.round(tamGiac)} tam giác, cao ${kt.y.toFixed(2)} m`;
   dsCanh.push({ ctx: cv.getContext("2d"), canh, cam, thu });
 }
