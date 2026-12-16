@@ -40,18 +40,18 @@
     "gio-D-1": { "mo_hinh": "Birb", "nhom": "Blob", "file": "Birb_Blob.glb", "poly": "gZ2ExU9OAB", "cu_dong": "Idle" },
     "gio-D-2": { "mo_hinh": "Pigeon", "nhom": "Blob", "file": "Pigeon_Blob.glb", "poly": "9NGlBTpDEr", "cu_dong": "Idle" },
     "gio-D-3": { "mo_hinh": "Hywirl", "nhom": "Flying", "file": "Hywirl_Flying.glb", "poly": "zjr7CmWGER", "cu_dong": "Flying_Idle" },
-    "gio-D-4": { "mo_hinh": "Pigeon", "nhom": "Flying", "file": "Pigeon_Flying.glb", "poly": "", "cu_dong": "Flying_Idle" },
+    "gio-D-4": { "mo_hinh": "Enemy_Small", "nhom": "Flying", "file": "Enemy_Small_Flying.glb", "poly": "4LjT020LQh", "cu_dong": "Flying_Idle" },
     "gio-C-1": { "mo_hinh": "Armabee", "nhom": "Flying", "file": "Armabee_Flying.glb", "poly": "42djT5zJnx", "cu_dong": "Flying_Idle" },
     "gio-C-2": { "mo_hinh": "Alpaking", "nhom": "Flying", "file": "Alpaking_Flying.glb", "poly": "AQ8zbFoDln", "cu_dong": "Flying_Idle" },
-    "gio-C-3": { "mo_hinh": "Birb", "nhom": "Big", "file": "Birb_Big.glb", "poly": "", "cu_dong": "Idle" },
-    "gio-B-1": { "mo_hinh": "Tribal", "nhom": "Big", "file": "Tribal_Big.glb", "poly": "", "cu_dong": "Idle" },
+    "gio-C-3": { "mo_hinh": "Enemy_Flying", "nhom": "Flying", "file": "Enemy_Flying_Flying.glb", "poly": "kzpT6fNmM5", "cu_dong": "Flying_Idle" },
+    "gio-B-1": { "mo_hinh": "Robot_Enemy_Large", "nhom": "Big", "file": "Robot_Enemy_Large_Big.glb", "poly": "mPDR0L5uKx", "cu_dong": "Idle" },
     "gio-B-2": { "mo_hinh": "Ghost_Skull", "nhom": "Flying", "file": "Ghost_Skull_Flying.glb", "poly": "TX8r9WBXpe", "cu_dong": "Flying_Idle" },
     "gio-A-1": { "mo_hinh": "Armabee_Evolved", "nhom": "Flying", "file": "Armabee_Evolved_Flying.glb", "poly": "GcttdvsqsQ", "cu_dong": "Flying_Idle" },
     "gio-A-2": { "mo_hinh": "Alien", "nhom": "Big", "file": "Alien_Big.glb", "poly": "RRliSQBP7r", "cu_dong": "Idle" },
     "gio-S-1": { "mo_hinh": "Alpaking_Evolved", "nhom": "Flying", "file": "Alpaking_Evolved_Flying.glb", "poly": "UdJudob66v", "cu_dong": "Flying_Idle" },
     "trum-IVT": { "mo_hinh": "MushroomKing", "nhom": "Big", "file": "MushroomKing_Big.glb", "poly": "grnFTziU8u", "cu_dong": "Idle" },
     "trum-ACC": { "mo_hinh": "Yeti", "nhom": "Big", "file": "Yeti_Big.glb", "poly": "ceRHrn8HHE", "cu_dong": "Idle" },
-    "trum-PMKT": { "mo_hinh": "Orc_Skull", "nhom": "Big", "file": "Orc_Skull_Big.glb", "poly": "", "cu_dong": "Idle" },
+    "trum-PMKT": { "mo_hinh": "Skull_Enemy", "nhom": "Big", "file": "Skull_Enemy_Big.glb", "poly": "EHHwZ17lWD", "cu_dong": "Idle" },
     "trum-TONG": { "mo_hinh": "BlueDemon", "nhom": "Big", "file": "BlueDemon_Big.glb", "poly": "S7jYW6Amye", "cu_dong": "Idle" }
   }
 }
