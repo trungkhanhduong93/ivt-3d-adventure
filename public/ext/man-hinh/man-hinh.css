@@ -726,3 +726,44 @@ body.ivtx-overlay-open #interact {
 .ivtx-welcome-actions .ivtx-thi-thu-box {
   margin-top: 10px;
 }
+
+/* Rương voucher: ô tổng trên HUD, danh sách, popup khi rơi rương */
+.ivtx-hud-voucher {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1px solid #e3c463;
+  border-radius: 999px;
+  background: #fff4cf;
+  color: #8a5a00;
+  font: inherit;
+  cursor: pointer;
+}
+.ivtx-hud-voucher[hidden] { display: none; }
+.ivtx-voucher-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ivtx-voucher-list li { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: #fff4cf; color: #8a5a00; }
+.ivtx-ruong {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  z-index: 1300;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 28px;
+  border-radius: 20px;
+  background: #fffaf0;
+  border: 2px solid #e3c463;
+  box-shadow: 0 16px 40px rgba(20, 60, 50, 0.25);
+  color: #8a5a00;
+  font-size: 15px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: ivtx-ruong-vao 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.ivtx-ruong b { font-size: 18px; }
+.ivtx-ruong-hop { font-size: 48px; line-height: 1; animation: ivtx-ruong-lac 0.6s ease-in-out 0.45s 2; }
+@keyframes ivtx-ruong-vao { from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } }
+@keyframes ivtx-ruong-lac { 50% { transform: rotate(-12deg) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ivtx-ruong, .ivtx-ruong-hop { animation: none; } }

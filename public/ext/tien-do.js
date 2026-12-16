@@ -12,12 +12,25 @@ export function lay() {
 // id dạng "IVT-HN-3-01", "ACC-TV-02", "PMKT-HL-05".
 export function ghiKetQua(id, dung) {
   const c = (lay().cau[id] ||= { thu: 0, dung: false, dung_dau: false });
-  if (dung && !c.dung && c.thu === 0) { c.dung_dau = true; bo.diem += DIEM[id.split("-")[1]] || 0; }
+  let ruong = 0;
+  if (dung && !c.dung && c.thu === 0) {
+    c.dung_dau = true;
+    bo.diem += DIEM[id.split("-")[1]] || 0;
+    if (Math.random() < 0.1) {
+      ruong = rutVoucher(Math.random());
+      (bo.voucher ||= []).push({ gia: ruong, ngay: new Date().toISOString().slice(0, 10), cau: id });
+    }
+  }
   c.thu += 1;
   c.dung = c.dung || dung;
   luu();
   document.dispatchEvent(new CustomEvent("ivtx:tien-do", { detail: { id, dung } }));
+  if (ruong) document.dispatchEvent(new CustomEvent("ivtx:ruong", { detail: { gia: ruong } }));
 }
+
+// Rương rơi 10% ở câu đúng ngay lần đầu; mệnh giá 10k 70%, 20k 25%, 50k 5%. Voucher chỉ trong game.
+export const rutVoucher = (r) => (r < 0.7 ? 10 : r < 0.95 ? 20 : 50);
+export const tongVoucher = () => (lay().voucher || []).reduce((s, v) => s + v.gia, 0);
 
 export function trangThai(id) {
   const c = lay().cau[id];

@@ -1,8 +1,8 @@
 // HUD thêm ở góc trên phải: tên đảo, ngày đang học, điểm, nút điện thoại, bản đồ, sổ tay.
 import { DAO, MOC, DAI_SAT_HACH, TONG_DAI, daoTai } from "../ban-do.js";
 import { napDe, ngay } from "../de.js";
-import { lay, ngayDangHoc, trangThai } from "../tien-do.js";
-import { dangKyPhim, napCss, phatAm } from "./goc.js";
+import { lay, ngayDangHoc, tongVoucher, trangThai } from "../tien-do.js";
+import { dangKyPhim, moMan, napCss, phatAm } from "./goc.js";
 import { moBanDoLon } from "./ban-do-lon.js";
 import { moSoTay } from "./so-tay.js";
 
@@ -28,7 +28,14 @@ export function khoiTaoHud(ivtx) {
   diemEl.dataset.ivtxHudDiem = "1";
   diemEl.textContent = `Điểm: ${lay().diem || 0}`;
 
-  info.append(daoEl, sep, diemEl);
+  const btnVoucher = document.createElement("button");
+  btnVoucher.type = "button";
+  btnVoucher.className = "ivtx-hud-voucher";
+  btnVoucher.dataset.ivtxHudVoucher = "1";
+  btnVoucher.setAttribute("aria-label", "Xem voucher đã nhặt");
+  btnVoucher.onclick = moDanhSachVoucher;
+
+  info.append(daoEl, sep, diemEl, btnVoucher);
 
   const actions = document.createElement("div");
   actions.className = "ivtx-hud-actions";
@@ -155,6 +162,23 @@ export function khoiTaoHud(ivtx) {
 
   function capNhatDiem() {
     diemEl.textContent = `Điểm: ${lay().diem || 0}`;
+    const tong = tongVoucher();
+    btnVoucher.hidden = !tong;
+    btnVoucher.textContent = `🎟 ${tong}k`;
+  }
+  capNhatDiem();
+
+  function moDanhSachVoucher() {
+    const ds = lay().voucher || [];
+    const { body } = moMan("voucher", { tieuDe: "Voucher đã nhặt", phuDe: `Tổng ${tongVoucher()}k từ ${ds.length} rương`, hep: true });
+    const ul = document.createElement("ul");
+    ul.className = "ivtx-voucher-list";
+    for (const v of [...ds].reverse()) {
+      const li = document.createElement("li");
+      li.innerHTML = `<b>${v.gia}k</b><span>${v.ngay.split("-").reverse().join("/")}</span>`;
+      ul.appendChild(li);
+    }
+    body.appendChild(ul);
   }
 
   function dongBoHienThi() {
@@ -307,6 +331,20 @@ export function khoiTaoHud(ivtx) {
   document.addEventListener("ivtx:tien-do", () => {
     capNhatDiem();
     capNhatViTri();
+  });
+
+  document.addEventListener("ivtx:ruong", (e) => {
+    // Câu ở trạm mở bằng <dialog> showModal (lớp trên cùng), phải gắn vào trong đó mới thấy.
+    const cha = document.querySelector("dialog[open]") || document.body;
+    const el = document.createElement("div");
+    el.className = "ivtx-ruong";
+    el.dataset.ivtxRuong = "1";
+    el.setAttribute("role", "status");
+    el.innerHTML = `<div class="ivtx-ruong-hop">🎁</div><b>Rương bất ngờ!</b><span>Voucher ${e.detail.gia}k</span>`;
+    el.onclick = () => el.remove();
+    cha.appendChild(el);
+    phatAm("thuong");
+    setTimeout(() => el.remove(), 2800);
   });
 
   document.addEventListener("ivtx:toi", () => {
