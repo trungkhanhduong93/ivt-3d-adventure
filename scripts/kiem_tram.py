@@ -286,7 +286,7 @@ def main() -> int:
     proc = subprocess.Popen(
         [npx_cmd, "vite", "--port", str(PORT), "--strictPort"],
         cwd=str(ROOT),
-        stdout=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT,
         text=True,
     )
@@ -305,6 +305,9 @@ def main() -> int:
         print("TRAM OK")
         return 0
     finally:
+        # npx.cmd sinh node con: phải tắt cả cây, không thì server cũ sót lại rồi chết giữa lần chạy sau
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         proc.terminate()
         try:
             proc.wait(timeout=5)

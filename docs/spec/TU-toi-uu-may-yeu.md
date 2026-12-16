@@ -25,9 +25,11 @@ HIỆN TRẠNG
 - Thư mục public/ext/quai/glb nặng 13 MB. Trum bảo giữ lại, không xóa.
 
 CÒN NỢ TỪ PHIÊN TRƯỚC, làm trước tiên
-- scripts/kiem_man_hinh.py lúc xanh lúc đỏ: màn thi có lúc không hiện trong 5 giây. Đo riêng trên khung 390x844,
-  chặn tren-dao.js hay không thì thời gian gần như nhau. Chưa tìm ra nguyên nhân.
-- Bản 7360c3f đã lên main nhưng chưa chạy xong tram, cong_noi, dao, song, tong, do_hoa --kiem, muot. Chạy lại cả 10 bộ.
+- Nhánh trungkhanhduong93/game-zuize có commit chưa push: sửa màn thi không mở khi mạng chậm (public/ext/de.js),
+  sửa 5 bộ kiểm tắt sạch server thử sau khi chạy (cong_noi, dao, man_hinh, tong, tram).
+- npm run build rồi chạy lần lượt đủ 10 bộ, riêng man_hinh chạy 3 lần. Trum đã cho phép: xanh hết thì push lên main.
+- man_hinh từng lúc xanh lúc đỏ. Một lần bắt được là do server thử tắt giữa chừng. Chưa chứng minh được cách sửa đã hết hẳn.
+- Cổng 4179, 4181, 4199 còn server thử cũ. Hỏi Trum trước khi tắt. Khởi động lại máy thì tự hết.
 
 VIỆC LÀM, theo thứ tự
 1. Đo trước khi sửa. Viết scripts/do_may_yeu.py chạy 3 hồ sơ: máy khỏe; máy yếu (CPU chậm 4 lần qua CDP);
