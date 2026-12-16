@@ -776,18 +776,22 @@ body.ivtx-overlay-open #interact {
   padding: 24px 26px !important;
   display: grid;
   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
   overflow: hidden !important;
 }
 
 #dialog.co-quai .dialog-close {
+  top: 14px;
+  right: 16px;
   z-index: 3;
 }
 
 #dialog.co-quai #dialog-content {
   min-width: 0;
   min-height: 0;
+  max-height: calc(100dvh - 72px);
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -799,6 +803,8 @@ body.ivtx-overlay-open #interact {
 #dialog.co-quai .quai-khung {
   min-width: 0;
   min-height: 0;
+  margin-top: 32px;
+  max-height: calc(100dvh - 104px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -812,7 +818,7 @@ body.ivtx-overlay-open #interact {
 #dialog.co-quai .quai-san {
   position: relative;
   flex: 1 1 auto;
-  min-height: 220px;
+  min-height: 0;
   width: 100%;
   border-radius: 14px;
   overflow: hidden;
@@ -910,17 +916,24 @@ body.ivtx-overlay-open #interact {
     width: calc(100vw - 16px) !important;
     max-width: calc(100vw - 16px) !important;
     max-height: calc(100dvh - 20px) !important;
-    padding: 14px 16px 18px !important;
+    padding: 52px 16px 18px !important;
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow: hidden !important;
   }
 
+  #dialog.co-quai .dialog-close {
+    top: 12px;
+    right: 12px;
+  }
+
   #dialog.co-quai .quai-khung {
     order: -1;
-    flex: 0 0 35dvh;
-    height: 35dvh;
+    flex: 0 0 32dvh;
+    height: 32dvh;
+    margin-top: 0;
+    max-height: none;
     padding: 10px 12px;
     gap: 6px;
   }
@@ -936,6 +949,7 @@ body.ivtx-overlay-open #interact {
   #dialog.co-quai #dialog-content {
     flex: 1 1 auto;
     min-height: 0;
+    max-height: none;
     overflow-y: auto;
     padding-right: 0;
   }

@@ -1,17 +1,6 @@
 import * as T from "../lib/three/three.module.js";
 import { dungThu } from "../quai/hinh.js";
 
-function donVatThe(goc) {
-  if (!goc) return;
-  if (goc.geometry?.dispose) goc.geometry.dispose();
-  const vl = goc.material;
-  if (Array.isArray(vl)) vl.forEach((m) => m?.dispose?.());
-  else vl?.dispose?.();
-  if (Array.isArray(goc.children)) {
-    for (const con of goc.children) donVatThe(con);
-  }
-}
-
 export function moKhungThu(ivtx, thu, cha) {
   if (!T?.WebGLRenderer || !cha) return () => {};
 
@@ -37,8 +26,46 @@ export function moKhungThu(ivtx, thu, cha) {
   scene.add(denChinh);
 
   const nhom = dungThu(T, thu?.mau);
-  nhom.userData.sanSang?.catch((loi) => console.warn("Khong nap duoc thu GLB:", loi));
   scene.add(nhom);
+
+  let daDong = false;
+  let daSanSang = false;
+  let tamHop = null;
+  let coHop = null;
+
+  const canCamera = () => {
+    if (daDong || !daSanSang || !tamHop || !coHop) return;
+    const tanV = Math.tan(T.MathUtils.degToRad(cam.fov) * 0.5);
+    const tanH = tanV * Math.max(cam.aspect || 1, 0.3);
+    const nuaCao = coHop.y * 0.5;
+    const nuaRong = Math.max(coHop.x, coHop.z) * 0.5;
+    const d = Math.max(1.5, Math.max(nuaCao / tanV, nuaRong / tanH) * 1.12 + nuaRong);
+    cam.position.set(tamHop.x, tamHop.y + d * 0.12, tamHop.z + d);
+    cam.lookAt(tamHop);
+  };
+
+  (async () => {
+    try {
+      await nhom.userData.sanSang;
+    } catch (loi) {
+      console.warn("Khong nap duoc thu GLB:", loi);
+      return;
+    }
+    if (daDong) return;
+    const gocQuay = nhom.rotation.y;
+    nhom.rotation.y = 0;
+    nhom.updateMatrixWorld(true);
+    const box = new T.Box3().setFromObject(nhom);
+    nhom.rotation.y = gocQuay;
+    nhom.updateMatrixWorld(true);
+    if (box.isEmpty()) return;
+    tamHop = new T.Vector3();
+    coHop = new T.Vector3();
+    box.getCenter(tamHop);
+    box.getSize(coHop);
+    daSanSang = true;
+    canCamera();
+  })();
 
   const capNhatCo = () => {
     const cw = cha.clientWidth;
@@ -47,12 +74,12 @@ export function moKhungThu(ivtx, thu, cha) {
       cam.aspect = cw / ch;
       cam.updateProjectionMatrix();
       renderer.setSize(cw, ch, false);
+      canCamera();
     }
   };
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(capNhatCo) : null;
   ro?.observe(cha);
 
-  let daDong = false;
   let rafId = 0;
   let truoc = performance.now();
   const vongLap = (gio) => {
@@ -74,7 +101,7 @@ export function moKhungThu(ivtx, thu, cha) {
     cancelAnimationFrame(rafId);
     ro?.disconnect();
     nhom.userData?.huy?.();
-    donVatThe(nhom);
+    renderer.forceContextLoss();
     renderer.dispose();
     canvas.remove();
   };
