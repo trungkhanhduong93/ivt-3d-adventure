@@ -3,8 +3,13 @@ export const PM = ["IVT", "ACC", "PMKT"];
 const TAG = { HN: "HỎI NHANH", TV: "THI VIẾT", HL: "HOTLINE" };
 let de = null, sai = {}, theoId = {};
 
-export async function napDe() {
-  if (de) return de;
+// Giữ chung một lượt tải: ai gọi giữa chừng cũng chờ tới khi đủ câu hỏi lẫn đáp án.
+let dangNap = null;
+export function napDe() {
+  return (dangNap ||= taiDe().catch((e) => { dangNap = null; throw e; }));
+}
+
+async function taiDe() {
   const lay = (p) => fetch(new URL(p, import.meta.url)).then((r) => r.json());
   de = (await lay("./data/de.json")).phan_mem;
   for (const pm of PM) {
