@@ -2,6 +2,7 @@ import { DAO, MOC, DAI_SAT_HACH, TONG_DAI } from "../ban-do.js";
 import { vatLieu } from "./chung/vat-lieu.js";
 import { buildAcc } from "./acc/index.js";
 import { buildPmkt } from "./pmkt/index.js";
+import { buildIvt } from "./ivt/index.js";
 
 function clearFloatingScatter(ivtx) {
   const inNewSea = (x, z) => x >= 72 && x <= 340 && z >= -260 && z <= 110;
@@ -83,4 +84,5 @@ export function buildDiaHinh(ivtx) {
 
   buildAcc(ivtx);
   buildPmkt(ivtx);
+  buildIvt(ivtx);
 }
