@@ -257,10 +257,12 @@ export function themNangLuong(T, cha, { he, cap, H, R }) {
   else if (he === "dat") hieuUngDat(T, cha, ds, { H, R, soLa: cap === "TRUM" ? 34 : 26 });
   else if (he === "gio") hieuUngGio(T, cha, ds, { H, R, soSet: cap === "TRUM" ? 6 : 4 });
   else {
-    hieuUngLua(T, cha, ds, { H, R, so: 10 });
-    hieuUngNuoc(T, cha, ds, { H, R, soVong: 2 });
-    hieuUngDat(T, cha, ds, { H, R, soLa: 22 });
-    hieuUngSet(T, cha, ds, { H, R, so: 6, mau: 0xfde68a });
+    // Tong: hieu ung toa rong ra xa than, khong om sat
+    const Rx = R * 1.7;
+    hieuUngLua(T, cha, ds, { H, R: Rx, so: 10 });
+    hieuUngNuoc(T, cha, ds, { H, R: Rx, soVong: 2 });
+    hieuUngDat(T, cha, ds, { H, R: Rx, soLa: 22 });
+    hieuUngSet(T, cha, ds, { H, R: Rx, so: 6, mau: 0xfde68a });
   }
   return ds;
 }
