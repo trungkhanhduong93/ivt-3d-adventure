@@ -92,7 +92,8 @@ function dungHraesvelgr(T, goc, boVL, dsDong) {
   const M = { than: 0x134e4a, thanSang: 0x1f6f6a, canh: 0x1e5f73, canhGiua: 0x2b8aa3, mut: 0x99f6e4, trang: 0xf8fafc, vang: 0xfbbf24, sang: 0xccfbf1 };
   const vlVang = boVL.vl(M.vang, { kimLoai: 0.6, nham: 0.3, phatSang: 0xf59e0b, cuongDo: 0.2 });
   const bay = taoNhom(T, goc);
-  dsDong.push({ kieu: "tho", doiTuong: bay, bienDo: 0.015, tocDo: 1.4 });
+  bay.position.y = 0.2;
+  dsDong.push({ kieu: "bay", doiTuong: bay, y0: 0.2, bienDo: 0.16, tocDo: 3.2, pha: Math.PI / 2 });
 
   // Than dung thang, nguc uon ra
   const vlThan = new T.MeshStandardMaterial({
@@ -121,21 +122,6 @@ function dungHraesvelgr(T, goc, boVL, dsDong) {
     { y: 0.3, z: 0.4, sz: 0.55, cha: than });
   dsDong.push({ kieu: "nhipSang", doiTuong: tim, tu: 1, den: 2.8, tocDo: 2 });
   gopTheoVatLieu(than);
-
-  // Dui long + chan vang + mong quap lon
-  const chan = taoNhom(T, bay);
-  for (const ben of [-1, 1]) {
-    taoKhoi(T, new T.SphereGeometry(0.17, 16, 12), vlThan, { x: ben * 0.2, y: 0.72, z: 0.05, sy: 1.3, cha: chan });
-    taoKhoi(T, new T.CylinderGeometry(0.06, 0.07, 0.5, 10), vlVang, { x: ben * 0.22, y: 0.36, z: 0.08, cha: chan });
-    for (const [goc2, dai] of [[-0.5, 1], [0, 1.1], [0.5, 1], [Math.PI, 0.8]]) {
-      const dx = Math.sin(goc2) * 0.17 * dai;
-      const dz = Math.cos(goc2) * 0.17 * dai;
-      taoKhoi(T, hinhOng(T, [[ben * 0.22, 0.1, 0.08], [ben * 0.22 + dx * 0.7, 0.07, 0.08 + dz * 0.7], [ben * 0.22 + dx, 0.03, 0.08 + dz]], (t) => 0.035 * (1 - t * 0.5), 6), vlVang, { cha: chan });
-      taoKhoi(T, new T.ConeGeometry(0.025, 0.08, 6), boVL.vl(0x1f2937, { nham: 0.3, kimLoai: 0.4 }),
-        { x: ben * 0.22 + dx * 1.15, y: 0.01, z: 0.08 + dz * 1.15, rx: Math.cos(goc2) * 1.9, rz: -Math.sin(goc2) * 1.9, cha: chan });
-    }
-  }
-  gopTheoVatLieu(chan);
 
   // Co ruff trang + dau trang lon
   taoKhoi(T, hinhOng(T, [[0, 1.8, 0.04], [0, 1.98, 0.1], [0, 2.12, 0.16]], (t) => 0.26 - t * 0.06, 16), boVL.vl(M.trang, { nham: 0.5 }), { cha: bay });
@@ -201,7 +187,7 @@ function dungHraesvelgr(T, goc, boVL, dsDong) {
       huongTheo(T, taoKhoi(T, longVu(T, dai * 0.16, 0.1, 0.01), vlMut, { x: dau2.x, y: dau2.y, z: l.position.z + 0.012, cha: canh }), dir);
     }
     gopTheoVatLieu(canh);
-    dsDong.push({ kieu: "vayZ", doiTuong: canh, rz0: 0, bienDo: 0.09, tocDo: 1.3, pha: ben > 0 ? 0 : Math.PI });
+    dsDong.push({ kieu: "vayZ", doiTuong: canh, rz0: 0, bienDo: 0.42, tocDo: 3.2, pha: ben > 0 ? 0 : Math.PI });
   }
 
   // Duoi quat 9 long, chop trang
@@ -242,7 +228,7 @@ function dungHoangLong(T, goc, boVL, dsDong) {
   const M = { vang: 0xfbbf24, vangDam: 0xd97706, kem: 0xfef3c7, do: 0xdc2626, cam: 0xf97316, sang: 0xfff7d6 };
   const vlVang = boVL.vl(M.vang, { kimLoai: 0.85, nham: 0.22, phatSang: M.vangDam, cuongDo: 0.3 });
   const texVay = texVayRong(T);
-  texVay.repeat.set(5, 22);
+  texVay.repeat.set(8, 22);
   const vlThan = new T.MeshStandardMaterial({ map: texVay, roughness: 0.32, metalness: 0.6, emissive: 0x92400e, emissiveIntensity: 0.28 });
   boVL.ds.push(vlThan);
   const vlBung = boVL.vl(M.kem, { nham: 0.4, kimLoai: 0.2, phatSang: 0xfde68a, cuongDo: 0.15 });
@@ -262,7 +248,7 @@ function dungHoangLong(T, goc, boVL, dsDong) {
   }
   const dHead = diem[N];
   diem.push(new T.Vector3(dHead.x * 0.5, dHead.y + 0.22, dHead.z + 0.2));
-  const banKinhThan = (t) => 0.04 + 0.15 * Math.sin(Math.min(1, t * 1.3) * Math.PI * 0.5);
+  const banKinhThan = (t) => 0.07 + 0.25 * Math.sin(Math.min(1, t * 1.3) * Math.PI * 0.5);
   const than = taoNhom(T, rong);
   taoKhoi(T, hinhOng(T, diem, banKinhThan, 16), vlThan, { cha: than });
   const len = diem.length;
@@ -279,7 +265,7 @@ function dungHoangLong(T, goc, boVL, dsDong) {
     // Bom lua doc lung: long vu nghieng ra sau
     if (i % 2 === 0) {
       const dir = LEN.clone().multiplyScalar(1).addScaledVector(tt, -0.9);
-      huongTheo(T, taoKhoi(T, longVu(T, 0.16 + t * 0.16, 0.12 + t * 0.06, 0.04), i % 4 ? vlBom2 : vlBom,
+      huongTheo(T, taoKhoi(T, longVu(T, 0.22 + t * 0.2, 0.16 + t * 0.08, 0.05), i % 4 ? vlBom2 : vlBom,
         { x: p.x, y: p.y + r * 0.82, z: p.z, cha: than }), dir);
     }
   }
@@ -293,18 +279,18 @@ function dungHoangLong(T, goc, boVL, dsDong) {
     const ngang = new T.Vector3().crossVectors(tt, LEN).normalize();
     for (const ben of [-1, 1]) {
       const vai = p.clone().addScaledVector(ngang, ben * r * 0.75);
-      const khuyu = vai.clone().addScaledVector(ngang, ben * 0.2).addScaledVector(tt, 0.06).add(new T.Vector3(0, 0.02, 0));
-      const coChan = khuyu.clone().addScaledVector(tt, 0.1).add(new T.Vector3(0, -0.2, 0)).addScaledVector(ngang, ben * 0.03);
-      taoKhoi(T, hinhOng(T, [vai, khuyu, coChan], (u) => 0.075 - u * 0.03, 10), vlThan, { cha: than });
-      huongTheo(T, taoKhoi(T, longVu(T, 0.2, 0.14, 0.04), vlBom2, { x: khuyu.x, y: khuyu.y, z: khuyu.z, cha: than }),
+      const khuyu = vai.clone().addScaledVector(ngang, ben * 0.26).addScaledVector(tt, 0.08).add(new T.Vector3(0, 0.03, 0));
+      const coChan = khuyu.clone().addScaledVector(tt, 0.13).add(new T.Vector3(0, -0.27, 0)).addScaledVector(ngang, ben * 0.04);
+      taoKhoi(T, hinhOng(T, [vai, khuyu, coChan], (u) => 0.11 - u * 0.04, 10), vlThan, { cha: than });
+      huongTheo(T, taoKhoi(T, longVu(T, 0.26, 0.18, 0.05), vlBom2, { x: khuyu.x, y: khuyu.y, z: khuyu.z, cha: than }),
         tt.clone().multiplyScalar(-1).add(new T.Vector3(0, 0.6, 0)));
-      taoKhoi(T, new T.SphereGeometry(0.065, 12, 10), vlThan, { x: coChan.x, y: coChan.y, z: coChan.z, sy: 0.75, cha: than });
+      taoKhoi(T, new T.SphereGeometry(0.09, 12, 10), vlThan, { x: coChan.x, y: coChan.y, z: coChan.z, sy: 0.75, cha: than });
       for (let k = 0; k < 4; k++) {
-        const lech = (k - 1.5) * 0.035;
+        const lech = (k - 1.5) * 0.048;
         const goc2 = coChan.clone().addScaledVector(ngang, lech).addScaledVector(tt, 0.03);
-        const giua = goc2.clone().addScaledVector(tt, 0.07).add(new T.Vector3(0, -0.01, 0));
+        const giua = goc2.clone().addScaledVector(tt, 0.09).add(new T.Vector3(0, -0.01, 0));
         const mui = giua.clone().addScaledVector(tt, 0.04).add(new T.Vector3(0, -0.06, 0));
-        taoKhoi(T, hinhOng(T, [goc2, giua, mui], (u) => 0.018 * (1 - u * 0.8), 5), vlMong, { cha: than });
+        taoKhoi(T, hinhOng(T, [goc2, giua, mui], (u) => 0.025 * (1 - u * 0.8), 5), vlMong, { cha: than });
       }
     }
   }
@@ -312,14 +298,14 @@ function dungHoangLong(T, goc, boVL, dsDong) {
   const tt0 = tiepTuyen(0).multiplyScalar(-1);
   for (let k = -2; k <= 2; k++) {
     const dir = tt0.clone().add(new T.Vector3(0, 0.4 + Math.abs(k) * 0.1, 0)).applyAxisAngle(LEN, k * 0.35);
-    huongTheo(T, taoKhoi(T, longVu(T, 0.36 - Math.abs(k) * 0.05, 0.18, 0.04), k % 2 ? vlBom : vlBom2,
+    huongTheo(T, taoKhoi(T, longVu(T, 0.46 - Math.abs(k) * 0.06, 0.24, 0.05), k % 2 ? vlBom : vlBom2,
       { x: diem[0].x, y: diem[0].y, z: diem[0].z, cha: than }), dir);
   }
   gopTheoVatLieu(than);
 
   // Dau rong: mom dai, may, sung nai, rau, bom quanh gay, vay ma
-  const dau = taoNhom(T, rong, dHead.x * 0.5, dHead.y + 0.34, dHead.z + 0.36);
-  dau.scale.setScalar(1.35);
+  const dau = taoNhom(T, rong, dHead.x * 0.5, dHead.y + 0.36, dHead.z + 0.42);
+  dau.scale.setScalar(1.6);
   dsDong.push({ kieu: "vayX", doiTuong: dau, bienDo: 0.05, tocDo: 1.2 });
   taoKhoi(T, new T.SphereGeometry(0.21, 24, 18), vlThan, { sx: 1.05, sy: 0.95, sz: 1.05, cha: dau });
   taoKhoi(T, new T.SphereGeometry(0.15, 20, 14), boVL.vl(M.vang, { nham: 0.3, kimLoai: 0.5 }), { y: -0.04, z: 0.22, sx: 1.05, sy: 0.72, sz: 1.3, cha: dau });

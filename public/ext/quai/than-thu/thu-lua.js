@@ -1009,8 +1009,13 @@ function dungHoaLong(T, goc, boVL, dsDong) {
     taoKhoi(T, new T.SphereGeometry(0.13, 10, 8), vlVay, { x: ben * 0.22, y: 0.34, z: 0.0, sx: 0.9, sy: 1.2, sz: 1.1, cha: tinh });
     taoKhoi(T, new T.CylinderGeometry(0.085, 0.072, 0.24, 8), vlVay, { x: ben * 0.22, y: 0.16, z: 0.05, cha: tinh });
     taoKhoi(T, new T.SphereGeometry(0.095, 10, 8), vlKem, { x: ben * 0.22, y: 0.045, z: 0.1, sx: 1.05, sy: 0.48, sz: 1.35, cha: tinh });
-    taoKhoi(T, new T.CylinderGeometry(0.052, 0.042, 0.24, 8), vlVay, { x: ben * 0.25, y: 0.84, z: 0.22, rx: 0.75, rz: -ben * 0.35, cha: tinh });
-    taoKhoi(T, new T.SphereGeometry(0.058, 8, 6), vlVang, { x: ben * 0.28, y: 0.75, z: 0.32, cha: tinh });
+    // Tay: vai -> khuyu -> co tay, ban tay kem 3 mong vang
+    taoKhoi(T, new T.SphereGeometry(0.085, 10, 8), vlVay, { x: ben * 0.24, y: 0.9, z: 0.12, cha: tinh });
+    taoKhoi(T, hinhOng(T, [[ben * 0.24, 0.9, 0.12], [ben * 0.36, 0.72, 0.18], [ben * 0.32, 0.66, 0.36]], (t) => 0.07 - t * 0.022, 8), vlVay, { cha: tinh });
+    taoKhoi(T, new T.SphereGeometry(0.065, 10, 8), vlKem, { x: ben * 0.31, y: 0.66, z: 0.4, sy: 0.8, cha: tinh });
+    for (let k = -1; k <= 1; k++) {
+      taoKhoi(T, new T.ConeGeometry(0.018, 0.07, 6), vlVang, { x: ben * 0.31 + k * 0.035, y: 0.63, z: 0.46, rx: 1.9, cha: tinh });
+    }
   }
   for (let i = 0; i < 4; i++) {
     taoKhoi(T, new T.SphereGeometry(0.16 - i * 0.014, 10, 8), vlKem,
