@@ -1,3 +1,5 @@
+> **Đã thay bằng `docs/spec/quai-glb-52.md` (16/12/2026).** Không giao spec này và QT3c đến QT3f nữa.
+
 # Spec dựng lại 52 quái thú bằng code (Three.js)
 
 Phiên sau dùng file này để giao anti. Viết ngày 16/12/2026.
