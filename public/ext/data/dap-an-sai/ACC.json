@@ -1,13 +1,13 @@
 {
   "ACC-TV-01": [
-    "Miễn phí 12 tháng đầu cho khách hàng FABi POS, giới hạn tối đa 1 cửa hàng và 1 kho mặc định. Hỗ trợ chế độ kế toán TT152/2025/TT-BTC cho hộ kinh doanh và đầy đủ sổ doanh nghiệp theo TT133/2016.",
-    "Miễn phí trọn đời cho mọi khách hàng dùng phần mềm iPOS, không giới hạn cửa hàng và cho phép tạo nhiều kho trong một cửa hàng. Hỗ trợ cả TT152/2025/TT-BTC lẫn TT99/2025 cho doanh nghiệp.",
-    "Áp dụng cho khách hàng FABi POS với mức phí theo tháng, giới hạn tối đa 3 cửa hàng và mỗi cửa hàng có một kho mặc định. Chỉ hỗ trợ sổ kế toán hộ kinh doanh TT152/2025/TT-BTC, không chọn được doanh nghiệp."
+    "Miễn phí 12 tháng đầu cho khách hàng FABi POS, giới hạn 1 cửa hàng và 1 kho mặc định. Hỗ trợ chế độ kế toán TT152/2025/TT-BTC cho hộ kinh doanh và đầy đủ sổ doanh nghiệp theo TT133/2016.",
+    "Miễn phí trọn đời cho mọi khách hàng dùng phần mềm iPOS, không giới hạn cửa hàng và tạo nhiều kho trong một cửa hàng. Hỗ trợ cả TT152/2025/TT-BTC lẫn TT99/2025 cho doanh nghiệp.",
+    "Tính phí theo tháng cho khách hàng FABi POS, giới hạn tối đa 3 cửa hàng và mỗi cửa hàng một kho mặc định. Chỉ hỗ trợ sổ kế toán hộ kinh doanh TT152/2025/TT-BTC, không chọn được doanh nghiệp."
   ],
   "ACC-TV-02": [
-    "6 việc web có mà ứng dụng chưa có: Thêm phiếu thu chi, Sửa đối tượng, Thêm thẻ PB đầu kỳ, Xem báo cáo xuất nhập tồn, Khoá sổ tháng, Xem lịch sử từng phiếu. Ngoài ra ứng dụng chưa có Danh mục hàng hoá và Lập phiếu kiểm kê.",
-    "6 việc web có mà ứng dụng chưa có: Tạo phiếu mua hàng, Sửa số tháng phân bổ, Xoá phiếu kiểm kê, Bật lại hàng hoá ngừng dùng, Đồng bộ lại thu chi FABi, Lập tờ khai bổ sung. Ngoài ra ứng dụng chưa hỗ trợ xem Sổ quỹ.",
-    "6 việc web có mà ứng dụng chưa có: Thêm đối tượng mới, Lập phiếu chi trả tiền điện, Tạo thẻ từ phiếu chi chờ, Xem Sổ doanh thu S2a-HKD, Sửa đơn bán từ FABi, Sửa số tháng phân bổ. Còn Khoá sổ tháng và Thêm đơn vị kế toán đã có trên ứng dụng."
+    "6 việc chỉ có trên web: Thêm phiếu thu chi, Sửa đối tượng, Thêm thẻ chi phí PB đầu kỳ, Xem báo cáo xuất nhập tồn, Khoá sổ tháng, Xem lịch sử từng phiếu. Ngoài ra ứng dụng chưa có Danh mục hàng hoá, Ngừng phân bổ và Lập phiếu kiểm kê.",
+    "6 việc chỉ có trên web: Tạo phiếu mua hàng, Sửa số tháng phân bổ, Xoá phiếu kiểm kê, Bật lại hàng hoá ngừng dùng, Đồng bộ lại thu chi FABi, Lập tờ khai bổ sung. Ngoài ra ứng dụng chưa hỗ trợ xem Sổ quỹ và Xuất Excel sổ TT152.",
+    "6 việc chỉ có trên web: Thêm đối tượng mới, Lập phiếu chi trả tiền điện, Tạo thẻ từ phiếu chi chờ, Xem Sổ doanh thu S2a-HKD, Sửa đơn bán từ FABi, Sửa số tháng phân bổ. Riêng Khoá sổ tháng và Thêm đơn vị kế toán đã có trên ứng dụng."
   ],
   "ACC-TV-03": [
     "Công tắc Theo dõi tồn kho bị khoá và tự đặt theo loại: tự bật với Nguyên vật liệu và Thành phẩm; tự tắt với Hàng bán thẳng, Công cụ dụng cụ và loại Ghi chú.",
@@ -20,9 +20,9 @@
     "Hai công tắc dùng để chọn phân hệ Thu chi hay Mua hàng trên KQKD, không liên quan đến thẻ chi phí trả trước. Cả ba khoản trả nợ nhà cung cấp, tạm ứng nhân viên và cho vay đều bật công tắc Là chi phí trong kỳ."
   ],
   "ACC-TV-05": [
-    "(1) Phương thức thanh toán trên FABi chưa bật ở Danh mục > Hàng hoá; (2) Công tắc Đồng bộ thu chi ở Thông tin đơn vị đang tắt. Sau khi bật lại ở Danh mục, phần mềm tự đẩy phiếu FBTC vào sổ ngay mà không cần vào Thu chi bấm Đồng bộ lại.",
-    "(1) Quỹ tiền chưa gán đúng cửa hàng ở Hệ thống > Thông tin đơn vị; (2) Phiếu thu chi chưa chạy Tạo xuất kho BH ở tab Bán hàng POS. Không đồng bộ lại được mã FBTC mà phải vào Thu chi thêm mới thủ công từng phiếu còn thiếu.",
-    "(1) Kênh bán hàng chưa đồng bộ ở Danh mục > Đối tượng; (2) Tháng của chứng từ đang mở ở Hệ thống > Khoá sổ nên hệ thống chưa chốt sổ. Cần vào Hệ thống > Khoá sổ bấm khoá tháng đó lại rồi vào Sổ quỹ thêm phiếu mới."
+    "(1) Phương thức thanh toán trên FABi chưa bật ở Danh mục > Hàng hoá; (2) Cửa hàng chưa tạo kho riêng ở Danh mục > Kho; (3) Tháng chứng từ đang mở ở Hệ thống > Khoá sổ. Sửa xong ở Danh mục, phần mềm tự đẩy phiếu vào sổ mà không cần vào Thu chi bấm Đồng bộ lại.",
+    "(1) Quỹ tiền chưa gán đúng cửa hàng ở Hệ thống > Thông tin đơn vị; (2) Đơn bán chưa chạy Tạo xuất kho BH ở tab Bán hàng POS; (3) Lý do chi chưa bật Là chi phí trong kỳ. Không đồng bộ lại được mà phải vào Thu chi nhập tay từng phiếu.",
+    "(1) Kênh bán hàng chưa đồng bộ ở Danh mục > Đối tượng; (2) Số chứng từ POS bị trùng số với phiếu nhập mua; (3) Phiếu thu chi chưa bật công tắc Phân bổ nhiều kỳ. Cần vào Hệ thống > Khoá sổ khoá tháng đó rồi vào Sổ quỹ thêm phiếu mới."
   ],
   "ACC-TV-06": [
     "Chọn Kiểm kê định kỳ (mặc định): Chi phí NVL = Tồn cuối kỳ + Hàng mua trong tháng - Tồn đầu kỳ theo kiểm kê cuối tháng. Chọn Tổng chi phí NVL trong tháng: Chi phí NVL = Tổng tiền các phiếu mua hàng đã trả tiền ngay (chưa gồm thuế GTGT).",
@@ -40,9 +40,9 @@
     "Thẻ kho chỉ xem được khi vào màn Kiểm kê kho rồi bấm vào từng dòng hàng hoá đã lưu phiếu kiểm kê, hoặc mở trực tiếp trên ứng dụng FABi Manager ở tab Bán hàng POS."
   ],
   "ACC-TV-09": [
-    "Nhóm 1 (dưới 1 tỷ/năm) dùng S2a-HKD. Từ Nhóm 2 chọn Theo doanh thu dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Chọn Theo lợi nhuận tính thuế (hoặc Nhóm 3, Nhóm 4) chỉ dùng 2 sổ là S2b-HKD và S2c-HKD.",
-    "Nhóm 1 và Nhóm 2 đều dùng chung sổ S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 3 dùng S2a-HKD theo doanh thu, còn riêng Nhóm 4 mới dùng bộ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD, S2e-HKD.",
-    "Nhóm 1 (dưới 1 tỷ/năm) dùng sổ S1-DNSN theo TT58/2026. Nhóm 2 chọn Theo doanh thu dùng cả S1a-HKD và S2a-HKD. Nhóm 3 và Nhóm 4 dùng duy nhất sổ S2e-HKD để tổng hợp doanh thu và chi phí."
+    "Nhóm 1 (dưới 1 tỷ/năm) dùng S2a-HKD. Từ Nhóm 2 chọn Theo doanh thu dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 2 chọn Theo lợi nhuận, Nhóm 3, Nhóm 4 chỉ dùng 2 sổ S2b-HKD và S2c-HKD ngay trên gói Standard.",
+    "Nhóm 1 và Nhóm 2 đều dùng chung sổ S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 3 dùng S2a-HKD theo doanh thu, còn riêng Nhóm 4 mới dùng bộ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD (mở sẵn trên gói Standard).",
+    "Nhóm 1 (dưới 1 tỷ/năm) dùng sổ S1-DNSN theo TT58/2026. Nhóm 2 chọn Theo doanh thu dùng cả S1a-HKD và S2a-HKD. Nhóm 3 và Nhóm 4 dùng duy nhất sổ S2e-HKD để tổng hợp doanh thu và chi phí kinh doanh."
   ],
   "ACC-TV-10": [
     "Thuế GTGT = Doanh thu tính thuế x 1,5%. Thuế TNCN = Doanh thu tính thuế x 3% (không áp dụng mức giảm trừ 1.000.000.000 đ). Kỳ kê khai của Nhóm 2 là theo Tháng theo mẫu TT50/2026.",
@@ -50,9 +50,9 @@
     "Thuế GTGT = Doanh thu tính thuế x 5%. Thuế TNCN = (Doanh thu tính thuế - Giảm trừ 1.000.000.000 đ) x 2%. Kỳ kê khai của Nhóm 2 là theo Tháng (riêng Quý 1 kê khai gộp theo mẫu TT58/2026)."
   ],
   "ACC-TV-11": [
-    "Khi khoá tháng 11, các tháng từ đầu năm tới tháng 10 vẫn giữ nguyên trạng thái mở như trước. Muốn sửa phiếu chỉ cần mở trực tiếp phiếu đó bấm Sửa, phần mềm tự ghi nhận vào Nhật ký thao tác.",
-    "Khi khoá tháng 11, phần mềm tự khoá luôn tháng 12 của năm đó nhưng không chạm tới các tháng từ đầu năm tới tháng 10. Muốn sửa phiếu chỉ cần vào Hệ thống > Khoá sổ bấm Mở khoá mà không cần nhập lý do.",
-    "Khi khoá tháng 11 thì khoá luôn từ tháng 1 đến tháng 10 và không mở khoá lại được. Muốn sửa phiếu trong tháng đã khoá phải giữ nguyên phiếu cũ rồi sang tháng 12 lập thêm phiếu mới để bù trừ chênh lệch."
+    "Khi khoá tháng 11 thì phần mềm tự khoá luôn mọi tháng từ đầu năm đến tháng 10 còn mở. Muốn sửa phiếu chỉ cần mở trực tiếp phiếu đó bấm Sửa, phần mềm tự ghi nhận vào Nhật ký thao tác mà không cần mở khoá.",
+    "Có thể chọn bất kỳ tháng nào để khoá nhảy cóc mà không cần khoá tháng trước. Muốn sửa phiếu phải vào Hệ thống > Khoá sổ bấm Mở khoá ở đúng tháng có phiếu, không cần nhập lý do và không cần khoá lại sau khi sửa.",
+    "Khi khoá tháng 11 thì khoá luôn từ tháng 1 đến tháng 10 và không thể mở khoá lại được nữa. Muốn sửa số liệu trong tháng đã khoá phải giữ nguyên phiếu cũ rồi sang tháng 12 lập thêm phiếu mới để bù trừ chênh lệch."
   ],
   "ACC-TV-12": [
     "Công thức chế biến và thêm nhiều kho cho một cửa hàng đều có từ gói Plus; riêng chế độ kế toán TT99/2025 hoặc TT133/2016 chỉ có ở gói Pro.",
@@ -62,7 +62,7 @@
   "ACC-HN-10-01": [
     "Cả hai nút đều nằm trong mục Cấu hình kế toán ở góc phải ứng dụng FABi Manager. Nếu chưa thấy là do tài khoản chưa bật quyền Thêm đơn vị, cần đăng xuất rồi đăng nhập lại ứng dụng.",
     "Ứng dụng trên FABi Manager đã có nút Thêm đơn vị kế toán ở màn đầu, nhưng chưa có nút Thêm mới phương thức thanh toán. Muốn thêm phương thức thanh toán phải vào Danh mục > Quỹ tiền tạo thủ công trên web.",
-    "Phương thức thanh toán tự đồng bộ từ POS nên ứng dụng không có nút thêm, còn Thêm đơn vị kế toán không làm được ở cả web lẫn ứng dụng mà phải gửi yêu cầu sang bộ phận hỗ trợ iPOS tạo giúp."
+    "Phương thức thanh toán tự đồng bộ từ POS nên ứng dụng không có nút thêm. Còn Thêm đơn vị kế toán không làm được ở cả web lẫn ứng dụng mà phải gửi yêu cầu sang bộ phận hỗ trợ iPOS tạo giúp."
   ],
   "ACC-HN-10-02": [
     "Phương thức đó đang bị tắt trên máy POS FABi nên phần mềm khoá lại. Phải mở máy POS bật lại phương thức thanh toán rồi bấm Đồng bộ lại thì ô tích ở quỹ mới sẽ sáng lên.",
@@ -75,9 +75,9 @@
     "Đổi Loại đối tượng từ Cá nhân sang Tổ chức ở đầu khung Thêm Đối tượng, sau đó bấm Lưu mà không cần bật thêm công tắc nào."
   ],
   "ACC-HN-11-01": [
-    "Món bán ra chưa bật công tắc Theo dõi tồn kho ở Danh mục > Hàng hoá. Chỉ cần vào từng Thành phẩm gạt bật Theo dõi tồn kho trong gói Standard rồi chạy lại Tạo xuất kho BH.",
-    "Cửa hàng chưa tạo kho riêng cho Thành phẩm nên phần mềm báo thiếu công thức. Vào Danh mục > Cửa hàng thêm một kho mới cho gói Standard rồi chạy lại Tạo xuất kho BH.",
-    "Phiếu mua hàng của nguyên vật liệu chưa được thanh toán ở phân hệ Thu chi. Sang Thu chi lập phiếu chi cho các nguyên vật liệu đầu vào rồi quay lại bấm Tạo xuất kho BH."
+    "Món bán ra là Thành phẩm chưa được cài công thức định lượng, mà tính năng khai báo công thức chỉ mở từ gói Plus trở lên. Khách dùng gói Standard phải nâng lên gói Plus để cài công thức rồi chạy lại.",
+    "Món bán ra chưa bật công tắc Theo dõi tồn kho ở Danh mục > Hàng hoá. Cần vào từng Thành phẩm gạt bật Theo dõi tồn kho ngay trong gói Standard, bấm Lưu rồi quay lại Bán hàng POS chạy Tạo xuất kho BH.",
+    "Cửa hàng chưa tạo kho riêng cho Thành phẩm hoặc chưa thanh toán phiếu mua nguyên vật liệu ở Thu chi. Vào Danh mục > Cửa hàng tạo kho mới, thanh toán đủ phiếu mua rồi chạy lại Tạo xuất kho BH."
   ],
   "ACC-HN-11-02": [
     "Trên web cho phép sửa số lượng và giá bán trực tiếp trên đơn bán từ FABi, còn trên ứng dụng chỉ xem được danh sách đơn và nút Tạo xuất kho BH.",
@@ -90,14 +90,14 @@
     "Trên web phải vào Danh mục > Cửa hàng bấm Đồng bộ lại để lấy lại hàng hoá từ máy POS FABi. Trên ứng dụng cũng làm tương tự chứ không có tab Ngừng hoạt động."
   ],
   "ACC-HN-12-01": [
-    "Do chưa chạy Tạo xuất kho BH ở tab Bán hàng POS nên phiếu thu chi chưa được đẩy sang Sổ quỹ. Vào Bán hàng POS bấm Tạo xuất kho BH thì Sổ quỹ sẽ tự hiện đủ phiếu.",
-    "Do máy POS FABi chỉ đồng bộ phiếu thu, không đồng bộ phiếu chi sang phần mềm kế toán. Các phiếu chi lập trên POS phải vào phân hệ Thu chi trên web nhập tay lại từng phiếu.",
-    "Do trên Sổ quỹ chưa bật công tắc Đồng bộ lại phiếu đã có. Chỉ cần mở Sổ quỹ bấm nút Thêm mới rồi nhập đúng mã FBTC là phần mềm tự lấy số tiền từ POS."
+    "Do chưa bấm Tạo xuất kho BH ở tab Bán hàng POS nên phiếu thu chi chưa đẩy sang Sổ quỹ. Vào Bán hàng POS bấm Tạo xuất kho BH xong thì Sổ quỹ sẽ tự hiện đủ phiếu thu chi từ máy POS FABi.",
+    "Do máy POS FABi chỉ hỗ trợ đẩy phiếu thu bán hàng sang phần mềm kế toán, không đẩy phiếu chi sang Sổ quỹ. Các phiếu chi lập trên máy POS phải mở phân hệ Thu chi trên web nhập tay lại từng phiếu.",
+    "Do trên Sổ quỹ chưa bấm nút Thêm mới để liên kết số chứng từ từ máy POS FABi về đúng quỹ. Mở Sổ quỹ chọn Thêm mới, nhập lại số tiền và ngày chứng từ trên POS rồi bấm Lưu là số dư tự khớp."
   ],
   "ACC-HN-12-02": [
-    "Có, phần mềm giữ nguyên phiếu cũ và tạo thêm một phiếu FBTC mới nên làm gấp đôi số dư trên Sổ quỹ.",
-    "Chỉ tạo thành 2 phiếu trùng nhau nếu phiếu FBTC cũ là chuyển khoản ngân hàng, còn tiền mặt thì tự ghi đè.",
-    "Phần mềm sẽ xoá hết các phiếu FBTC cũ để lập lại phiếu mới nếu tháng đó chưa khoá sổ trên Hệ thống."
+    "Có. Phần mềm giữ nguyên phiếu cũ và tạo thêm một phiếu thu chi mới nên làm nhân đôi số dư trên Sổ quỹ.",
+    "Chỉ tạo thành hai phiếu trùng nhau nếu phiếu cũ thanh toán bằng chuyển khoản ngân hàng, còn tiền mặt thì tự ghi đè.",
+    "Phần mềm sẽ xoá hết các phiếu thu chi đã đồng bộ trước đó để lập lại phiếu mới nếu tháng đó chưa khoá sổ."
   ],
   "ACC-HN-12-03": [
     "Ô Tháng ghi nhận chi phí chỉ hiện khi chọn hình thức chi qua ngân hàng; khi trả nợ nhà cung cấp bằng tiền mặt thì phần mềm tự ẩn ô này.",
@@ -110,14 +110,14 @@
     "Phải vào Hệ thống > Khoá sổ mở khoá cả năm trước khi sửa phiếu mua hàng, sau đó sửa số lượng trực tiếp trên phiếu mua hàng thì phiếu chi ở Thu chi tự động cập nhật theo."
   ],
   "ACC-HN-13-02": [
-    "Cột Nợ cuối kỳ của nhà cung cấp đó hiển thị bằng 0 vì phần mềm tự chặn không tính phần tiền chi vượt quá tổng tiền trên phiếu mua hàng.",
-    "Cột Nợ cuối kỳ của nhà cung cấp đó sẽ ra số dương tăng lên đúng bằng số tiền đã chi nhầm ở phân hệ Thu chi.",
-    "Báo cáo công nợ nhà cung cấp không hiển thị tên nhà cung cấp đó mà tự chuyển số tiền chi nhầm sang Báo cáo kết quả kinh doanh mục Chi phí khác."
+    "Cột Nợ cuối kỳ của nhà cung cấp đó hiển thị bằng 0 vì phần mềm tự bỏ qua phần tiền chi khi chưa có phiếu mua.",
+    "Cột Nợ cuối kỳ của nhà cung cấp đó ra số dương tăng lên đúng bằng số tiền đã chi nhầm ở phân hệ Thu chi.",
+    "Báo cáo công nợ không hiện nhà cung cấp đó mà tự chuyển số tiền chi nhầm sang Báo cáo kết quả kinh doanh."
   ],
   "ACC-HN-13-03": [
-    "Ứng dụng chỉ xem được danh sách thẻ Chi phí phân bổ đã tạo trên web chứ chưa thêm thẻ PB đầu kỳ, chưa sửa số tháng và chưa xoá thẻ được.",
-    "Ứng dụng làm được đầy đủ cả nhập tay thẻ trong kỳ và nút Ngừng PB, nhưng chưa có tính năng tạo thẻ từ phiếu chi chờ (Ghi tăng bổ sung).",
-    "Ứng dụng thêm được thẻ PB đầu kỳ và bấm Ngừng PB trực tiếp trên điện thoại, nhưng chưa hỗ trợ sửa số tháng hay xoá thẻ phân bổ."
+    "Ứng dụng chỉ xem được danh sách thẻ Chi phí phân bổ đã tạo trên web, chưa thêm được Thẻ chi phí PB đầu kỳ, chưa tạo thẻ từ phiếu chi chờ và chưa xoá thẻ được.",
+    "Ứng dụng tạo được thẻ từ phiếu chi chờ và thêm Thẻ chi phí PB đầu kỳ, nhưng chưa có màn tạo thẻ tay trong kỳ, chưa có tab Lịch sử và chưa có nút Ngừng phân bổ.",
+    "Ứng dụng làm được đầy đủ cả Nhập từ Excel và Xuất Excel danh sách thẻ trên điện thoại, nhưng không cho sửa số tháng phân bổ hay xoá thẻ đã tạo ở các kỳ trước."
   ],
   "ACC-HN-14-01": [
     "Thẻ kho chỉ hiện ra khi đơn vị nâng cấp lên gói Pro hoặc bật chế độ kế toán TT99/2025 ở Thông tin đơn vị, nên gói Standard không thấy trong menu Báo cáo.",
@@ -135,9 +135,9 @@
     "Có tự gửi nếu đơn vị đã bật đồng bộ với máy POS FABi; chỉ khi mất kết nối POS mới phải bấm Tải xuống xml để tự nộp lên cổng Dịch vụ công."
   ],
   "ACC-HN-15-01": [
-    "Vì tháng tiếp theo sau tháng đó đang ở trạng thái Đã khoá; phải mở khoá từ tháng mới nhất ngược về trước thì nút Mở khoá mới sáng lên.",
-    "Do tài khoản đang dùng không phải là chủ đơn vị trên máy POS FABi nên bị khoá nút Mở khoá; phải đăng nhập bằng tài khoản gốc tạo cửa hàng.",
-    "Vì trong tháng đó đã bấm Đã nộp CQT cho tờ khai thuế nên hệ thống khoá vĩnh viễn nút Mở khoá ở màn Hệ thống > Khoá sổ."
+    "Vì các tháng tiếp theo chưa khoá hết năm nên hệ thống chặn mở khoá. Phải khoá đủ cả 12 tháng rồi mới bấm Mở khoá từng tháng ở Hệ thống > Khoá sổ được.",
+    "Do tài khoản đang dùng không phải là chủ đơn vị trên máy POS FABi nên bị khoá nút Mở khoá. Phải đăng nhập bằng tài khoản gốc tạo cửa hàng thì nút mới sáng.",
+    "Vì trong tháng đó đã bấm Đã nộp CQT cho tờ khai thuế nên hệ thống khoá vĩnh viễn nút Mở khoá. Cần xoá tờ khai đã nộp rồi quay lại Hệ thống > Khoá sổ mở khoá."
   ],
   "ACC-HN-15-02": [
     "Có mất toàn bộ chứng từ đã lập trong kỳ trước, chỉ giữ lại danh mục hàng hoá, đối tượng và số dư đầu kỳ để tránh sai lệch giữa hai chế độ sổ sách.",
@@ -166,26 +166,26 @@
   ],
   "ACC-HL-01": {
     "nguyen_nhan": [
-      "Chưa bấm Tạo xuất kho BH ở tab Bán hàng POS, hoặc mặt hàng trong đơn chưa bật Theo dõi tồn kho.",
-      "Do máy POS FABi chỉ đồng bộ phiếu thu mà không hỗ trợ đồng bộ phiếu chi sang Sổ quỹ kế toán.",
-      "Do ngày chứng từ đang ở tháng mở sổ và khách dùng gói Standard không hỗ trợ đồng bộ thu chi FABi."
+      "Khách chưa bấm Tạo xuất kho BH ở tab Bán hàng POS cho các đơn trong ngày, hoặc các mặt hàng trong đơn chưa bật Theo dõi tồn kho ở Danh mục.",
+      "Do máy POS FABi chỉ hỗ trợ đồng bộ phiếu thu bán hàng sang phần mềm kế toán, không tự đồng bộ các phiếu chi tiền mặt lập trên máy POS.",
+      "Do ngày chứng từ nằm trong tháng đang mở sổ và khách dùng gói Standard chưa hỗ trợ tính năng đồng bộ thu chi tự động từ máy POS FABi."
     ],
     "huong_xu_ly": [
-      "Vào Bán hàng POS bấm Tạo xuất kho BH cho toàn bộ đơn trong ngày, sau đó vào Danh mục > Hàng hoá bật Theo dõi tồn kho rồi bấm Lưu.",
-      "Vào Danh mục > Quỹ tiền tạo thêm phương thức thanh toán mới bằng tay trên web, sau đó vào Thu chi bấm Thêm mới để nhập lại từng phiếu FBTC bị thiếu.",
-      "Vào Hệ thống > Khoá sổ bấm khoá tháng hiện tại lại để chốt sổ, sau đó vào Hệ thống > Thông tin đơn vị đổi phương pháp tính chi phí NVL rồi quay lại Sổ quỹ kiểm tra."
+      "Vào Bán hàng POS bấm Tạo xuất kho BH cho toàn bộ đơn trong ngày, sau đó vào Danh mục > Hàng hoá gạt bật Theo dõi tồn kho cho từng món rồi bấm Lưu để Sổ quỹ tự cập nhật.",
+      "Vào Danh mục > Quỹ tiền tạo thêm phương thức thanh toán mới bằng tay trên web, sau đó vào phân hệ Thu chi bấm Thêm mới để tự nhập lại từng phiếu thu chi còn thiếu từ máy POS.",
+      "Vào Hệ thống > Khoá sổ bấm khoá tháng hiện tại để chốt số dư đầu kỳ, sau đó vào Hệ thống > Thông tin đơn vị đổi phương pháp tính chi phí NVL rồi quay lại Sổ quỹ kiểm tra."
     ]
   },
   "ACC-HL-02": {
     "nguyen_nhan": [
-      "Món bán chưa bật công tắc Theo dõi tồn kho ở Danh mục > Hàng hoá trong gói Standard.",
-      "Kho mặc định của cửa hàng chưa chọn phương pháp Kiểm kê định kỳ ở Hệ thống > Thông tin đơn vị.",
-      "Nguyên vật liệu đầu vào chưa lập phiếu mua hàng trả tiền ngay ở phân hệ Mua hàng nên chưa có đơn giá."
+      "Món bán ra là Thành phẩm chưa được cài công thức định lượng, mà tính năng khai báo công thức chế biến chỉ mở từ gói Plus trở lên.",
+      "Món bán chưa bật công tắc Theo dõi tồn kho ở Danh mục > Hàng hoá, hoặc kho mặc định chưa chọn phương pháp Kiểm kê định kỳ.",
+      "Nguyên vật liệu đầu vào của món bán chưa lập phiếu mua hàng trả tiền ngay ở phân hệ Mua hàng nên phần mềm chưa tính được đơn giá xuất."
     ],
     "huong_xu_ly": [
-      "Hướng dẫn khách vào Danh mục > Hàng hoá bật công tắc Theo dõi tồn kho cho từng Thành phẩm ở gói Standard, rồi quay lại Bán hàng POS chạy lại Tạo xuất kho BH.",
-      "Vào Hệ thống > Thông tin đơn vị chuyển sang phương pháp Tổng chi phí NVL trong tháng, sau đó quay lại Bán hàng POS bấm Tạo xuất kho BH thêm lần nữa.",
-      "Vào phân hệ Mua hàng lập bổ sung phiếu mua hàng cho toàn bộ Thành phẩm bị báo lỗi, rồi bấm Đồng bộ lại ở Thu chi trước khi xuất kho BH."
+      "Giải thích giới hạn gói Standard không cho cài công thức chế biến, rồi chuyển thông tin sang bộ phận kinh doanh tư vấn khách nâng cấp lên gói Plus.",
+      "Hướng dẫn khách vào Danh mục > Hàng hoá bật công tắc Theo dõi tồn kho cho từng Thành phẩm ở gói Standard, rồi quay lại Bán hàng POS chạy Tạo xuất kho BH.",
+      "Vào Hệ thống > Thông tin đơn vị chuyển sang phương pháp Tổng chi phí NVL trong tháng, sau đó quay lại Bán hàng POS bấm Tạo xuất kho BH thêm lần nữa."
     ]
   },
   "ACC-HL-03": {
@@ -195,9 +195,9 @@
       "Phiếu mua hàng trả tiền sau ghi công nợ nhà cung cấp bị khoá vĩnh viễn ngay sau khi bấm Lưu."
     ],
     "huong_xu_ly": [
-      "Giữ nguyên phiếu mua hàng cũ, sang phân hệ Kiểm kê kho lập phiếu Xuất điều chỉnh (mã XC...) để trừ lại đúng phần số lượng đã nhập sai.",
-      "Vào Danh mục > Đối tượng tắt công tắc Đã đồng ý chia sẻ thông tin cá nhân của nhà cung cấp, sau đó quay lại phiếu mua hàng bấm Sửa.",
-      "Vào Hệ thống > Thông tin đơn vị đổi phương pháp tính chi phí NVL sang Kiểm kê định kỳ, phần mềm sẽ tự mở lại nút Sửa trên phiếu mua hàng."
+      "Giữ nguyên phiếu mua hàng cũ, sang phân hệ Kiểm kê kho lập phiếu Xuất điều chỉnh (mã XC...) để trừ lại đúng phần số lượng đã nhập sai trên phiếu mua.",
+      "Vào Danh mục > Đối tượng tắt công tắc Đã đồng ý chia sẻ thông tin cá nhân của nhà cung cấp đó, rồi quay lại chi tiết phiếu mua hàng bấm nút Sửa và Lưu.",
+      "Vào Hệ thống > Thông tin đơn vị đổi phương pháp tính chi phí NVL sang Kiểm kê định kỳ rồi tải lại trang, nút Sửa trên phiếu mua hàng sẽ tự mở lại."
     ]
   },
   "ACC-HL-04": {
@@ -226,9 +226,9 @@
   },
   "ACC-HL-06": {
     "nguyen_nhan": [
-      "Do chưa gán đối tượng đó vào một Quỹ tiền ở Danh mục > Quỹ tiền nên hệ thống chặn không cho lưu.",
-      "Do tháng hiện tại đang bị khoá sổ ở Hệ thống > Khoá sổ nên mọi thao tác thêm mới trong Danh mục đều bị khoá.",
-      "Do gói Standard giới hạn tối đa số lượng đối tượng khách hàng và nhà cung cấp được tạo trực tiếp trên web."
+      "Chưa gán đối tượng đó vào một Quỹ tiền ở Danh mục > Quỹ tiền > Theo cửa hàng và chưa chọn cửa hàng áp dụng nên hệ thống chặn không cho lưu.",
+      "Tháng hiện tại đang bị khoá sổ ở Hệ thống > Khoá sổ nên mọi thao tác thêm mới hoặc sửa thông tin đối tượng trong Danh mục đều bị tạm khoá.",
+      "Gói Standard giới hạn tối đa số lượng đối tượng khách hàng và nhà cung cấp được tạo trực tiếp trên web, vượt mức đó phải nâng lên gói Plus."
     ],
     "huong_xu_ly": [
       "Đổi Loại đối tượng sang Tổ chức và nhập tay một Mã đối tượng mới dài hơn ở đầu khung, không cần bật công tắc ở khối Trạng thái rồi bấm Lưu.",
@@ -243,9 +243,9 @@
       "Do khách chưa bấm Đã nộp CQT cho tờ khai của kỳ trước đó nên phần mềm khoá chức năng Thêm mới tờ khai."
     ],
     "huong_xu_ly": [
-      "Vào Hệ thống > Khoá sổ bấm khoá hết các tháng trong quý cần kê khai rồi quay lại Kê khai thuế bấm Thêm mới.",
-      "Vào phân hệ Mua hàng tạo ít nhất một phiếu mua hàng trong kỳ đó, sau đó chạy Tạo xuất kho BH rồi lập lại tờ khai 01/CNKD.",
-      "Vào Kê khai thuế bấm Tải xuống xml của kỳ trước rồi bấm Đã nộp CQT để mở khoá nút Thêm mới cho kỳ hiện tại."
+      "Vào Hệ thống > Khoá sổ bấm khoá lần lượt tất cả các tháng trong quý cần kê khai rồi quay lại Kê khai thuế bấm Thêm mới để lập tờ khai.",
+      "Vào phân hệ Mua hàng tạo thêm phiếu mua hàng nguyên vật liệu trong kỳ kê khai đó, chạy Tạo xuất kho BH ở Bán hàng POS rồi lập lại tờ khai 01/CNKD.",
+      "Vào Kê khai thuế bấm Tải xuống xml của tờ khai kỳ trước rồi bấm Đã nộp CQT để phần mềm mở khoá nút Thêm mới và cho phép chọn kỳ hiện tại."
     ]
   },
   "ACC-HL-08": {
@@ -258,6 +258,169 @@
       "Hướng dẫn vào Hệ thống > Khoá sổ bấm Mở khoá các tháng trong kỳ kê khai đó, sau đó mở lại tờ khai đã nộp bấm Sửa trực tiếp.",
       "Hướng dẫn xoá tờ khai đã bấm Đã nộp CQT đi rồi vào Kê khai thuế > Thêm mới để lập lại một tờ khai lần đầu mới với số liệu đã chỉnh.",
       "Hướng dẫn mở ứng dụng FABi Manager trên điện thoại để vào Kê khai thuế bấm Lập tờ khai bổ sung và sửa trực tiếp các chỉ tiêu."
+    ]
+  },
+  "ACC-HN-10-04": [
+    "Có lẫn các danh mục hàng hoá và đối tượng dùng chung, còn chứng từ thu chi mới tách riêng theo từng đơn vị kế toán.",
+    "Trên web tách riêng từng đơn vị kế toán, còn trên ứng dụng điện thoại thì gộp chung số liệu của tất cả đơn vị vào Trang chủ.",
+    "Chứng từ tách riêng theo từng đơn vị, nhưng thông báo phiếu thu chi đồng bộ từ FABi và sổ quỹ vẫn cộng dồn chung toàn tài khoản."
+  ],
+  "ACC-HN-10-05": [
+    "Phần mềm vẫn cho lưu phiếu thủ công và đồng bộ bill FABi trước Ngày bắt đầu làm việc nhưng chỉ hiện ở Sổ quỹ, không tính KQKD.",
+    "Phần mềm tự đổi ngày chứng từ về đúng Ngày bắt đầu làm việc rồi lưu phiếu và cộng vào số dư ban đầu của Quỹ tiền.",
+    "Trên web bị chặn không cho lưu phiếu trước Ngày bắt đầu làm việc, còn trên ứng dụng điện thoại vẫn chọn và lưu được bình thường."
+  ],
+  "ACC-HN-10-06": [
+    "Có. Số dư tài khoản chung bị nhân đôi ở Trang chủ toàn đơn vị vì mỗi cửa hàng gắn vào quỹ đều giữ một bản ghi số dư riêng.",
+    "Tài khoản ngân hàng chung chỉ hiện khi chọn Tất cả cửa hàng ở thanh trên, còn khi lọc từng cửa hàng sẽ không thấy trong Sổ ngân hàng.",
+    "Số dư ban đầu tự chia đều cho 2 cửa hàng nên khi lọc từng cửa hàng chỉ thấy một nửa, còn toàn đơn vị cộng đủ số dư ban đầu."
+  ],
+  "ACC-HN-11-04": [
+    "Mỗi cửa hàng có một kho mặc định nhưng người dùng vào Danh mục > Kho bấm Thêm mới tạo thêm kho phụ vẫn được ở gói Standard.",
+    "Gói Standard cho tạo tối đa 2 kho cho mỗi cửa hàng (1 kho nguyên vật liệu và 1 kho thành phẩm), không giới hạn trên gói Plus.",
+    "Gói Standard không tạo kho riêng cho từng cửa hàng mà mọi cửa hàng dùng chung một kho tổng mặc định của đơn vị kế toán."
+  ],
+  "ACC-HN-11-05": [
+    "Có. Phần mềm tự sinh một phiếu thu tiền mặt vào Quỹ tiền mặt mặc định rồi chờ người dùng sang Thu chi xoá tay.",
+    "Đơn ghi nợ chưa vào doanh thu bán hàng ngay mà chờ đến khi lập phiếu thu nợ khách hàng mới cộng vào Sổ doanh thu.",
+    "Đơn ghi nợ tự sinh một phiếu chi tạm ứng mang tên khách hàng trên Sổ quỹ và không hiển thị trong danh sách Bán hàng POS."
+  ],
+  "ACC-HN-12-04": [
+    "Có. Mọi phiếu thu tiền mặt và ngân hàng đều tự cộng vào Doanh thu bán hàng trên Sổ doanh thu và tờ khai thuế 01/CNKD.",
+    "Nếu chọn đối tượng là khách hàng trên phiếu thu thủ công thì phần mềm tự cộng vào Doanh thu bán hàng trong kỳ của cửa hàng đó.",
+    "Phiếu thu tiền mặt không cộng vào Doanh thu bán hàng, nhưng phiếu thu qua tài khoản ngân hàng sẽ tự cộng vào Doanh thu bán hàng."
+  ],
+  "ACC-HN-12-05": [
+    "Sổ quỹ tiền mặt giảm và Sổ ngân hàng tăng, đồng thời số tiền chuyển được cộng thêm vào Chi phí hoạt động trên Báo cáo KQKD.",
+    "Chỉ ghi nhận ở Sổ quỹ tiền mặt dưới dạng phiếu chi, còn bên Sổ ngân hàng phải lập thêm một phiếu thu thủ công thì mới tăng.",
+    "Tổng tồn quỹ giữ nguyên nhưng Sổ quỹ tiền mặt và Sổ ngân hàng không hiện dòng chuyển quỹ, chỉ xem được ở màn Chuyển quỹ."
+  ],
+  "ACC-HN-13-04": [
+    "Tính theo giá chưa gồm thuế GTGT vì phần thuế GTGT đầu vào được tách riêng sang sổ theo dõi thuế để khấu trừ cuối quý.",
+    "Trên phiếu mua hàng tính gồm thuế GTGT, nhưng trên Báo cáo nhập kho và màn Chi phí NVL chỉ lấy giá chưa gồm thuế GTGT.",
+    "Nếu mua trả tiền ngay thì tính gồm thuế GTGT, còn mua ghi nợ nhà cung cấp thì giá trị nhập kho tính theo giá chưa có thuế."
+  ],
+  "ACC-HN-13-05": [
+    "Vẫn sửa được số lượng và đơn giá trên phiếu mua hàng, phần mềm tự động giữ nguyên phiếu chi đã trả và cập nhật lại số nợ còn lại.",
+    "Không sửa được bằng nút Sửa trên phiếu mua, nhưng có thể bấm Xoá phiếu mua hàng để phần mềm tự xoá kèm các phiếu chi trả nợ liên quan.",
+    "Chỉ bị chặn sửa khi đã thanh toán đủ 100% giá trị phiếu mua; nếu mới trả một phần công nợ thì vẫn sửa và xoá phiếu mua bình thường."
+  ],
+  "ACC-HN-13-06": [
+    "Sửa số tiền trực tiếp ngay trên thẻ chi phí phân bổ, phần mềm sẽ tự động cập nhật ngược lại số tiền trên phiếu chi gốc ở Thu chi.",
+    "Vào Hệ thống > Khoá sổ mở khoá tháng hiện tại rồi quay lại Thu chi bấm Sửa phiếu chi mà không cần xoá thẻ chi phí đã tạo.",
+    "Không sửa được phiếu chi gốc nữa; phải giữ nguyên thẻ cũ và lập thêm một phiếu chi bổ sung hoặc phiếu thu hoàn tiền để bù trừ."
+  ],
+  "ACC-HN-13-07": [
+    "Vào lại phân hệ Thu chi mở phiếu chi đó bấm Lưu lại một lần nữa để hộp gợi ý Tạo thẻ chi phí phân bổ hiện lại.",
+    "Không tạo lại thẻ tự động từ phiếu chi được nữa; phải vào Chi phí phân bổ bấm Thêm thẻ tạo tay và gõ lại toàn bộ từ đầu.",
+    "Vào Danh mục > Lý do nghiệp vụ tắt rồi bật lại công tắc Là chi phí phân bổ nhiều kỳ thì phần mềm tự động sinh thẻ cho phiếu cũ."
+  ],
+  "ACC-HN-14-04": [
+    "Vào Danh mục > Hàng hoá mở từng mặt hàng và gõ trực tiếp số lượng tồn đầu kỳ vào ô Tồn kho ban đầu rồi bấm Lưu.",
+    "Vào phân hệ Mua hàng lập một phiếu mua hàng trả tiền ngay cho toàn bộ tồn kho đầu kỳ và chọn lý do Nhập tồn đầu.",
+    "Gói Standard không nhập được tồn kho ban đầu dưới bất kỳ hình thức nào; chỉ mở được tính năng nhập tồn đầu từ gói Plus."
+  ],
+  "ACC-HN-14-05": [
+    "Hiển thị đầy đủ cả 4 cột số lượng và 4 cột thành tiền vốn cho Tồn đầu, Nhập, Xuất, Tồn cuối giống hệt gói Plus và Pro.",
+    "Chỉ hiển thị cột Nhập và cột Tồn cuối theo số lượng; muốn xem Tồn đầu và Xuất trong kỳ phải mở từng Thẻ kho cộng tay.",
+    "Hiển thị cột số lượng và cột đơn giá bình quân gia quyền cuối kỳ, nhưng ẩn cột tổng giá trị tồn kho ở chân bảng."
+  ],
+  "ACC-HN-14-06": [
+    "Có. Trong Báo cáo hiện đủ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD ngay trên gói Standard cho mọi hộ kinh doanh theo lợi nhuận.",
+    "Không có sổ S2b-HKD nhưng phần mềm tự hiển thị sổ S2a-HKD thay thế và ẩn luôn menu Kê khai thuế ở thanh điều hướng bên trái.",
+    "Chỉ hộ kinh doanh Nhóm 2 theo lợi nhuận mới thấy sổ S2b-HKD ở gói Standard, còn Nhóm 3 và Nhóm 4 dùng sổ S1-DNSN theo TT58."
+  ],
+  "ACC-HN-14-07": [
+    "Hiển thị đầy đủ cả Sổ doanh thu S1-DNSN, Sổ chi tiết tiền, Sổ công nợ người bán và Bộ báo cáo tài chính theo TT58/2026.",
+    "Doanh nghiệp trên gói Standard không có Sổ doanh thu riêng mà dùng chung sổ S2a-HKD của hộ kinh doanh Nhóm 2.",
+    "Chỉ hiển thị Sổ cái và Bảng cân đối kế toán theo TT133/2016; mẫu S1-DNSN theo TT58/2026 chỉ mở khi nâng cấp lên gói Pro."
+  ],
+  "ACC-HN-15-04": [
+    "Toàn bộ phiếu thu chi, phiếu mua hàng và tờ khai thuế đã lập ở nhóm cũ bị xoá sạch để khởi tạo lại dữ liệu cho nhóm mới.",
+    "Sổ doanh thu vẫn giữ nguyên mẫu S1a-HKD của nhóm cũ cho hết năm tài chính, sang ngày 01/01 năm sau mới đổi sang mẫu S2a-HKD.",
+    "Hệ thống không cho đổi nhóm doanh thu sau khi đã khởi tạo đơn vị; muốn đổi phải xoá đơn vị cũ và kết nối lại từ FABi."
+  ],
+  "ACC-HN-15-05": [
+    "Mỗi cửa hàng chọn riêng một phương pháp tính chi phí NVL ở Danh mục > Cửa hàng và có thể đổi khác nhau giữa các cửa hàng.",
+    "Áp dụng cho cả đơn vị và tự động tính lại toàn bộ chi phí NVL của cả những tháng đã khoá sổ trước đó trong năm.",
+    "Gói Standard cố định dùng cách Tổng chi phí NVL trong tháng, không có ô chuyển sang Kiểm kê định kỳ ở Thông tin đơn vị."
+  ],
+  "ACC-HN-15-06": [
+    "Có. Khi bật giảm thuế GTGT ở Cấu hình kế toán thì trên form thêm mới hàng hoá của gói Standard tự hiện ô tích từng món.",
+    "Có trên giao diện web ở màn Danh mục > Hàng hoá, nhưng trên ứng dụng điện thoại thì ẩn ô tích giảm thuế ở gói Standard.",
+    "Gói Standard bắt buộc tích giảm thuế cho từng mặt hàng khi tạo mới, nếu bỏ trống ô này sẽ không lưu được hàng hoá."
+  ],
+  "ACC-HN-15-07": [
+    "Vào thẳng Hệ thống > Người sử dụng trên web kế toán tạo tài khoản mới và chọn chức vụ Thu ngân hoặc Kế toán viên.",
+    "Vào Danh mục > Đối tượng thêm nhân viên mới rồi bật công tắc Cấp quyền đăng nhập ở khối Trạng thái và đặt mật khẩu.",
+    "Gói Standard chỉ cho duy nhất tài khoản chủ đơn vị đăng nhập, hoàn toàn không hỗ trợ nhân viên bên FABi liên kết sang."
+  ],
+  "ACC-HN-15-08": [
+    "Có. Gõ thẳng đường dẫn URL vẫn mở xem được màn Kiểm kê và Thông tin đơn vị nhưng nút Lưu và nút Xoá bị làm mờ.",
+    "Trên web bị chặn không mở được qua URL, nhưng trên ứng dụng điện thoại vẫn xem được số liệu tồn kho của tất cả cửa hàng.",
+    "Nhân viên chỉ bị giới hạn phân hệ Thu chi ở CH1, còn ở thanh chọn cửa hàng vẫn xem được báo cáo tổng hợp của CH2."
+  ],
+  "ACC-HN-16-04": [
+    "Có. Khi bấm Lưu thay đổi phương pháp thì hệ thống tính lại chi phí NVL cho tất cả các tháng từ đầu năm kể cả tháng đã khoá.",
+    "Không đổi được phương pháp tính chi phí NVL nếu trong đơn vị đã có ít nhất một tháng khoá sổ; phải mở khoá hết mới đổi được.",
+    "Tháng đã khoá chỉ giữ nguyên số ở màn Chi phí NVL, còn trên Báo cáo kết quả kinh doanh vẫn đổi sang cách tính mới."
+  ],
+  "ACC-HN-16-05": [
+    "Hiển thị 3 khối Doanh thu POS, Kê khai thuế và Sổ sách TT152; tiến độ kiểm kê luôn xếp danh sách cửa hàng theo thứ tự bảng chữ cái.",
+    "Web hiển thị 3 khối Lãi lỗ, Thu chi và Kho, còn ứng dụng điện thoại chỉ hiển thị tồn quỹ và danh sách đơn bán hàng POS.",
+    "Hiển thị 3 khối Lãi lỗ, Thu chi và Kho; tiến độ kiểm kê xếp cửa hàng đã hoàn thành kiểm kê gần nhất lên đầu danh sách."
+  ],
+  "ACC-HN-16-06": [
+    "Mở form Thêm mới phiếu thu hoặc phiếu chi đã điền sẵn tên quỹ tiền đó để người dùng lập nhanh chứng từ mới.",
+    "Mở thẳng màn Danh mục > Quỹ tiền cho phép sửa tên quỹ, số dư ban đầu và gán lại phương thức thanh toán từ FABi.",
+    "Mở Báo cáo kết quả kinh doanh của cửa hàng đang chọn chứ không xem riêng lịch sử thu chi của từng quỹ tiền."
+  ],
+  "ACC-HL-09": {
+    "nguyen_nhan": [
+      "Do tờ khai thuế chưa được bấm Đã nộp CQT nên hệ thống khoá tính năng xuất file XML và xem trước bản PDF ở Bước 4.",
+      "Do khách dùng gói Standard nên không hỗ trợ tải file XML tờ khai, phải nâng cấp lên gói Plus mới xuất được file nộp thuế.",
+      "Do trong kỳ kê khai có đơn bán hàng từ FABi chưa chạy Tạo xuất kho BH nên hệ thống chặn không cho tải file XML tờ khai."
+    ],
+    "huong_xu_ly": [
+      "Hướng dẫn khách bấm nút Đã nộp CQT ngay ở Bước 4 để chốt trạng thái tờ khai, sau đó hệ thống sẽ mở khoá nút Tải xuống xml.",
+      "Hướng dẫn khách vào Hệ thống > Khoá sổ bấm khoá hết các tháng trong quý kê khai rồi quay lại Bước 4 tải file XML tờ khai.",
+      "Hướng dẫn khách xoá tờ khai hiện tại đi rồi mở ứng dụng FABi Manager trên điện thoại để xuất trực tiếp file XML và bản PDF."
+    ]
+  },
+  "ACC-HL-10": {
+    "nguyen_nhan": [
+      "Do cửa hàng đó đang là địa điểm kinh doanh chính của đơn vị nên hệ thống không cho gỡ khỏi bất kỳ tài khoản ngân hàng nào.",
+      "Do tháng hiện tại đang mở sổ chưa khoá nên phần mềm không cho thay đổi danh sách cửa hàng áp dụng trên mọi Quỹ tiền.",
+      "Do số dư ban đầu của tài khoản ngân hàng chung khác 0 nên hệ thống khoá cứng danh sách cửa hàng đã chọn từ lúc tạo."
+    ],
+    "huong_xu_ly": [
+      "Vào Hệ thống > Khoá sổ bấm khoá tháng hiện tại lại trước, sau đó quay về Danh mục > Quỹ tiền bỏ tích cửa hàng đó và bấm Lưu.",
+      "Vào Danh mục > Quỹ tiền sửa số dư ban đầu của tài khoản chung về 0 đ rồi bỏ tích cửa hàng cần tách ra, sau đó nhập lại số dư.",
+      "Xoá hẳn tài khoản ngân hàng chung đó đi rồi bấm Thêm mới tạo lại hai tài khoản ngân hàng riêng biệt cho từng cửa hàng."
+    ]
+  },
+  "ACC-HL-11": {
+    "nguyen_nhan": [
+      "Do tháng của ngày cần nhập bù đang bị khoá sổ ở Hệ thống > Khoá sổ nên mọi phiếu mua hàng và kiểm kê đều bị chặn lưu.",
+      "Do các mặt hàng trong phiếu đã ngừng sử dụng ở Danh mục > Hàng hoá nên không cho phép lập phiếu mua hoặc kiểm kê lùi ngày.",
+      "Do ở gói Standard mỗi kho chỉ được lập tối đa một phiếu kiểm kê trong một tháng, không cho phép lập thêm phiếu kiểm kê thứ hai."
+    ],
+    "huong_xu_ly": [
+      "Mở chi tiết phiếu kiểm kê nêu trong câu báo bấm nút Sửa để đổi ngày phiếu kiểm kê lùi lại trước ngày chứng từ mới cần nhập.",
+      "Đổi phương pháp tính chi phí NVL ở Thông tin đơn vị sang Tổng chi phí NVL trong tháng để hệ thống bỏ qua ràng buộc ngày kiểm kê.",
+      "Nhập tạm phiếu mua hàng vào ngày hôm nay cho qua bước kiểm tra rồi mở lại phiếu mua sửa ngược ngày về đúng ngày cũ đã mua."
+    ]
+  },
+  "ACC-HL-12": {
+    "nguyen_nhan": [
+      "Do mỗi cửa hàng FABi chỉ được đồng bộ doanh thu bán hàng một lần duy nhất sang một đơn vị kế toán, không kéo lại sang đơn vị khác được.",
+      "Do khách chưa vào Bán hàng POS bấm Tạo xuất kho BH cho các đơn bán hàng cũ nên doanh thu chưa hiện trên Sổ doanh thu và Trang chủ.",
+      "Do các đơn bán hàng ở đơn vị cũ đã bị xoá khỏi máy POS FABi ngay sau khi khách gỡ cửa hàng ra khỏi đơn vị kế toán đầu tiên."
+    ],
+    "huong_xu_ly": [
+      "Vào Thu chi bấm Đồng bộ lại nhiều lần cho từng ngày cũ trước khi gắn cửa hàng để kéo dần toàn bộ đơn bán hàng về đơn vị mới.",
+      "Vào Hệ thống > Thông tin đơn vị lùi Ngày bắt đầu làm việc về 1 năm trước rồi vào Bán hàng POS bấm Tạo xuất kho BH cho toàn bộ tháng cũ.",
+      "Vào Danh mục > Kênh bán hàng bấm Đồng bộ lại và thêm thủ công từng kênh bán hàng cũ thì doanh thu bán hàng trước đó sẽ tự hiện."
     ]
   }
 }

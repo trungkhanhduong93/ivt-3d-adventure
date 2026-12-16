@@ -1,26 +1,41 @@
 {
- "ngay_chep": "2026-12-15",
+ "ngay_chep": "2026-12-16",
  "phan_mem": {
   "ACC": {
    "ngay": [
     {
      "so": 10,
-     "chu_de": "Chọn gói, khởi tạo dữ liệu, giao diện Web và App, Quỹ tiền, PTTT và Đối tượng",
+     "chu_de": "Chọn gói, khởi tạo dữ liệu, giao diện web và ứng dụng, Quỹ tiền, Phương thức thanh toán và Đối tượng",
      "hoi_nhanh": [
       {
        "id": "ACC-HN-10-01",
        "hoi": "Vì sao trên ứng dụng điện thoại không tìm thấy nút Thêm đơn vị kế toán hoặc nút Thêm mới phương thức thanh toán?",
-       "dap_an": "Ứng dụng trên FABi Manager chưa có nút Thêm đơn vị kế toán (phải làm trên web). Phương thức thanh toán ở gói Standard đồng bộ từ máy POS FABi nên không thêm tay, phải bật trên POS rồi bấm Đồng bộ lại."
+       "dap_an": "Ứng dụng trên FABi Manager chưa có nút Thêm đơn vị kế toán, phải làm trên web. Ở gói Standard, phương thức thanh toán đồng bộ từ máy bán hàng FABi (POS FABi) nên không thêm tay. Phải bật trên POS rồi bấm Đồng bộ lại."
       },
       {
        "id": "ACC-HN-10-02",
-       "hoi": "Khi tích chọn phương thức thanh toán cho một quỹ mới, một số dòng bị mờ và không tích được là do đâu?",
-       "dap_an": "Phương thức đó đang gán cho quỹ khác, phần mềm ghi rõ tên quỹ đang giữ ngay bên cạnh. Phải mở quỹ đang giữ đó bỏ tích và Lưu trước rồi mới quay lại gán cho quỹ mới."
+       "hoi": "Trên web, khi tích chọn phương thức thanh toán cho một quỹ mới, vì sao một số dòng bị mờ không tích được?",
+       "dap_an": "Phương thức đó đang gán cho quỹ khác, phần mềm ghi rõ tên quỹ đang giữ ngay bên cạnh. Phải mở quỹ đang giữ, bỏ tích và Lưu trước. Sau đó mới quay lại gán cho quỹ mới."
       },
       {
        "id": "ACC-HN-10-03",
        "hoi": "Thao tác lưu đối tượng báo lỗi 'Vui lòng xác nhận đồng ý chia sẻ dữ liệu cá nhân' thì sửa ở đâu?",
-       "dap_an": "Cuộn xuống khối Trạng thái ở cuối khung Thêm Đối tượng và bật công tắc Đã đồng ý chia sẻ thông tin cá nhân rồi bấm Lưu."
+       "dap_an": "Cuộn xuống khối Trạng thái ở cuối khung Thêm Đối tượng. Bật công tắc Đã đồng ý chia sẻ thông tin cá nhân rồi bấm Lưu."
+      },
+      {
+       "id": "ACC-HN-10-04",
+       "hoi": "Khi một tài khoản quản lý nhiều đơn vị kế toán, chứng từ và báo cáo giữa các đơn vị có lẫn nhau không?",
+       "dap_an": "Không. Chứng từ, danh mục và số liệu báo cáo tách riêng từng đơn vị; khi đổi đơn vị thì số liệu đổi theo đơn vị đang chọn."
+      },
+      {
+       "id": "ACC-HN-10-05",
+       "hoi": "Lập phiếu chi hoặc đồng bộ bill FABi có ngày trước Ngày bắt đầu làm việc thì phần mềm xử lý thế nào?",
+       "dap_an": "Phần mềm chặn không cho lưu phiếu thủ công trước Ngày bắt đầu làm việc và không đồng bộ bill FABi phát sinh trước ngày này."
+      },
+      {
+       "id": "ACC-HN-10-06",
+       "hoi": "Khai báo một tài khoản ngân hàng dùng chung cho 2 cửa hàng thì khi xem toàn đơn vị số dư có bị cộng đôi không?",
+       "dap_an": "Không. Khi lọc từng cửa hàng đều thấy tài khoản chung này, nhưng khi xem toàn đơn vị phần mềm chỉ cộng số dư một lần."
       }
      ]
     },
@@ -30,18 +45,28 @@
      "hoi_nhanh": [
       {
        "id": "ACC-HN-11-01",
-       "hoi": "Vì sao sau khi chạy Tạo xuất kho BH ở gói Standard, hộp kết quả báo lỗi 'Hàng hoá không có công thức định lượng'?",
-       "dap_an": "Món bán ra là Thành phẩm chưa được cài công thức định lượng, mà tính năng khai báo công thức chế biến chỉ mở từ gói Plus trở lên. Khách dùng gói Standard gặp lỗi này thì liên hệ bộ phận hỗ trợ iPOS."
+       "hoi": "Chạy Tạo xuất kho BH ở gói Standard, hộp kết quả báo lỗi 'Hàng hoá không có công thức định lượng'. Vì sao?",
+       "dap_an": "Gói Standard chỉ xuất kho hàng bán thẳng và bỏ qua thành phẩm, không dùng công thức định lượng nên không được hiện lỗi này. Gặp lỗi này là lỗi phần mềm, chụp màn hình gửi bộ phận hỗ trợ iPOS."
       },
       {
        "id": "ACC-HN-11-02",
        "hoi": "Điểm khác nhau giữa tab Bán hàng POS trên web và trên ứng dụng là gì?",
-       "dap_an": "Cả hai nơi đều không cho thêm mới hay sửa đơn bán từ FABi, nhưng ứng dụng chưa có nút In phiếu cho đơn POS và chưa có nút Tạo xuất kho BH."
+       "dap_an": "Cả hai nơi đều không cho thêm mới hay sửa đơn bán từ FABi. Ứng dụng chưa có nút In phiếu cho đơn POS và chưa có nút Tạo xuất kho bán hàng."
       },
       {
        "id": "ACC-HN-11-03",
-       "hoi": "Trên tab Hàng hoá không có thẻ Không hoạt động, vậy muốn bật lại một hàng hoá đã ngừng dùng thì tìm ở đâu?",
-       "dap_an": "Trên web, lọc hoặc tìm ngay trong danh sách tab Hàng hoá, nhìn cột Trạng thái rồi mở dòng đó bật lại nút Đang sử dụng. Trên ứng dụng thì hàng đã tắt nằm ở tab Ngừng hoạt động."
+       "hoi": "Trên tab Hàng hoá không có tab Không hoạt động. Vậy muốn bật lại một hàng hoá đã ngừng dùng thì tìm ở đâu?",
+       "dap_an": "Trên web, lọc hoặc tìm ngay trong danh sách tab Hàng hoá, nhìn cột Trạng thái. Mở dòng đó, bật lại nút Đang sử dụng. Trên ứng dụng, hàng đã tắt nằm ở tab Ngừng hoạt động."
+      },
+      {
+       "id": "ACC-HN-11-04",
+       "hoi": "Ở gói Standard, mỗi cửa hàng có mấy kho mặc định và người dùng có thêm được kho thứ hai cho một cửa hàng không?",
+       "dap_an": "Mỗi cửa hàng có một kho mặc định và không thêm được kho thứ hai ở gói Standard; muốn dùng nhiều kho phải nâng lên gói Pro."
+      },
+      {
+       "id": "ACC-HN-11-05",
+       "hoi": "Đơn bán hàng ghi nợ từ máy POS FABi đồng bộ sang phần mềm kế toán có tự sinh phiếu thu tiền không?",
+       "dap_an": "Không sinh phiếu thu. Đơn ghi nợ được ghi vào doanh thu bán hàng và làm tăng công nợ phải thu của khách hàng tương ứng."
       }
      ]
     },
@@ -52,17 +77,27 @@
       {
        "id": "ACC-HN-12-01",
        "hoi": "Vì sao đã có phiếu thu chi lập trên máy POS FABi nhưng mở Sổ quỹ trên phần mềm kế toán lại không thấy?",
-       "dap_an": "Thường do 1 trong 2 nguyên nhân: phương thức thanh toán trên FABi chưa được gán vào quỹ tiền, hoặc ngày chứng từ nằm trong tháng đã khoá sổ. Sửa xong thì vào Thu chi bấm Đồng bộ lại."
+       "dap_an": "Do chưa bật tự động đồng bộ thu chi ở Danh mục > Cửa hàng, phương thức thanh toán chưa gán quỹ tiền, hoặc chứng từ thuộc tháng đã khoá sổ. Sửa xong vào Thu chi bấm Đồng bộ lại."
       },
       {
        "id": "ACC-HN-12-02",
        "hoi": "Tích chọn 'Đồng bộ lại phiếu đã có' khi bấm Đồng bộ lại có làm tạo thành 2 phiếu trùng nhau không?",
-       "dap_an": "Không, phần mềm chỉ cập nhật lại các phiếu FBTC đã có chứ không tạo phiếu thứ hai."
+       "dap_an": "Không. Phần mềm chỉ cập nhật lại các phiếu thu chi đã đồng bộ từ FABi, không tạo thành hai phiếu trùng nhau."
       },
       {
        "id": "ACC-HN-12-03",
-       "hoi": "Vì sao khi lập phiếu chi trả tiền điện, ô Tháng ghi nhận chi phí lại hiện ra còn khi lập phiếu chi trả nợ nhà cung cấp thì không?",
-       "dap_an": "Ô Tháng ghi nhận chi phí chỉ hiện khi chọn lý do có bật công tắc Là chi phí trong kỳ, còn trả nợ nhà cung cấp không tính là chi phí trong kỳ."
+       "hoi": "Lập phiếu chi trả tiền điện thì hiện ô Tháng ghi nhận chi phí. Lập phiếu chi trả nợ nhà cung cấp thì không hiện, vì sao?",
+       "dap_an": "Ô Tháng ghi nhận chi phí chỉ hiện khi chọn lý do có bật công tắc Là chi phí trong kỳ. Trả nợ nhà cung cấp không tính là chi phí trong kỳ."
+      },
+      {
+       "id": "ACC-HN-12-04",
+       "hoi": "Lập phiếu thu thủ công với lý do Thu khác trên phân hệ Thu chi có làm tăng Doanh thu bán hàng không?",
+       "dap_an": "Không. Phiếu thu thủ công chỉ làm tăng số dư quỹ tiền được chọn, không cộng vào doanh thu bán hàng trên Sổ doanh thu."
+      },
+      {
+       "id": "ACC-HN-12-05",
+       "hoi": "Lập phiếu chuyển quỹ từ tiền mặt sang ngân hàng tác động thế nào lên Sổ quỹ, Tổng tồn quỹ và Chi phí hoạt động?",
+       "dap_an": "Sổ quỹ tiền mặt ghi giảm và Sổ ngân hàng ghi tăng cùng số tiền; Tổng tồn quỹ và Chi phí hoạt động không đổi."
       }
      ]
     },
@@ -73,17 +108,37 @@
       {
        "id": "ACC-HN-13-01",
        "hoi": "Vì sao muốn sửa số lượng trên một phiếu mua hàng trả tiền ngay thì phần mềm không cho sửa?",
-       "dap_an": "Phiếu mua hàng đó đã sinh kèm phiếu chi trả tiền ở phân hệ Thu chi. Phải sang Thu chi huỷ phiếu chi ghi trong câu báo trước rồi mới quay lại sửa phiếu mua hàng."
+       "dap_an": "Phiếu mua hàng đó đã sinh kèm phiếu chi trả tiền ở phân hệ Thu chi. Phải sang Thu chi huỷ phiếu chi có số hiện trong thông báo chặn sửa. Sau đó mới quay lại sửa phiếu mua hàng."
       },
       {
        "id": "ACC-HN-13-02",
-       "hoi": "Khách bấm nhầm chi tiền trả cho nhà cung cấp khi chưa lập phiếu mua hàng thì Báo cáo công nợ nhà cung cấp hiện thế nào?",
+       "hoi": "Khách bấm nhầm chi tiền trả cho nhà cung cấp khi chưa lập phiếu mua hàng. Báo cáo công nợ nhà cung cấp hiện thế nào?",
        "dap_an": "Cột Nợ cuối kỳ của nhà cung cấp đó sẽ ra số âm vì tiền thanh toán lớn hơn tiền mua hàng ghi trong kỳ."
       },
       {
        "id": "ACC-HN-13-03",
-       "hoi": "Ứng dụng trên điện thoại làm được những gì và chưa làm được gì ở phân hệ Chi phí phân bổ?",
-       "dap_an": "Ứng dụng tạo được thẻ từ phiếu chi chờ (Ghi tăng bổ sung), thêm thẻ PB đầu kỳ, sửa số tháng hoặc xoá thẻ, nhưng chưa có form nhập tay thẻ trong kỳ và chưa có nút Ngừng PB."
+       "hoi": "Trên ứng dụng điện thoại, phân hệ Chi phí phân bổ làm được những thao tác nào và còn thiếu gì so với web?",
+       "dap_an": "Ứng dụng tạo được thẻ từ phiếu chi chờ, thêm thẻ tạo tay trong kỳ, thêm Thẻ chi phí PB đầu kỳ, sửa số tháng, bật Ngừng phân bổ, xoá thẻ và xem Lịch sử; chỉ chưa có Nhập từ Excel và Xuất Excel."
+      },
+      {
+       "id": "ACC-HN-13-04",
+       "hoi": "Ở gói Standard, giá trị nhập kho của nguyên vật liệu từ phiếu mua hàng tính trước hay sau thuế GTGT?",
+       "dap_an": "Tính gồm thuế GTGT vì mọi đơn vị gói Standard kê khai thuế theo tỷ lệ phần trăm doanh thu, không khấu trừ thuế GTGT đầu vào."
+      },
+      {
+       "id": "ACC-HN-13-05",
+       "hoi": "Phiếu mua hàng đã lập phiếu chi trả một phần công nợ thì có sửa hoặc xoá phiếu mua đó được không?",
+       "dap_an": "Không sửa, không xoá được. Phải sang Thu chi huỷ các phiếu chi trả nợ đang tham chiếu trước rồi mới sửa hoặc xoá phiếu mua."
+      },
+      {
+       "id": "ACC-HN-13-06",
+       "hoi": "Phiếu chi đã tạo thẻ chi phí phân bổ bị chặn sửa, muốn sửa số tiền trên phiếu chi đó thì làm thế nào?",
+       "dap_an": "Mở màn Chi phí phân bổ xoá thẻ chi phí liên kết (khi tháng chưa khoá), sửa lại phiếu chi rồi tạo thẻ mới theo số tiền mới."
+      },
+      {
+       "id": "ACC-HN-13-07",
+       "hoi": "Nếu bấm đóng bỏ qua gợi ý tạo thẻ khi vừa lưu phiếu chi phân bổ nhiều kỳ thì vào đâu để tạo lại thẻ?",
+       "dap_an": "Vào màn Chi phí phân bổ, mở khối Khoản chờ tạo thẻ để chọn phiếu chi đó và bấm tạo thẻ chi phí phân bổ."
       }
      ]
     },
@@ -94,59 +149,119 @@
       {
        "id": "ACC-HN-14-01",
        "hoi": "Vì sao không tìm thấy Thẻ kho trong danh sách các báo cáo ở menu Báo cáo?",
-       "dap_an": "Thẻ kho không nằm thành dòng riêng trong danh sách báo cáo. Muốn xem Thẻ kho của món nào thì mở Báo cáo xuất nhập tồn rồi bấm vào mã hoặc tên mặt hàng đó để mở sang tab mới."
+       "dap_an": "Thẻ kho không nằm thành dòng riêng trong danh sách báo cáo. Muốn xem Thẻ kho của món nào thì mở Báo cáo xuất nhập tồn. Bấm vào mã hoặc tên mặt hàng đó, Thẻ kho mở sang tab mới."
       },
       {
        "id": "ACC-HN-14-02",
        "hoi": "Khi kiểm kê ghi nhầm số lượng rồi bấm Lưu, làm sao sửa lại phiếu kiểm kê?",
-       "dap_an": "Phiếu kiểm kê đã lưu không có nút sửa để bảo đảm khớp phiếu điều chỉnh tự sinh. Phải xoá phiếu kiểm kê đó (các phiếu XC/NC tự sinh sẽ tự xoá theo) rồi lập phiếu mới."
+       "dap_an": "Phiếu kiểm kê đã lưu không có nút sửa, để luôn khớp phiếu điều chỉnh tự sinh. Phải xoá phiếu kiểm kê đó rồi lập phiếu mới. Các phiếu XC/NC tự sinh sẽ tự xoá theo."
       },
       {
        "id": "ACC-HN-14-03",
        "hoi": "Bấm nút 'Đã nộp CQT' trên phần mềm thì tờ khai có tự gửi sang cơ quan thuế không?",
-       "dap_an": "Không. Người dùng phải bấm Tải xuống xml rồi tự nộp file XML lên cổng thuế điện tử Dịch vụ công, sau đó mới quay lại phần mềm bấm Đã nộp CQT để đánh dấu trạng thái Đã nộp."
+       "dap_an": "Không. Người dùng phải bấm Tải xuống xml rồi tự nộp file XML lên cổng thuế điện tử Dịch vụ công. Sau đó mới quay lại phần mềm, bấm Đã nộp CQT để đánh dấu trạng thái Đã nộp."
+      },
+      {
+       "id": "ACC-HN-14-04",
+       "hoi": "Gói Standard không có màn Số dư ban đầu kho, vậy muốn nhập tồn kho ban đầu khi mới dùng phần mềm thì làm thế nào?",
+       "dap_an": "Vào Kho lập một phiếu kiểm kê vào ngày bắt đầu dùng phần mềm để ghi nhận số lượng tồn kho thực tế ban đầu."
+      },
+      {
+       "id": "ACC-HN-14-05",
+       "hoi": "Trên gói Standard, Báo cáo xuất nhập tồn hiển thị những cột số liệu nào theo từng mặt hàng?",
+       "dap_an": "Chỉ hiển thị cột số lượng gồm Tồn đầu, Nhập, Xuất, Tồn cuối cho từng mặt hàng; gói Standard chưa hiển thị các cột giá trị tiền."
+      },
+      {
+       "id": "ACC-HN-14-06",
+       "hoi": "Ở gói Standard, hộ kinh doanh Nhóm 3 hoặc Nhóm 2 tính thuế theo lợi nhuận có thấy sổ S2b-HKD trong Báo cáo không?",
+       "dap_an": "Không có. Sổ S2b-HKD ẩn ở gói Standard (chỉ mở từ gói Plus trở lên); các báo cáo kho, thu chi, KQKD và Kê khai thuế vẫn có."
+      },
+      {
+       "id": "ACC-HN-14-07",
+       "hoi": "Khách chọn loại hình Doanh nghiệp trên gói Standard thì phần mềm hiển thị mẫu sổ doanh thu nào theo TT58/2026?",
+       "dap_an": "Chỉ hiển thị Sổ doanh thu bán hàng S1-DNSN; các mẫu sổ doanh nghiệp khác không hiện ở gói Standard."
       }
      ]
     },
     {
      "so": 15,
-     "chu_de": "Hệ thống, Khoá sổ, So sánh 3 gói Standard–Plus–Pro và Review thứ Sáu",
+     "chu_de": "Hệ thống, Khoá sổ, So sánh 3 gói Standard, Plus, Pro",
      "hoi_nhanh": [
       {
        "id": "ACC-HN-15-01",
        "hoi": "Vì sao bấm nút Mở khoá trong hộp xác nhận lại bị mờ không bấm được?",
-       "dap_an": "Ô Lý do mở khoá đang để trống; phải gõ lý do mở khoá thì nút Mở khoá mới sáng lên và ghi vào Lịch sử khoá sổ."
+       "dap_an": "Ô Lý do mở khoá đang để trống hoặc tháng đó không phải tháng khoá gần nhất. Phải chọn tháng khoá gần nhất và gõ lý do thì nút Mở khoá mới sáng lên."
       },
       {
        "id": "ACC-HN-15-02",
        "hoi": "Khách đang dùng gói Standard muốn nâng lên Plus thì chứng từ, danh mục đã nhập có bị mất không?",
-       "dap_an": "Không mất. Toàn bộ chứng từ, danh mục và số dư ban đầu được giữ nguyên, phần mềm chỉ mở thêm tính năng và sổ sách của gói mới."
+       "dap_an": "Không mất. Toàn bộ chứng từ, danh mục và số dư ban đầu được giữ nguyên. Phần mềm chỉ mở thêm tính năng và sổ sách của gói mới."
       },
       {
        "id": "ACC-HN-15-03",
        "hoi": "Có khoá sổ trực tiếp trên ứng dụng điện thoại được không, và trên điện thoại xem nhật ký ở đâu?",
-       "dap_an": "Ứng dụng chưa có màn Khoá sổ và Nhật ký thao tác cả đơn vị (hai việc này làm trên web); trên ứng dụng chỉ xem được tab Lịch sử bên trong từng phiếu riêng lẻ."
+       "dap_an": "Ứng dụng chưa có màn hình Khoá sổ và Nhật ký thao tác cả đơn vị, hai việc này làm trên web. Trên ứng dụng chỉ xem được tab Lịch sử bên trong từng phiếu."
+      },
+      {
+       "id": "ACC-HN-15-04",
+       "hoi": "Khi đổi nhóm doanh thu hộ kinh doanh ở Hệ thống > Thông tin đơn vị (ví dụ Nhóm 1 sang Nhóm 2), sổ sách và chứng từ ra sao?",
+       "dap_an": "Tải lại trang sẽ thấy sổ đổi từ S1a-HKD sang S2a-HKD theo nhóm mới; chứng từ đã nhập và số doanh thu giữ nguyên không mất."
+      },
+      {
+       "id": "ACC-HN-15-05",
+       "hoi": "Cài đặt Phương pháp tính chi phí NVL ở Hệ thống > Thông tin đơn vị áp dụng cho từng cửa hàng hay cả đơn vị?",
+       "dap_an": "Áp dụng chung cho mọi cửa hàng thuộc đơn vị kế toán đó; khi đổi cách tính thì áp dụng từ tháng đầu chưa khoá sổ trở đi."
+      },
+      {
+       "id": "ACC-HN-15-06",
+       "hoi": "Ở gói Standard, trong màn Danh mục > Hàng hoá có ô tích Giảm thuế theo quy định cho từng mặt hàng không?",
+       "dap_an": "Không có. Ô tích giảm thuế GTGT theo từng mặt hàng chỉ có từ gói Plus và Pro; gói Standard không tách riêng từng món."
+      },
+      {
+       "id": "ACC-HN-15-07",
+       "hoi": "Khách dùng gói Standard muốn tạo tài khoản nhân viên và phân quyền cửa hàng thì thao tác ở đâu?",
+       "dap_an": "Tạo tài khoản và gán quyền cửa hàng bên FABi rồi liên kết sang kế toán; màn Người sử dụng chỉ mở từ gói Plus trở lên."
+      },
+      {
+       "id": "ACC-HN-15-08",
+       "hoi": "Nhân viên chỉ được cấp quyền cửa hàng CH1 và phân hệ Thu chi có vào được Kho bằng cách gõ thẳng URL không?",
+       "dap_an": "Không. Nhân viên chỉ thấy số liệu cửa hàng CH1 và phân hệ Thu chi; gõ thẳng đường dẫn URL màn hình khác sẽ bị chặn."
       }
      ]
     },
     {
      "so": 16,
-     "chu_de": "Quy trình vận hành hằng ngày, cuối tháng và xử lý tình huống tổng hợp ACC Cloud",
+     "chu_de": "Quy trình vận hành hằng ngày, cuối tháng và xử lý tình huống tổng hợp ACC cloud",
      "hoi_nhanh": [
       {
        "id": "ACC-HN-16-01",
-       "hoi": "Vì sao số tiền trên Báo cáo kết quả kinh doanh mục Chi phí NVL lại khác tổng tiền trên Báo cáo mua hàng?",
-       "dap_an": "Do Thông tin đơn vị đang chọn phương pháp Kiểm kê định kỳ (lấy tồn đầu + mua trong kỳ - tồn cuối kỳ theo kiểm kê), không phải phương pháp Tổng chi phí NVL trong tháng."
+       "hoi": "Vì sao mục Chi phí NVL (nguyên vật liệu) trên Báo cáo kết quả kinh doanh khác tổng tiền Báo cáo mua hàng?",
+       "dap_an": "Do Thông tin đơn vị đang chọn phương pháp Kiểm kê định kỳ. Cách này lấy tồn đầu + mua trong kỳ - tồn cuối kỳ theo kiểm kê. Đây không phải phương pháp Tổng chi phí NVL trong tháng."
       },
       {
        "id": "ACC-HN-16-02",
-       "hoi": "Tổng cộng ở cuối Sổ doanh thu S2a-HKD nhỏ hơn dòng Tổng cộng ở màn Bán hàng POS dù cùng cửa hàng, cùng tháng là do đâu?",
-       "dap_an": "Dòng Tổng cộng ở chân bảng Bán hàng POS là tổng tiền đã gồm thuế GTGT, còn Sổ S2a-HKD cộng theo cột Doanh thu tính thuế (chưa gồm thuế GTGT)."
+       "hoi": "Tổng cộng ở cuối Sổ doanh thu S2a-HKD nhỏ hơn dòng Tổng cộng ở màn hình Bán hàng POS, dù cùng cửa hàng, cùng tháng. Vì sao?",
+       "dap_an": "Dòng Tổng cộng ở chân bảng Bán hàng POS là tổng tiền đã gồm thuế GTGT. Sổ S2a-HKD cộng theo cột Doanh thu tính thuế, chưa gồm thuế GTGT."
       },
       {
        "id": "ACC-HN-16-03",
-       "hoi": "Trên máy POS FABi mới tạo thêm một cửa hàng và một kênh bán hàng mới nhưng chưa thấy trên phần mềm kế toán thì xử lý thế nào?",
-       "dap_an": "Vào Danh mục > Cửa hàng bấm Đồng bộ lại để tích Lên sổ cửa hàng mới và bật Đồng bộ thu chi FABi; vào Danh mục > Kênh bán hàng bấm Đồng bộ lại để lấy kênh mới."
+       "hoi": "Trên máy POS FABi mới tạo thêm một cửa hàng và một kênh bán hàng. Phần mềm kế toán chưa thấy thì xử lý thế nào?",
+       "dap_an": "Vào Danh mục > Cửa hàng, bấm Đồng bộ lại để tích Lên sổ cửa hàng mới và bật Đồng bộ thu chi FABi. Vào Danh mục > Kênh bán hàng, bấm Đồng bộ lại để lấy kênh mới."
+      },
+      {
+       "id": "ACC-HN-16-04",
+       "hoi": "Sau khi khoá sổ tháng trước mà đổi Phương pháp tính chi phí NVL ở Thông tin đơn vị thì tháng đã khoá có đổi số không?",
+       "dap_an": "Không. Tháng đã khoá giữ nguyên cách tính và số liệu cũ; phương pháp mới chỉ áp dụng từ tháng đầu chưa khoá sổ trở đi."
+      },
+      {
+       "id": "ACC-HN-16-05",
+       "hoi": "Trang chủ trên web và ứng dụng hiển thị 3 khối số liệu nào và tiến độ kiểm kê xếp cửa hàng nào lên đầu?",
+       "dap_an": "Hiển thị 3 khối Quản lý lãi lỗ, Quản lý thu chi và Kho khớp nhau giữa web và app; cửa hàng lâu chưa kiểm kê xếp lên đầu."
+      },
+      {
+       "id": "ACC-HN-16-06",
+       "hoi": "Khi bấm vào một quỹ tiền hoặc lát biểu đồ tròn tồn quỹ trên Trang chủ thì phần mềm mở ra màn hình gì?",
+       "dap_an": "Mở chi tiết lịch sử thu chi và 4 ô tóm tắt đầu kỳ, tổng thu, tổng chi, cuối kỳ của đúng quỹ tiền đó."
       }
      ]
     }
@@ -154,14 +269,14 @@
    "thi_viet": [
     {
      "id": "ACC-TV-01",
-     "hoi": "Gói Standard của iPOS Accounting áp dụng miễn phí cho đối tượng nào, giới hạn bao nhiêu cửa hàng và kho, theo chế độ kế toán nào?",
-     "dap_an": "Miễn phí trọn đời cho khách hàng FABi POS, không giới hạn số lượng cửa hàng, mỗi cửa hàng có một kho mặc định. Hỗ trợ chế độ kế toán TT152/2025/TT-BTC cho hộ kinh doanh (nếu chọn doanh nghiệp thì chỉ có sổ S1-DNSN theo TT58/2026).",
+     "hoi": "Gói Standard miễn phí cho đối tượng nào, giới hạn cửa hàng và kho ra sao, hỗ trợ chế độ kế toán nào?",
+     "dap_an": "Miễn phí trọn đời cho khách hàng FABi POS, không giới hạn số cửa hàng, mỗi cửa hàng có một kho mặc định. Hỗ trợ TT152/2025/TT-BTC cho hộ kinh doanh (nếu chọn doanh nghiệp chỉ có sổ S1-DNSN theo TT58/2026).",
      "link": "https://iposvni.gitbook.io/accounting/bat-dau/chon-goi"
     },
     {
      "id": "ACC-TV-02",
-     "hoi": "Liệt kê 6 việc chỉ làm được trên web mà ứng dụng iPOS Accounting trong FABi Manager chưa có.",
-     "dap_an": "6 việc web có mà ứng dụng chưa có: Thêm đơn vị kế toán, Khai báo kênh bán hàng, Nhập danh mục từ Excel, Cấu hình kế toán, Khoá sổ tháng, Xem nhật ký thao tác cả đơn vị. Ngoài ra ứng dụng chưa có In phiếu, Xuất Excel báo cáo, Ngừng phân bổ, Tạo xuất kho BH và Lập tờ khai bổ sung.",
+     "hoi": "Nêu 6 việc chỉ làm được trên web mà ứng dụng iPOS Accounting trong FABi Manager chưa có.",
+     "dap_an": "6 việc chỉ có trên web: Thêm đơn vị kế toán, Khai báo kênh bán hàng, Nhập danh mục từ Excel, Cấu hình kế toán, Khoá sổ tháng, Xem nhật ký thao tác cả đơn vị. Ngoài ra ứng dụng chưa có In phiếu, Xuất Excel 11 báo cáo thường (chỉ xuất được sổ TT152), Tạo xuất kho BH và Lập tờ khai bổ sung.",
      "link": "https://iposvni.gitbook.io/accounting/bat-dau/ung-dung"
     },
     {
@@ -178,8 +293,8 @@
     },
     {
      "id": "ACC-TV-05",
-     "hoi": "Trình bày hai nguyên nhân khiến phiếu thu chi từ FABi (mã FBTC) chưa vào sổ và cách xử lý.",
-     "dap_an": "(1) Phương thức thanh toán trên FABi chưa được gán vào quỹ tiền ở Danh mục > Quỹ tiền > Theo cửa hàng; (2) Ngày chứng từ thuộc tháng đã khoá sổ ở Hệ thống > Khoá sổ. Sau khi gán quỹ hoặc mở khoá, vào Thu chi bấm Đồng bộ lại.",
+     "hoi": "Nêu ba nguyên nhân khiến phiếu thu chi lập từ máy POS FABi chưa vào Sổ quỹ và cách xử lý.",
+     "dap_an": "(1) Cửa hàng chưa bật công tắc tự động đồng bộ thu chi ở Danh mục > Cửa hàng; (2) Phương thức thanh toán trên FABi chưa gán vào quỹ tiền ở Danh mục > Quỹ tiền; (3) Ngày chứng từ thuộc tháng đã khoá sổ. Sửa xong vào Thu chi bấm Đồng bộ lại.",
      "link": "https://iposvni.gitbook.io/accounting/cau-hoi-thuong-gap/dong-bo-fabi"
     },
     {
@@ -202,8 +317,8 @@
     },
     {
      "id": "ACC-TV-09",
-     "hoi": "Phân biệt các mẫu sổ kế toán theo Thông tư 152/2025/TT-BTC theo từng nhóm hộ kinh doanh.",
-     "dap_an": "Nhóm 1 (dưới 1 tỷ/năm) dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Từ Nhóm 2 chọn Theo doanh thu dùng S2a-HKD. Chọn Theo lợi nhuận tính thuế (hoặc Nhóm 3, Nhóm 4) dùng 4 sổ S2b-HKD, S2c-HKD, S2d-HKD, S2e-HKD.",
+     "hoi": "Phân biệt các mẫu sổ kế toán theo Thông tư 152/2025/TT-BTC theo từng nhóm hộ kinh doanh và gói phần mềm.",
+     "dap_an": "Nhóm 1 (dưới 1 tỷ/năm) dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Từ Nhóm 2 chọn Theo doanh thu dùng S2a-HKD. Nhóm 2 chọn Theo lợi nhuận, Nhóm 3, Nhóm 4 dùng 4 sổ S2b-HKD đến S2e-HKD (mở từ gói Plus, ẩn ở gói Standard).",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/bao-cao/so-sach-tt152"
     },
     {
@@ -214,8 +329,8 @@
     },
     {
      "id": "ACC-TV-11",
-     "hoi": "Khi khoá sổ tháng 11 trên một cửa hàng thì các tháng trước đó ra sao, và làm sao để sửa một phiếu trong tháng đã khoá?",
-     "dap_an": "Khi khoá tháng 11, phần mềm tự khoá luôn các tháng từ đầu năm tới tháng 10 còn mở. Muốn sửa phiếu phải vào Hệ thống > Khoá sổ bấm Mở khoá ở dòng tháng đó, nhập bắt buộc Lý do mở khoá, sửa xong rồi khoá lại.",
+     "hoi": "Quy tắc khoá sổ lần lượt và cách sửa một phiếu trong tháng đã khoá ở Hệ thống > Khoá sổ là gì?",
+     "dap_an": "Phải khoá lần lượt từ tháng sớm nhất chưa khoá (hoặc dùng Khoá sổ hàng loạt). Muốn sửa phiếu phải vào Hệ thống > Khoá sổ bấm Mở khoá ở tháng khoá gần nhất, nhập bắt buộc Lý do mở khoá, sửa xong rồi khoá lại.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/he-thong/khoa-so"
     },
     {
@@ -229,58 +344,86 @@
     {
      "id": "ACC-HL-01",
      "khach_noi": "Phiếu thu chi lập trên máy POS FABi không thấy tự về Sổ quỹ kế toán.",
-     "nguyen_nhan": "Phương thức thanh toán trên FABi chưa được gán vào quỹ tiền, hoặc ngày chứng từ rơi vào tháng đã khoá sổ.",
-     "huong_xu_ly": "Kiểm tra Danh mục > Cửa hàng xem công tắc Đồng bộ thu chi FABi đã bật Tự động chưa; vào Danh mục > Quỹ tiền gán đủ phương thức theo cửa hàng; kiểm tra Hệ thống > Khoá sổ mở khoá nếu cần; sau đó vào Thu chi bấm Đồng bộ lại.",
+     "nguyen_nhan": "Cửa hàng chưa bật tự động đồng bộ thu chi ở Danh mục > Cửa hàng, phương thức thanh toán chưa gán quỹ tiền, hoặc ngày chứng từ rơi vào tháng đã khoá sổ.",
+     "huong_xu_ly": "Kiểm tra Danh mục > Cửa hàng xem công tắc Đồng bộ thu chi FABi đã bật Tự động chưa; vào Danh mục > Quỹ tiền gán đủ phương thức; kiểm tra Hệ thống > Khoá sổ mở khoá nếu cần; rồi vào Thu chi bấm Đồng bộ lại.",
      "link": "https://iposvni.gitbook.io/accounting/cau-hoi-thuong-gap/dong-bo-fabi"
     },
     {
      "id": "ACC-HL-02",
-     "khach_noi": "Chạy Tạo xuất kho BH xong bị báo nhiều lỗi 'Hàng hoá không có công thức định lượng'.",
-     "nguyen_nhan": "Món bán là Thành phẩm chưa có công thức chế biến; tính năng khai báo công thức chỉ có từ gói Plus trở lên.",
-     "huong_xu_ly": "Bấm Xem chi tiết trên thanh báo đỏ để kiểm danh sách món lỗi; giải thích giới hạn gói Standard và chuyển thông tin sang bộ phận hỗ trợ/kinh doanh nếu khách cần dùng gói Plus.",
+     "khach_noi": "Khách dùng gói Standard chạy Tạo xuất kho BH xong bị báo nhiều lỗi 'Hàng hoá không có công thức định lượng'.",
+     "nguyen_nhan": "Gói Standard chỉ xuất kho hàng bán thẳng và bỏ qua thành phẩm, không dùng công thức định lượng; gặp lỗi này là lỗi phần mềm.",
+     "huong_xu_ly": "Bấm Xem chi tiết trên thanh báo đỏ để chụp danh sách dòng lỗi, gửi ảnh màn hình cho bộ phận hỗ trợ iPOS xử lý, không hướng dẫn cài công thức ở gói Standard.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/ban-hang/xuat-ban-pos"
     },
     {
      "id": "ACC-HL-03",
      "khach_noi": "Không sửa hoặc xoá được phiếu mua hàng vừa lập.",
      "nguyen_nhan": "Phiếu mua hàng đã có phiếu chi trả tiền gắn kèm (hoặc nằm trong tháng đã khoá sổ).",
-     "huong_xu_ly": "Đọc số phiếu chi trong hộp thông báo 'Không sửa được ... do đã có phiếu chi PC...', sang Thu chi huỷ phiếu chi đó trước (nếu tháng đã khoá thì mở khoá trước), rồi quay lại sửa phiếu mua hàng.",
+     "huong_xu_ly": "Đọc số phiếu chi trong hộp thông báo 'Không sửa được ... do đã có phiếu chi PC...'. Sang Thu chi huỷ phiếu chi đó trước, nếu tháng đã khoá thì mở khoá trước. Rồi quay lại sửa phiếu mua hàng.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/mua-hang/mua-hang"
     },
     {
      "id": "ACC-HL-04",
      "khach_noi": "Kiểm kê kho xong thấy cột Chênh lệch nhảy vọt lên hàng trăm, hàng nghìn đơn vị.",
-     "nguyen_nhan": "Đơn vị đang dùng định dạng số Việt Nam (dấu chấm ngăn nghìn, dấu phẩy thập phân) nhưng người dùng gõ số lẻ bằng dấu chấm.",
-     "huong_xu_ly": "Xoá phiếu kiểm kê vừa lập (phiếu XC/NC tự sinh sẽ tự xoá theo), lập lại phiếu mới và gõ số lẻ bằng dấu phẩy (ví dụ 11,59), kiểm tra cột Chênh lệch trước khi bấm Lưu.",
+     "nguyen_nhan": "Đơn vị đang dùng định dạng số Việt Nam (dấu chấm ngăn nghìn, dấu phẩy thập phân). Người dùng lại gõ số lẻ bằng dấu chấm.",
+     "huong_xu_ly": "Xoá phiếu kiểm kê vừa lập, các phiếu XC/NC tự sinh sẽ tự xoá theo. Lập lại phiếu mới, gõ số lẻ bằng dấu phẩy (ví dụ 11,59). Kiểm tra cột Chênh lệch trước khi bấm Lưu.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/kiem-ke/kiem-ke"
     },
     {
      "id": "ACC-HL-05",
-     "khach_noi": "Số tiền trên Sổ doanh thu S2a-HKD lệch so với dòng Tổng cộng ở màn Bán hàng POS.",
-     "nguyen_nhan": "Sổ S2a-HKD cộng theo cột Doanh thu tính thuế (chưa gồm VAT) và lọc cho 1 cửa hàng, còn Tổng cộng chân bảng Bán hàng POS đã gồm VAT (hoặc đang xem gộp nhiều cửa hàng).",
-     "huong_xu_ly": "Chọn cùng 1 cửa hàng, cùng tháng, bỏ trống ô Kênh bán rồi đối chiếu Tổng cộng của S2a-HKD với tổng cột Doanh thu tính thuế trên Bán hàng POS.",
+     "khach_noi": "Số tiền trên Sổ doanh thu S2a-HKD lệch so với dòng Tổng cộng ở màn hình Bán hàng POS.",
+     "nguyen_nhan": "Sổ S2a-HKD cộng theo cột Doanh thu tính thuế (chưa gồm thuế GTGT) và lọc cho 1 cửa hàng. Tổng cộng chân bảng Bán hàng POS đã gồm thuế GTGT, hoặc đang xem gộp nhiều cửa hàng.",
+     "huong_xu_ly": "Chọn cùng 1 cửa hàng, cùng tháng, bỏ trống ô Kênh bán. Rồi đối chiếu Tổng cộng của S2a-HKD với tổng cột Doanh thu tính thuế trên Bán hàng POS.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/bao-cao/so-sach-tt152"
     },
     {
      "id": "ACC-HL-06",
      "khach_noi": "Khách bấm Lưu đối tượng mới nhưng hệ thống báo lỗi không cho lưu hoặc báo trùng.",
-     "nguyen_nhan": "Chưa bật công tắc Đã đồng ý chia sẻ thông tin cá nhân ở cuối khung, hoặc gõ Mã đối tượng trùng mã đã có, hoặc chọn Cá nhân nhưng thiếu CCCD khi nhập Excel.",
-     "huong_xu_ly": "Cuộn xuống khối Trạng thái bật công tắc Đã đồng ý chia sẻ thông tin cá nhân; nếu báo trùng mã thì xoá ô Mã đối tượng để phần mềm tự sinh mã rồi bấm Lưu.",
+     "nguyen_nhan": "Có 3 nguyên nhân hay gặp. Chưa bật công tắc Đã đồng ý chia sẻ thông tin cá nhân ở cuối khung. Gõ Mã đối tượng trùng mã đã có. Chọn Cá nhân nhưng thiếu CCCD khi nhập Excel.",
+     "huong_xu_ly": "Cuộn xuống khối Trạng thái, bật công tắc Đã đồng ý chia sẻ thông tin cá nhân. Nếu báo trùng mã thì xoá ô Mã đối tượng để phần mềm tự sinh mã, rồi bấm Lưu.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/danh-muc/doi-tuong"
     },
     {
      "id": "ACC-HL-07",
      "khach_noi": "Không lập được tờ khai thuế hoặc báo 'Kỳ kê khai trước ngày bắt đầu trong cấu hình kê khai'.",
-     "nguyen_nhan": "Kỳ đang chọn nằm trước Thời gian bắt đầu kê khai, hoặc chọn cách tính thuế theo lợi nhuận/Nhóm 3-4 trên gói Standard.",
-     "huong_xu_ly": "Mở Hệ thống > Thông tin đơn vị kiểm tra Loại hình, Nhóm doanh thu, Phương pháp thuế TNCN và Ngày bắt đầu làm việc; chọn lại kỳ kê khai từ ngày bắt đầu trở đi hoặc tư vấn gói Plus nếu tính theo lợi nhuận.",
+     "nguyen_nhan": "Kỳ đang chọn nằm trước Thời gian bắt đầu kê khai. Hoặc khách chọn cách tính thuế theo lợi nhuận/Nhóm 3-4 trên gói Standard.",
+     "huong_xu_ly": "Mở Hệ thống > Thông tin đơn vị kiểm tra Loại hình, Nhóm doanh thu, Phương pháp thuế TNCN và Ngày bắt đầu; chọn lại kỳ từ ngày bắt đầu trở đi hoặc tư vấn gói Plus.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/ke-khai-thue/to-khai"
     },
     {
      "id": "ACC-HL-08",
      "khach_noi": "Khách không thấy tờ khai cũ hoặc muốn sửa số liệu trên tờ khai thuế đã bấm Đã nộp CQT.",
      "nguyen_nhan": "Tờ khai ở trạng thái Đã nộp bị khoá để giữ đúng số liệu đã gửi cơ quan thuế, không sửa trực tiếp được.",
-     "huong_xu_ly": "Hướng dẫn vào Kê khai thuế > Thêm mới > Lập tờ khai bổ sung (hoặc bấm Lập tờ khai bổ sung ở chân tờ khai đã nộp trên web), chọn lại năm và kỳ cần điều chỉnh.",
+     "huong_xu_ly": "Hướng dẫn vào Kê khai thuế > Thêm mới > Lập tờ khai bổ sung. Hoặc bấm Lập tờ khai bổ sung ở chân tờ khai đã nộp trên web. Chọn lại năm và kỳ cần điều chỉnh.",
      "link": "https://iposvni.gitbook.io/accounting/cau-hoi-thuong-gap/thue-khoa-so"
+    },
+    {
+     "id": "ACC-HL-09",
+     "khach_noi": "Bấm Tải xuống xml hoặc Xem PDF ở Bước 4 tờ khai thuế báo lỗi thiếu thông tin ở Bước 1, không tải được file.",
+     "nguyen_nhan": "Đơn vị chưa khai báo đủ thông tin cửa hàng hoặc địa điểm kinh doanh chính tại Bước 1 tờ khai và màn Thông tin kê khai thuế.",
+     "huong_xu_ly": "Mở lại Bước 1 tờ khai hoặc Hệ thống > Thông tin đơn vị điền đủ địa chỉ, cửa hàng kinh doanh chính, bấm Lưu rồi vào lại Bước 4 tải file XML.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/ke-khai-thue/to-khai"
+    },
+    {
+     "id": "ACC-HL-10",
+     "khach_noi": "Khách muốn bỏ bớt một cửa hàng khỏi tài khoản ngân hàng dùng chung ở Danh mục > Quỹ tiền nhưng hệ thống chặn không cho lưu.",
+     "nguyen_nhan": "Tài khoản ngân hàng chung đó đã phát sinh chứng từ thu chi hoặc chuyển quỹ của cửa hàng cần bỏ, nên hệ thống chặn để giữ khớp sổ quỹ.",
+     "huong_xu_ly": "Giữ nguyên cửa hàng đó trên tài khoản chung để không mất chứng từ cũ; vào Danh mục > Quỹ tiền bỏ gán phương thức thanh toán ở cửa hàng đó và gán sang quỹ mới.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/danh-muc/quy-tien"
+    },
+    {
+     "id": "ACC-HL-11",
+     "khach_noi": "Khách lập phiếu mua hàng hoặc phiếu kiểm kê bù cho ngày cũ nhưng bấm Lưu bị chặn, báo đã có phát sinh kiểm kê sau ngày đó.",
+     "nguyen_nhan": "Kho đó đã có phiếu kiểm kê hoàn thành vào ngày sau ngày chứng từ đang nhập, nên hệ thống chặn để không lệch tồn kho và phiếu điều chỉnh.",
+     "huong_xu_ly": "Kiểm tra số phiếu kiểm kê nêu trong câu báo; nếu cần chèn phiếu ngày trước đó thì xoá phiếu kiểm kê sau rồi nhập lại phiếu mua và kiểm kê đúng thứ tự ngày.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/kho/kiem-ke"
+    },
+    {
+     "id": "ACC-HL-12",
+     "khach_noi": "Khách gỡ cửa hàng FABi gán nhầm ở đơn vị cũ để gắn sang đơn vị kế toán mới nhưng không thấy doanh thu bán hàng cũ.",
+     "nguyen_nhan": "Khi gán cửa hàng sang đơn vị mới, nếu bỏ tích ô đồng bộ lại dữ liệu bán hàng FABi từ ngày bắt đầu làm việc thì doanh thu cũ chưa được kéo về.",
+     "huong_xu_ly": "Vào Danh mục > Cửa hàng mở cửa hàng đó gán lại công ty đích; khi hộp xác nhận hỏi đồng bộ dữ liệu FABi từ ngày bắt đầu làm việc thì giữ dấu tích và bấm Xác nhận.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/danh-muc/cua-hang"
     }
    ]
   },
@@ -288,22 +431,22 @@
    "ngay": [
     {
      "so": 1,
-     "chu_de": "Buổi chiều: Khởi tạo dữ liệu, cấu hình hệ thống và phân quyền tài khoản",
+     "chu_de": "Khởi tạo dữ liệu, cấu hình hệ thống và phân quyền tài khoản",
      "hoi_nhanh": [
       {
        "id": "IVT-HN-1-01",
        "hoi": "Khi khách đăng ký tài khoản IVT mới, lấy Mã công ty ở đâu với 2 loại POS?",
-       "dap_an": "Khách dùng POS FABi lấy tại mục Quản lý tài khoản > Mã doanh nghiệp trên trang fabi.ipos.vn. Khách dùng POS PC liên hệ tổng đài 1900 4766 nhánh 2 để được cấp mã."
+       "dap_an": "Khách dùng POS FABi lấy tại Quản lý tài khoản > Mã doanh nghiệp trên fabi.ipos.vn. Khách dùng POS PC (cài trên máy tính) gọi tổng đài 1900 4766 nhánh 2 để được cấp."
       },
       {
        "id": "IVT-HN-1-02",
        "hoi": "Từ bản V3.1, tài khoản không có quyền Duyệt khi lập phiếu nhập mua sẽ thấy nút nào?",
-       "dap_an": "Tài khoản không có quyền Duyệt chỉ thấy nút Lưu chờ duyệt, phiếu nằm ở tab Chờ duyệt và chưa làm thay đổi tồn kho hay công nợ."
+       "dap_an": "Tài khoản không có quyền Duyệt chỉ thấy nút Lưu chờ duyệt. Phiếu nằm ở tab Chờ duyệt, chưa làm thay đổi tồn kho hay công nợ."
       },
       {
        "id": "IVT-HN-1-03",
        "hoi": "Tại sao phải cấu hình Thiết lập > Hệ thống trước khi tạo danh mục và chứng từ?",
-       "dap_an": "Hệ thống dựa vào cấu hình mô hình để ẩn hoặc hiện các menu nghiệp vụ như Đặt hàng nội bộ, Sơ chế, Chế biến và Công nợ tương ứng."
+       "dap_an": "Hệ thống dựa vào cấu hình mô hình để ẩn hoặc hiện các menu nghiệp vụ tương ứng. Ví dụ: Đặt hàng nội bộ, Sơ chế, Chế biến và Công nợ."
       }
      ]
     },
@@ -314,11 +457,11 @@
       {
        "id": "IVT-HN-2-01",
        "hoi": "Vì sao các món ghi chú pha chế trên POS (như 30% đường, ít đá) cần phân vào loại Ghi chú?",
-       "dap_an": "Loại Ghi chú mặc định không theo dõi tồn kho và hệ thống không quét báo lỗi thiếu công thức chế biến ở tab Chưa đồng bộ khi bán POS."
+       "dap_an": "Loại Ghi chú mặc định không theo dõi tồn kho. Hệ thống cũng không báo lỗi thiếu công thức chế biến ở tab Chưa đồng bộ khi bán trên POS."
       },
       {
        "id": "IVT-HN-2-02",
-       "hoi": "Khi tồn tại cả quy đổi riêng cho hàng A (1 Thùng = 24 Lon) và quy đổi chung (1 Thùng = 20 Lon), phần mềm chọn hệ số nào?",
+       "hoi": "Hàng A có quy đổi riêng 1 Thùng = 24 Lon, đồng thời có quy đổi chung 1 Thùng = 20 Lon. Phần mềm chọn hệ số nào?",
        "dap_an": "Khi lập chứng từ cho mặt hàng A, hệ thống ưu tiên áp dụng quy đổi riêng của hàng A thay cho quy đổi chung."
       },
       {
@@ -334,60 +477,60 @@
      "hoi_nhanh": [
       {
        "id": "IVT-HN-3-01",
-       "hoi": "Vì sao khi bật cấu hình không có người duyệt yêu cầu mua hàng thì bắt buộc phải khai báo Hàng hoá cung ứng ở nhà cung cấp?",
-       "dap_an": "Hệ thống dựa vào danh sách hàng hoá cung ứng của nhà cung cấp để tự định tuyến và sinh đơn đặt mua hàng cho từng mặt hàng."
+       "hoi": "Cửa hàng không có người duyệt yêu cầu mua hàng. Vì sao phải khai báo Hàng hoá cung ứng ở nhà cung cấp?",
+       "dap_an": "Hệ thống dựa vào danh sách hàng hoá cung ứng của nhà cung cấp để tự định tuyến. Từ đó sinh đơn đặt mua hàng cho từng mặt hàng."
       },
       {
        "id": "IVT-HN-3-02",
        "hoi": "Từ bản V3, người dùng vào đâu để khai báo tồn kho tối thiểu và tối đa cho mặt hàng?",
-       "dap_an": "Vào Thiết lập > Định mức tồn kho, mục này đã tách khỏi Danh mục và Tồn đầu kỳ để chỉnh sửa mà không ảnh hưởng số tồn đầu."
+       "dap_an": "Vào Thiết lập > Định mức tồn kho. Mục này đã tách khỏi Danh mục và Tồn đầu kỳ, nên chỉnh sửa không ảnh hưởng số tồn đầu."
       },
       {
        "id": "IVT-HN-3-03",
        "hoi": "Khi nhập sai đơn giá trong Bảng giá đã lưu thì xử lý bằng cách nào?",
-       "dap_an": "Không sửa hay xoá bảng giá cũ để giữ lịch sử giá; cần tắt trạng thái Hoạt động của bảng giá sai rồi tạo bảng giá mới."
+       "dap_an": "Không sửa hay xoá bảng giá cũ để giữ lịch sử giá. Tắt trạng thái Hoạt động của bảng giá sai rồi tạo bảng giá mới."
       }
      ]
     },
     {
      "so": 4,
-     "chu_de": "Quy trình đặt hàng, nhập mua từ PO, nhập trực tiếp và kiểm tra chứng từ",
+     "chu_de": "Quy trình đặt hàng, nhập mua từ đơn đặt mua hàng (PO), nhập trực tiếp và kiểm tra chứng từ",
      "hoi_nhanh": [
       {
        "id": "IVT-HN-4-01",
        "hoi": "Điểm khác nhau giữa Yêu cầu mua hàng (RO) và Đặt mua hàng (PO) là gì?",
-       "dap_an": "RO ghi nhận nhu cầu nội bộ của các bộ phận và chưa phân biệt nhà cung cấp, còn PO là đơn đặt hàng gửi đích danh tới nhà cung cấp ngoài sau khi thu mua xử lý."
+       "dap_an": "RO ghi nhận nhu cầu nội bộ các bộ phận, chưa phân biệt nhà cung cấp. PO là đơn đặt hàng gửi đích danh nhà cung cấp ngoài sau khi thu mua xử lý."
       },
       {
        "id": "IVT-HN-4-02",
-       "hoi": "Khi nhà cung cấp giao thiếu một phần so với PO và sẽ giao bù lần sau, nhân viên nhận hàng chọn gì trên màn hình?",
-       "dap_an": "Sửa cột Nhận lần này theo số lượng thực nhận, chọn lý do chênh lệch và tích chọn phần thiếu sẽ được giao sau để giữ PO ở thẻ Chờ nhận."
+       "hoi": "Nhà cung cấp giao thiếu một phần so với PO và sẽ giao bù lần sau. Nhân viên nhận hàng chọn gì trên màn hình?",
+       "dap_an": "Sửa cột Nhận lần này theo số lượng thực nhận và chọn lý do chênh lệch. Tích chọn phần thiếu sẽ được giao sau để giữ PO ở tab Chờ nhận."
       },
       {
        "id": "IVT-HN-4-03",
        "hoi": "Ba trạng thái trong Kế toán > Kiểm tra chứng từ dùng để làm gì?",
-       "dap_an": "Chưa kiểm tra liệt kê phiếu mới chờ đối chiếu, Đã kiểm tra khoá phiếu khỏi sửa/xoá sau khi khớp hoá đơn/ảnh, còn Kiểm tra sau treo lại để người khác kiểm tra chéo."
+       "dap_an": "Chưa kiểm tra liệt kê phiếu mới chờ đối chiếu. Đã kiểm tra khoá phiếu khỏi sửa/xoá sau khi khớp hoá đơn/ảnh. Kiểm tra sau giữ lại để kiểm tra chéo."
       }
      ]
     },
     {
      "so": 5,
-     "chu_de": "Công thức chế biến, đồng bộ xuất bán POS và các nghiệp vụ xuất kho",
+     "chu_de": "Công thức chế biến, đồng bộ xuất bán từ máy bán hàng (POS) và các nghiệp vụ xuất kho",
      "hoi_nhanh": [
       {
        "id": "IVT-HN-5-01",
-       "hoi": "Đã tạo công thức chế biến cho món bán nhưng khi bán trên POS vẫn không thấy trừ tồn nguyên vật liệu, cần kiểm tra 2 điểm nào trước?",
-       "dap_an": "Kiểm tra tab Chưa đồng bộ xem ngày áp dụng công thức có muộn hơn giờ bán POS không, và kiểm tra danh mục hàng hoá xem món Thành phẩm đã tắt Theo dõi tồn kho chưa."
+       "hoi": "Đã tạo công thức chế biến cho món bán, nhưng khi bán trên POS vẫn không thấy trừ tồn nguyên vật liệu. Cần kiểm tra 2 điểm nào trước?",
+       "dap_an": "Kiểm tra tab Chưa đồng bộ xem ngày áp dụng công thức có muộn hơn giờ bán POS không. Kiểm tra Danh mục > Hàng hoá xem món Thành phẩm đã tắt Theo dõi tồn kho chưa."
       },
       {
        "id": "IVT-HN-5-02",
        "hoi": "Sau khi sửa lại định lượng trong công thức chế biến, làm sao đồng bộ lại hoá đơn cũ cho riêng món vừa sửa?",
-       "dap_an": "Vào Xuất bán POS > Đồng bộ lại, chọn khoảng thời gian, mở Chọn món bán chọn riêng món đó, tích Đồng bộ lại hoá đơn đã có rồi bấm Đồng bộ ngay."
+       "dap_an": "Vào Bán hàng > Xuất bán POS > Đồng bộ lại, chọn khoảng thời gian. Mở Chọn món bán, chọn riêng món đó. Tích Đồng bộ lại hoá đơn đã có rồi bấm Đồng bộ ngay."
       },
       {
        "id": "IVT-HN-5-03",
        "hoi": "Tính năng Cập nhật giá trên màn hình Công thức chế biến có dùng để hạch toán vào báo cáo giá thành không?",
-       "dap_an": "Không, nút Cập nhật giá chỉ để xem giá cost ước tính tham khảo lúc lập công thức; giá thành thực tế trên báo cáo lấy từ giá vốn bình quân sau khi chạy Tính giá vốn."
+       "dap_an": "Không. Nút Cập nhật giá chỉ xem giá vốn ước tính lúc lập công thức. Giá thành thực tế lấy từ giá vốn bình quân sau khi chạy Tính giá vốn."
       }
      ]
     },
@@ -397,18 +540,18 @@
      "hoi_nhanh": [
       {
        "id": "IVT-HN-6-01",
-       "hoi": "Khi phát hiện phiếu Kiểm kê bị nhập sai số liệu, cần huỷ và lập lại theo thứ tự nào để không lệch tồn hệ thống?",
-       "dap_an": "Phải bấm Huỷ phiếu kiểm kê sai trước để phiếu chuyển sang trạng thái Đã huỷ, sau đó mới tìm phiếu vừa huỷ bấm Sao chép lại và sửa số đúng."
+       "hoi": "Phát hiện phiếu Kiểm kê bị nhập sai số liệu. Cần huỷ và lập lại theo thứ tự nào để không lệch tồn hệ thống?",
+       "dap_an": "Bấm Huỷ phiếu kiểm kê sai trước, để phiếu chuyển sang trạng thái Đã huỷ. Sau đó mới tìm phiếu vừa huỷ, bấm Sao chép lại và sửa số đúng."
       },
       {
        "id": "IVT-HN-6-02",
        "hoi": "Hệ thống ghi nhận mốc giờ kiểm kê như thế nào khi chọn kiểm kê ngày hiện tại so với lùi ngày quá khứ?",
-       "dap_an": "Kiểm kê ngày hiện tại ghi nhận đúng theo giờ thực tế đang thao tác, còn kiểm kê lùi ngày quá khứ mặc định ghi nhận vào 23:59 của ngày quá khứ đó."
+       "dap_an": "Kiểm kê ngày hiện tại ghi nhận đúng giờ thực tế đang thao tác. Kiểm kê lùi ngày quá khứ mặc định ghi nhận vào 23:59 của ngày đó."
       },
       {
        "id": "IVT-HN-6-03",
        "hoi": "Sau khi lập phiếu Điều chỉnh giá trị tồn kho cho tháng trước, cần làm gì tiếp cho tháng hiện tại?",
-       "dap_an": "Phiếu điều chỉnh sẽ khoá dữ liệu từ kỳ điều chỉnh trở về trước; người dùng cần chạy lại Tính giá vốn cho tháng kế tiếp để áp lại đơn giá mới."
+       "dap_an": "Phiếu điều chỉnh sẽ khoá dữ liệu từ kỳ điều chỉnh trở về trước. Cần chạy lại Tính giá vốn cho tháng kế tiếp để áp đơn giá mới."
       }
      ]
     },
@@ -418,17 +561,17 @@
      "hoi_nhanh": [
       {
        "id": "IVT-HN-7-01",
-       "hoi": "Khi lập phiếu thanh toán vo cho nhà cung cấp có nhiều hoá đơn nợ, hệ thống trừ nợ theo thứ tự nào?",
-       "dap_an": "Hệ thống tự phân bổ số tiền thanh toán cho các hoá đơn phát sinh từ xa nhất đến gần nhất, ưu tiên trừ nợ cũ trước."
+       "hoi": "Khi lập phiếu thanh toán toàn bộ (vo) cho nhà cung cấp có nhiều hoá đơn nợ, hệ thống trừ nợ theo thứ tự nào?",
+       "dap_an": "Hệ thống tự phân bổ số tiền cho các hoá đơn từ xa nhất đến gần nhất. Nợ cũ được trừ trước."
       },
       {
        "id": "IVT-HN-7-02",
-       "hoi": "Khi khách bán hàng trên POS và đồng bộ hoá đơn nằm trong tháng đã khoá sổ kho, hệ thống xử lý thế nào?",
-       "dap_an": "Hoá đơn có thời gian trước thời điểm đã khoá sổ sẽ bị đẩy vào tab Chưa đồng bộ ở màn Xuất bán POS và không tự trừ tồn kho."
+       "hoi": "Khách bán hàng trên POS, hoá đơn đồng bộ nằm trong tháng đã khoá sổ kho. Hệ thống xử lý thế nào?",
+       "dap_an": "Hoá đơn có giờ bán trước mốc khoá sổ bị đẩy vào tab Chưa đồng bộ ở Xuất bán POS và không tự trừ tồn kho."
       },
       {
        "id": "IVT-HN-7-03",
-       "hoi": "Trong lịch tự chạy cuối tháng lúc 02:30 sáng, nếu bước Tính giá vốn bị lỗi thì bước Khoá sổ kho có chạy tiếp không?",
+       "hoi": "Lịch tự chạy cuối tháng lúc 02:30 sáng gặp lỗi ở bước Tính giá vốn. Bước Khoá sổ kho có chạy tiếp không?",
        "dap_an": "Không, hệ thống dừng lại ở bước lỗi và không khoá sổ theo giá vốn cũ."
       }
      ]
@@ -439,18 +582,18 @@
      "hoi_nhanh": [
       {
        "id": "IVT-HN-8-01",
-       "hoi": "Khi phiếu Xuất sơ chế hoặc Xuất chế biến đang ở trạng thái Chờ nhập mà phát hiện gõ sai số lượng thực xuất, bản V3.1 xử lý thế nào?",
-       "dap_an": "Không phải huỷ phiếu lập lại; mở thẳng phiếu đang Chờ nhập sửa số lượng thực tế, đơn vị tính, lô, ghi chú rồi bấm Lưu lại."
+       "hoi": "Phiếu Xuất sơ chế hoặc Xuất chế biến đang ở trạng thái Chờ nhập thì phát hiện gõ sai số lượng thực xuất. Bản V3.1 xử lý thế nào?",
+       "dap_an": "Không phải huỷ phiếu lập lại. Mở thẳng phiếu đang Chờ nhập, sửa số lượng thực tế, đơn vị tính, lô, ghi chú rồi bấm Lưu lại."
       },
       {
        "id": "IVT-HN-8-02",
        "hoi": "Báo cáo C03 - Hiệu quả chế biến so sánh hai chỉ số nào?",
-       "dap_an": "So sánh số lượng Bán thành phẩm kế hoạch theo công thức chế biến với số lượng thực tế nhập kho sau sản xuất để ra tỷ lệ hiệu suất."
+       "dap_an": "So sánh số lượng BTP kế hoạch theo công thức chế biến với số lượng thực tế nhập kho sau sản xuất. Kết quả là tỷ lệ hiệu suất."
       },
       {
        "id": "IVT-HN-8-03",
        "hoi": "Làm sao phân biệt nhanh khi nào dùng Sơ chế và khi nào dùng Chế biến?",
-       "dap_an": "Sơ chế dùng khi tách 1 nguyên liệu chính thành nhiều nguyên liệu nhỏ hơn, còn chế biến dùng khi gộp nhiều nguyên liệu thành 1 Bán thành phẩm."
+       "dap_an": "Sơ chế dùng khi tách 1 nguyên liệu chính thành nhiều nguyên liệu nhỏ hơn. Chế biến dùng khi gộp nhiều nguyên liệu thành 1 bán thành phẩm."
       }
      ]
     },
@@ -460,18 +603,18 @@
      "hoi_nhanh": [
       {
        "id": "IVT-HN-9-01",
-       "hoi": "Nếu quên không khai báo Hình thức đáp ứng Điều chuyển nội bộ trong Danh mục Nhà cung cấp cho kho tổng thì khi xuất theo Đặt hàng nội bộ phần mềm mặc định hình thức gì?",
-       "dap_an": "Hệ thống tự mặc định hình thức chuyển hàng từ kho cung ứng xuống kho nhận là Bán nội bộ và ghi nhận công nợ nội bộ."
+       "hoi": "Quên khai báo Hình thức đáp ứng Điều chuyển nội bộ ở Danh mục > Nhà cung cấp. Khi xuất theo Đặt hàng nội bộ, phần mềm mặc định gì?",
+       "dap_an": "Hệ thống tự mặc định hình thức Bán nội bộ khi chuyển hàng từ kho cung ứng xuống kho nhận. Phiếu ghi nhận công nợ nội bộ."
       },
       {
        "id": "IVT-HN-9-02",
-       "hoi": "Khi bên nhập điều chuyển bấm Yêu cầu hiệu chỉnh vì phát hiện sai hàng hoặc sai số lượng, hai phiếu chuyển sang trạng thái gì và kho nào sửa?",
-       "dap_an": "Cả hai phiếu chuyển sang trạng thái Chờ hiệu chỉnh; bên Kho xuất phải tìm đơn đó bấm Sửa thông tin xuất rồi lưu lại trước khi bên nhận bấm Nhập kho."
+       "hoi": "Bên nhập điều chuyển bấm Yêu cầu hiệu chỉnh vì sai hàng hoặc sai số lượng. Hai phiếu chuyển sang trạng thái gì và kho nào sửa?",
+       "dap_an": "Cả hai phiếu chuyển sang trạng thái Chờ hiệu chỉnh. Kho xuất tìm đơn đó, bấm Sửa thông tin xuất rồi lưu lại. Sau đó bên nhận mới bấm Nhập kho."
       },
       {
        "id": "IVT-HN-9-03",
-       "hoi": "Điều kiện bắt buộc để Kho tổng hoặc Kho bếp trung tâm tự động đồng bộ qua Danh mục Nhà cung cấp (nội bộ) là gì?",
-       "dap_an": "Khi tạo kho tổng/BTT trong Danh mục > Kho hàng bắt buộc phải điền trường Số điện thoại."
+       "hoi": "Kho tổng hoặc Kho bếp trung tâm cần điều kiện gì để tự đồng bộ sang Danh mục > Nhà cung cấp (nội bộ)?",
+       "dap_an": "Khi tạo kho tổng hoặc kho bếp trung tâm trong Danh mục > Kho hàng, bắt buộc điền trường Số điện thoại."
       }
      ]
     }
@@ -479,7 +622,7 @@
    "thi_viet": [
     {
      "id": "IVT-TV-01",
-     "hoi": "Từ phiên bản IVT V3.1, kho mới kích hoạt mặc định dùng gói nào và thời gian dùng thử gói Pro 30 ngày tính từ lúc nào?",
+     "hoi": "Từ bản IVT V3.1, kho mới mặc định dùng gói nào và thời hạn dùng thử gói Pro 30 ngày tính từ lúc nào?",
      "dap_an": "Kho mới mặc định dùng gói Standard không giới hạn thời gian; thời hạn 30 ngày dùng thử gói Pro chỉ bắt đầu tính từ lúc người dùng bấm nút Dùng thử Pro 30 ngày.",
      "link": "https://iposvni.gitbook.io/inventory/phien-ban/phien-ban/v3.1.x"
     },
@@ -491,8 +634,8 @@
     },
     {
      "id": "IVT-TV-03",
-     "hoi": "Vì sao khi tạo mới nguyên vật liệu dùng để pha chế hoặc nấu ăn nên đặt Đơn vị tính chính là đơn vị nhỏ nhất (như Gram, Ml)?",
-     "dap_an": "Vì công thức chế biến trừ kho theo đơn vị nhỏ và đơn vị tính chính đã phát sinh chứng từ sẽ không sửa được, dùng đơn vị nhỏ nhất giúp quy đổi từ Thùng/Hộp xuống chính xác.",
+     "hoi": "Vì sao nguyên vật liệu pha chế, nấu ăn nên đặt Đơn vị tính chính là đơn vị nhỏ nhất (như Gram, Ml)?",
+     "dap_an": "Công thức chế biến trừ kho theo đơn vị nhỏ và đơn vị tính chính đã phát sinh chứng từ sẽ không sửa được; dùng đơn vị nhỏ nhất giúp quy đổi từ Thùng/Hộp chính xác.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/khoi-tao-danh-muc/2.-danh-muc-hang-hoa"
     },
     {
@@ -503,32 +646,32 @@
     },
     {
      "id": "IVT-TV-05",
-     "hoi": "Khi phát hiện sai sót trên quy đổi đơn vị tính hoặc bảng giá đã lưu, người dùng xử lý bằng cách nào?",
-     "dap_an": "Hệ thống không cho sửa hoặc xoá để giữ lịch sử; người dùng phải tắt trạng thái Hoạt động của dòng sai rồi tạo mới quy đổi hoặc bảng giá đúng.",
+     "hoi": "Khi nhập sai Quy đổi đơn vị tính hoặc Bảng giá đã lưu thì xử lý thế nào?",
+     "dap_an": "Hệ thống không cho sửa hoặc xoá để giữ lịch sử; tắt trạng thái Hoạt động của dòng sai rồi tạo mới quy đổi hoặc bảng giá đúng.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/danh-muc"
     },
     {
      "id": "IVT-TV-06",
-     "hoi": "Nếu vừa chọn món tạo công thức chế biến cho Thành phẩm trên IVT mà món ăn đã được tạo trước trên IVT rồi mới tạo trên POS, cần đảm bảo điều kiện gì để đồng bộ đúng?",
+     "hoi": "Món Thành phẩm đã tạo trên IVT trước rồi mới tạo trên POS thì cần điều kiện gì để đồng bộ công thức đúng?",
      "dap_an": "Món ăn trên POS và trên IVT phải đặt giống hệt nhau về mã hàng, tên hàng và đơn vị tính.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/khoi-tao-danh-muc/2.-danh-muc-hang-hoa"
     },
     {
      "id": "IVT-TV-07",
      "hoi": "Bật nút Lưu chờ duyệt ở V3.1 áp dụng cho những loại phiếu nào và ai có quyền Lưu & duyệt?",
-     "dap_an": "Áp dụng cho 7 loại phiếu: nhập mua, xuất trả, xuất bán, nhập trả, xuất huỷ, nhập khác, xuất khác. Chỉ tài khoản thuộc chức vụ có quyền DUYỆT mới thấy nút Lưu & duyệt.",
+     "dap_an": "Áp dụng cho 7 loại phiếu: nhập mua, xuất trả, xuất bán, nhập trả, xuất huỷ, nhập khác, xuất khác. Chỉ chức vụ có quyền DUYỆT mới thấy nút Lưu & duyệt.",
      "link": "https://iposvni.gitbook.io/inventory/phien-ban/phien-ban/v3.1.x"
     },
     {
      "id": "IVT-TV-08",
      "hoi": "Giải thích trường hợp áp dụng cấu hình Định lượng nhiều cấp (Trừ kho nhiều cấp) và nêu 3 bước cài đặt.",
-     "dap_an": "Áp dụng khi có bán thành phẩm chế biến nhưng không lập phiếu Xuất/Nhập chế biến để theo dõi tồn BTP. Ba bước: liên hệ kỹ thuật 1900 4766 nhánh 3 bật Định lượng nhiều cấp; khai báo công thức chế biến cho cả BTP và món bán; tắt Theo dõi tồn kho ở mã BTP.",
+     "dap_an": "Áp dụng khi có bán thành phẩm chế biến nhưng không lập phiếu Xuất/Nhập chế biến để theo dõi tồn BTP. Ba bước: gọi kỹ thuật 1900 4766 nhánh 3 bật Định lượng nhiều cấp; tạo công thức cho cả BTP và món bán; tắt Theo dõi tồn kho ở mã BTP.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/khoi-tao-and-cai-dat/cai-dat-he-thong/tru-kho-nhieu-cap"
     },
     {
      "id": "IVT-TV-09",
      "hoi": "Tính năng Định mức biến thiên giải quyết bài toán gì khi bán hàng tại POS?",
-     "dap_an": "Tự động tăng hoặc giảm định lượng nguyên vật liệu trong công thức món chính khi khách gọi kèm món phụ hoặc ghi chú (ví dụ Size L, thêm hoặc bớt nguyên liệu).",
+     "dap_an": "Tự tăng hoặc giảm định lượng nguyên vật liệu trong công thức món chính khi khách gọi kèm món phụ hoặc ghi chú (Size L, thêm bớt nguyên liệu).",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/khoi-tao-and-cai-dat/cai-dat-he-thong/dinh-muc-bien-thien"
     },
     {
@@ -540,19 +683,19 @@
     {
      "id": "IVT-TV-11",
      "hoi": "Viết công thức tính Đơn giá vốn bình quân cuối kỳ trên IVT Pro và tỷ lệ hao hụt trên báo cáo A08.",
-     "dap_an": "Đơn giá vốn = (Giá trị tồn đầu + Giá trị nhập trong kỳ) / (Số lượng tồn đầu + Số lượng nhập trong kỳ). Tỷ lệ hao hụt A08 = (Giá trị hao hụt từ xuất điều chỉnh kiểm kê thiếu và xuất huỷ / Tổng giá trị xuất kho) x 100%.",
+     "dap_an": "Đơn giá vốn = (Giá trị tồn đầu + Giá trị nhập trong kỳ) / (Số lượng tồn đầu + Số lượng nhập trong kỳ). Tỷ lệ hao hụt A08 = (Giá trị xuất điều chỉnh kiểm kê thiếu và xuất huỷ / Tổng giá trị xuất kho) x 100%.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/nghiep-vu-cuoi-ky/tinh-gia-von"
     },
     {
      "id": "IVT-TV-12",
      "hoi": "Nêu mục đích và điều kiện thời gian khi lập phiếu Điều chỉnh giá trị tồn kho.",
-     "dap_an": "Dùng để áp lại đơn giá chuẩn khi giá vốn bị sai luỹ kế từ các tháng trước mà không thể huỷ sửa phiếu cũ. Chỉ chọn được kỳ quá khứ (từ tháng trước trở về trước), sau khi lưu sẽ khoá dữ liệu từ kỳ đó trở về trước và phải chạy lại Tính giá vốn cho tháng kế tiếp.",
+     "dap_an": "Dùng để áp lại đơn giá chuẩn khi giá vốn bị sai luỹ kế từ các tháng trước mà không huỷ sửa phiếu cũ được. Chỉ chọn kỳ quá khứ (từ tháng trước trở về trước); lưu xong sẽ khoá dữ liệu đến kỳ đó và phải chạy lại Tính giá vốn cho tháng kế tiếp.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/nghiep-vu-cuoi-ky/dieu-chinh-gia-tri-ton-kho"
     },
     {
      "id": "IVT-TV-13",
-     "hoi": "Phân biệt thanh toán theo từng hoá đơn và thanh toán vo trong Quản lý công nợ nhà cung cấp.",
-     "dap_an": "Thanh toán theo hoá đơn cho phép gõ số tiền trả đích danh từng phiếu nhập mua, còn thanh toán vo nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ cũ nhất trước.",
+     "hoi": "Phân biệt thanh toán theo từng hoá đơn và thanh toán toàn bộ (vo) trong Quản lý công nợ nhà cung cấp.",
+     "dap_an": "Thanh toán theo hoá đơn cho phép gõ số tiền trả đích danh từng phiếu nhập mua; thanh toán toàn bộ (vo) nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ cũ nhất trước.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/nghiep-vu-phat-sinh/quan-ly-cong-no"
     },
     {
@@ -563,66 +706,66 @@
     },
     {
      "id": "IVT-TV-15",
-     "hoi": "Trong quy trình điều chuyển hàng hoá, nếu bên nhận sửa thực nhận ít hơn bên xuất và đã nhập kho, cần làm thêm bước gì và thứ tự huỷ khi có sai sót ra sao?",
-     "dap_an": "Kho xuất phải vào Đơn hàng chờ thu hồi bấm Thu hồi để tạo phiếu Nhập thu hồi cho phần chênh lệch. Nếu cần huỷ cả luồng điều chuyển phải huỷ theo thứ tự: Nhập điều chuyển -> Nhập thu hồi (nếu có) -> Xuất điều chuyển.",
+     "hoi": "Bên nhận điều chuyển sửa thực nhận ít hơn bên xuất và đã nhập kho. Kho xuất cần làm thêm bước gì và huỷ cả luồng theo thứ tự nào?",
+     "dap_an": "Kho xuất vào Đơn hàng chờ thu hồi bấm Thu hồi tạo phiếu Nhập thu hồi cho phần thiếu. Khi huỷ cả luồng phải theo thứ tự: Nhập điều chuyển -> Nhập thu hồi (nếu có) -> Xuất điều chuyển.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/nghiep-vu-phat-sinh/quy-trinh-dieu-chuyen-hang-hoa"
     }
    ],
    "hotline": [
     {
      "id": "IVT-HL-01",
-     "khach_noi": "Nhà hàng bán hàng trên máy POS bình thường nhưng kho không tự trừ nguyên vật liệu, kiểm tra thấy hoá đơn nằm bên tab Chưa đồng bộ.",
-     "nguyen_nhan": "Món ăn chưa có công thức chế biến, ngày áp dụng công thức muộn hơn thời gian hoá đơn POS, mã món từ POS chưa được đồng bộ vào Danh mục hàng hoá, hoặc cửa hàng hết hạn bản quyền.",
-     "huong_xu_ly": "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ xem cột lý do lỗi (có thể bấm Tiện ích > Xuất danh sách hàng hoá). Bổ sung đồng bộ món từ POS, tạo hoặc chỉnh lại Ngày áp dụng công thức chế biến (hoặc phân món ghi chú vào loại Ghi chú), rồi bấm Đồng bộ lại.",
+     "khach_noi": "Nhà hàng bán hàng trên máy bán hàng (POS) bình thường nhưng kho không tự trừ nguyên vật liệu. Kiểm tra thấy hoá đơn nằm bên tab Chưa đồng bộ.",
+     "nguyen_nhan": "Có 4 nguyên nhân: món ăn chưa có công thức chế biến; ngày áp dụng công thức muộn hơn giờ hoá đơn POS; mã món từ POS chưa đồng bộ vào Danh mục > Hàng hoá; cửa hàng hết hạn bản quyền.",
+     "huong_xu_ly": "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ xem cột lý do lỗi (bấm Tiện ích > Xuất danh sách hàng hoá để tải). Bổ sung đồng bộ món từ POS, tạo hoặc sửa Ngày áp dụng công thức (hoặc đưa vào loại Ghi chú), rồi bấm Đồng bộ lại.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/nghiep-vu-kho-hang/xuat-kho"
     },
     {
      "id": "IVT-HL-02",
-     "khach_noi": "Hoá đơn bán hàng đã sang tab Đã đồng bộ ở Xuất bán POS nhưng tồn kho nguyên vật liệu cấu thành vẫn không bị trừ.",
-     "nguyen_nhan": "Mã Thành phẩm trong Danh mục hàng hoá đang bật Theo dõi tồn kho, nên hệ thống trừ thẳng vào tồn Thành phẩm thay vì phân rã trừ nguyên vật liệu theo công thức.",
-     "huong_xu_ly": "Vào Danh mục > Hàng hoá tìm món Thành phẩm đó, tắt nút Theo dõi tồn kho và lưu lại. Sau đó vào Bán hàng > Xuất bán POS bấm Đồng bộ lại, chọn khoảng thời gian và tích Đồng bộ lại hoá đơn đã có.",
+     "khach_noi": "Hoá đơn bán hàng đã sang tab Đã đồng bộ ở Xuất bán POS. Nhưng tồn kho nguyên vật liệu cấu thành vẫn không bị trừ.",
+     "nguyen_nhan": "Mã Thành phẩm trong Danh mục hàng hoá đang bật Theo dõi tồn kho. Vì vậy hệ thống trừ thẳng vào tồn Thành phẩm, không phân rã trừ nguyên vật liệu theo công thức.",
+     "huong_xu_ly": "Vào Danh mục > Hàng hoá, tìm món Thành phẩm đó, tắt Theo dõi tồn kho và lưu lại. Sau đó vào Bán hàng > Xuất bán POS bấm Đồng bộ lại, chọn khoảng thời gian và tích Đồng bộ lại hoá đơn đã có.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/nghiep-vu-kho-hang/xuat-kho"
     },
     {
      "id": "IVT-HL-03",
      "khach_noi": "Xem báo cáo thấy giá vốn của một nguyên vật liệu bị âm hoặc nhảy lên cao bất thường.",
-     "nguyen_nhan": "Có chứng từ nhập hoặc xuất kho nhập sai đơn vị tính (ví dụ nhầm giữa Thùng và Gram) hoặc gõ nhầm đơn giá, hoặc chưa chạy lại Tính giá vốn sau khi bổ sung phiếu.",
-     "huong_xu_ly": "Mở Báo cáo > A06 - Xuất nhập tồn, bấm trực tiếp vào mã hàng để xem Thẻ kho và rà từng phiếu nhập xuất. Sửa hoặc huỷ lập lại phiếu bị sai đơn vị tính/đơn giá, sau đó vào Kế toán > Tính giá vốn bấm Chạy tính giá lại.",
+     "nguyen_nhan": "Có chứng từ nhập hoặc xuất kho sai đơn vị tính (ví dụ nhầm Thùng và Gram), gõ nhầm đơn giá, hoặc chưa chạy lại Tính giá vốn sau khi bổ sung phiếu.",
+     "huong_xu_ly": "Mở Báo cáo > A06 - Xuất nhập tồn, bấm vào mã hàng xem Thẻ kho và rà từng phiếu. Sửa hoặc huỷ lập lại phiếu sai đơn vị tính/đơn giá, rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/nghiep-vu-kho-hang/gia-von"
     },
     {
      "id": "IVT-HL-04",
-     "khach_noi": "Bấm đồng bộ lại hoá đơn POS hoặc sửa phiếu tháng trước không được, hệ thống báo thời gian hoá đơn trước thời điểm đã khoá sổ.",
-     "nguyen_nhan": "Kỳ dữ liệu chứa hoá đơn đó đã bị khoá sổ (do lịch tự chạy cuối tháng hoặc do đã lập phiếu Điều chỉnh giá trị tồn kho ở kỳ quá khứ).",
-     "huong_xu_ly": "Vào Bán hàng > Xuất bán POS > Đặt lịch kiểm tra Lịch sử chạy xem kỳ đã khoá sổ, hoặc kiểm tra danh sách Kiểm kê > Điều chỉnh giá trị tồn kho. Trao đổi lại với kế toán về mốc khoá sổ trước khi xử lý mở khoá hoặc ghi nhận điều chỉnh vào kỳ mở hiện tại.",
+     "khach_noi": "Bấm đồng bộ lại hoá đơn POS hoặc sửa phiếu tháng trước không được. Hệ thống báo thời gian hoá đơn trước thời điểm đã khoá sổ.",
+     "nguyen_nhan": "Kỳ dữ liệu chứa hoá đơn đó đã bị khoá sổ. Lý do là lịch tự chạy cuối tháng, hoặc đã lập phiếu Điều chỉnh giá trị tồn kho ở kỳ quá khứ.",
+     "huong_xu_ly": "Vào Bán hàng > Xuất bán POS > Đặt lịch xem Lịch sử chạy, hoặc kiểm tra Kiểm kê > Điều chỉnh giá trị tồn kho xem mốc khoá sổ. Trao đổi với kế toán trước khi mở khoá hoặc điều chỉnh vào kỳ đang mở.",
      "link": "https://iposvni.gitbook.io/inventory/ipos-ivt-pro/trang-chu/huong-dan-su-dung/nghiep-vu-phat-sinh/quy-trinh-xuat-kho"
     },
     {
      "id": "IVT-HL-05",
      "khach_noi": "Mới lập phiếu Kiểm kê nhưng cột tồn hệ thống trên phiếu bị lệch so với số tồn trên báo cáo A06.",
-     "nguyen_nhan": "Khách từng thao tác sai thứ tự khi huỷ phiếu kiểm kê cũ: bấm Sao chép ra phiếu kiểm kê mới trước rồi mới quay lại Huỷ phiếu cũ.",
-     "huong_xu_ly": "Huỷ phiếu kiểm kê mới đang bị lệch để về trạng thái Đã huỷ. Đảm bảo phiếu kiểm kê sai trước đó đã ở trạng thái Đã huỷ hoàn toàn, sau đó mới tìm phiếu đã huỷ bấm Sao chép để lập lại phiếu kiểm kê chuẩn.",
+     "nguyen_nhan": "Khách từng huỷ phiếu kiểm kê cũ sai thứ tự. Họ bấm Sao chép ra phiếu kiểm kê mới trước, rồi mới quay lại Huỷ phiếu cũ.",
+     "huong_xu_ly": "Huỷ phiếu kiểm kê mới đang lệch về trạng thái Đã huỷ. Đảm bảo phiếu kiểm kê sai trước đó đã Đã huỷ hẳn, rồi tìm phiếu đã huỷ bấm Sao chép để lập lại phiếu đúng.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/nghiep-vu-kho-hang/kiem-ke"
     },
     {
      "id": "IVT-HL-06",
-     "khach_noi": "Cửa hàng tạo phiếu Yêu cầu mua hàng bấm Lưu bị báo lỗi Không tìm thấy đơn vị nào cung cấp mặt hàng cho kho Cửa hàng.",
-     "nguyen_nhan": "Chưa bật cấu hình Có người phụ trách duyệt yêu cầu mua hàng khi tạo đơn. Nguyên nhân khác là mặt hàng chưa khai báo ở Đặt hàng > Cung ứng hàng hoá và Hàng hoá cung ứng của nhà cung cấp.",
-     "huong_xu_ly": "Kiểm tra mô hình khách: nếu có bộ phận thu mua duyệt đơn thì vào Thiết lập > Hệ thống bật Có người phụ trách duyệt yêu cầu mua hàng; nếu không có người duyệt thì tắt ô đó và khai báo đầy đủ tại Đặt hàng > Cung ứng hàng hoá và Danh mục > Nhà cung cấp.",
+     "khach_noi": "Cửa hàng tạo phiếu Yêu cầu mua hàng, bấm Lưu thì bị báo lỗi. Lỗi là Không tìm thấy đơn vị nào cung cấp mặt hàng cho kho Cửa hàng.",
+     "nguyen_nhan": "Chưa bật Có người phụ trách duyệt yêu cầu mua hàng khi tạo đơn, hoặc mặt hàng chưa khai báo ở Đặt hàng > Cung ứng hàng hoá và Hàng hoá cung ứng của nhà cung cấp.",
+     "huong_xu_ly": "Kiểm tra mô hình: nếu có thu mua duyệt đơn, vào Thiết lập > Hệ thống bật Có người phụ trách duyệt yêu cầu mua hàng; nếu không, tắt ô đó và khai báo đủ ở Đặt hàng > Cung ứng hàng hoá và Danh mục > Nhà cung cấp.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/nghiep-vu-kho-hang/dat-hang"
     },
     {
      "id": "IVT-HL-07",
-     "khach_noi": "Vào Danh mục Kho hàng không thấy nút hoặc không tạo mới được Kho tổng hoặc Kho bếp trung tâm.",
-     "nguyen_nhan": "Trong Thiết lập > Hệ thống chưa bật cấu hình Có kho tổng hoặc Có kho bếp trung tâm (hoặc kho đang ở gói chưa mở tính năng).",
-     "huong_xu_ly": "Vào Thiết lập > Hệ thống > tab Cơ bản > khối Kho hàng, tích chọn Có kho tổng hoặc Có kho bếp trung tâm rồi lưu lại; quay lại Danh mục > Kho hàng tạo kho tổng và nhớ điền đủ Số điện thoại.",
+     "khach_noi": "Vào Danh mục > Kho hàng không thấy nút hoặc không tạo mới được Kho tổng hoặc Kho bếp trung tâm.",
+     "nguyen_nhan": "Trong Thiết lập > Hệ thống chưa bật cấu hình Có kho tổng hoặc Có kho bếp trung tâm. Hoặc kho đang ở gói chưa mở tính năng này.",
+     "huong_xu_ly": "Vào Thiết lập > Hệ thống > tab Cơ bản > khối Kho hàng, tích chọn Có kho tổng hoặc Có kho bếp trung tâm rồi lưu lại. Quay lại Danh mục > Kho hàng tạo kho tổng và điền đủ Số điện thoại.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/cai-dat-tai-khoan"
     },
     {
      "id": "IVT-HL-08",
-     "khach_noi": "Khai nhầm hệ số Quy đổi đơn vị tính hoặc đơn giá trong Bảng giá nhưng vào chi tiết không thấy chỗ Sửa hay Xoá.",
-     "nguyen_nhan": "Phần mềm khoá Sửa và Xoá đối với Quy đổi đơn vị tính và Bảng giá đã lưu nhằm giữ nguyên vết lịch sử cho các chứng từ cũ đã phát sinh.",
-     "huong_xu_ly": "Mở dòng quy đổi hoặc bảng giá bị sai, tắt trạng thái Hoạt động để vô hiệu hoá, sau đó bấm Thêm mới tạo lại dòng đúng (hệ thống luôn lấy bản đang Hoạt động mới nhất).",
+     "khach_noi": "Khai nhầm hệ số Quy đổi đơn vị tính hoặc đơn giá trong Bảng giá. Vào chi tiết không thấy chỗ Sửa hay Xoá.",
+     "nguyen_nhan": "Phần mềm khoá Sửa và Xoá với Quy đổi đơn vị tính và Bảng giá đã lưu để giữ nguyên lịch sử cho các chứng từ cũ đã phát sinh.",
+     "huong_xu_ly": "Mở dòng quy đổi hoặc bảng giá bị sai, tắt trạng thái Hoạt động để vô hiệu hoá. Bấm Thêm mới tạo lại dòng đúng; hệ thống luôn lấy bản đang Hoạt động mới nhất.",
      "link": "https://iposvni.gitbook.io/inventory/thong-tin-khac/cau-hoi-thuong-gap/danh-muc"
     }
    ]
@@ -636,7 +779,7 @@
       {
        "id": "PMKT-HN-17-01",
        "hoi": "Tài khoản công nợ 1311 vừa có khách còn nợ, vừa có khách trả trước thì nhập số dư đầu kỳ thế nào?",
-       "dap_an": "Thêm 2 dòng số dư riêng trên màn hình Số dư tài khoản (1 dòng tổng dư Nợ, 1 dòng tổng dư Có), bấm Lưu rồi bấm vào cột Chi tiết để nhập chi tiết cho từng đối tượng."
+       "dap_an": "Thêm 2 dòng trên màn hình Số dư tài khoản (1 dòng tổng dư Nợ, 1 dòng tổng dư Có) rồi bấm Lưu. Sau đó bấm vào cột Chi tiết để nhập chi tiết cho từng đối tượng."
       },
       {
        "id": "PMKT-HN-17-02",
@@ -651,32 +794,32 @@
       {
        "id": "PMKT-HN-17-04",
        "hoi": "Vì sao đã lập phiếu nhập mua có hoá đơn nhưng mở báo cáo 6.1 lại không thấy hoá đơn đó?",
-       "dap_an": "Do trên phiếu nhập chưa kê khai đủ thông tin hoá đơn GTGT gồm số hoá đơn, ngày hoá đơn, số serie, ký hiệu mẫu hoá đơn và mục thuế."
+       "dap_an": "Phiếu nhập chưa kê khai đủ thông tin hoá đơn GTGT: số hoá đơn, ngày hoá đơn, số serie, ký hiệu mẫu và mục thuế."
       },
       {
        "id": "PMKT-HN-17-05",
-       "hoi": "Mua đồ ăn nhân viên không đưa vào kho thì lập chứng từ ở màn hình nào, có hạch toán tài khoản kho không?",
-       "dap_an": "Vào Phân hệ nghiệp vụ → Mua hàng → Hoá đơn. Bạn phải tự đổi Tài khoản mua, Mục chi phí và Công việc; màn hình này không hạch toán về tài khoản kho."
+       "hoi": "Mua đồ ăn nhân viên không qua kho lập chứng từ ở màn hình nào và có hạch toán tài khoản kho không?",
+       "dap_an": "Vào Phân hệ nghiệp vụ > Mua hàng > Hoá đơn. Tự đổi Tài khoản mua, Mục chi phí và Công việc; màn hình này không hạch toán tài khoản kho."
       },
       {
        "id": "PMKT-HN-17-06",
-       "hoi": "Khi sơ chế nguyên liệu thô thu được từ 2 loại bán thành phẩm trở lên, có dùng màn hình Nhập mua sơ chế được không?",
+       "hoi": "Sơ chế nguyên liệu thô ra 2 loại bán thành phẩm trở lên thì có dùng màn hình Nhập mua sơ chế không?",
        "dap_an": "Không. Màn hình Nhập mua sơ chế chỉ áp dụng khi sau sơ chế thu được đúng 1 loại bán thành phẩm."
       },
       {
        "id": "PMKT-HN-17-07",
-       "hoi": "Khi thay đổi định lượng món ăn để áp dụng từ một ngày mới, bạn có được sửa trực tiếp trên dòng định lượng cũ không?",
+       "hoi": "Khi đổi định lượng món ăn để áp dụng từ một ngày mới, bạn có được sửa thẳng trên dòng định lượng cũ không?",
        "dap_an": "Không. Phải giữ nguyên định lượng cũ để không ảnh hưởng chứng từ đã tạo và thêm mới hoàn toàn với Ngày hiệu lực mới."
       },
       {
        "id": "PMKT-HN-17-08",
-       "hoi": "Nếu bổ sung thêm dòng định lượng với ngày hiệu lực cũ sau khi đã chạy xuất kho định lượng, bước bắt buộc tiếp theo là gì?",
-       "dap_an": "Phải chạy lại Tiện ích → Tạo xuất kho định lượng cho các món đã sửa."
+       "hoi": "Đã chạy xuất kho định lượng rồi mới thêm dòng định lượng có ngày hiệu lực cũ. Bước bắt buộc tiếp theo là gì?",
+       "dap_an": "Phải chạy lại Tiện ích > Tạo xuất kho định lượng cho các món đã sửa."
       },
       {
        "id": "PMKT-HN-17-09",
-       "hoi": "Để phần mềm tự động sinh Phiếu thu, Giấy báo có và Công nợ khi nhận dữ liệu từ POS, bạn phải chuẩn bị và tích thêm gì?",
-       "dap_an": "Khai báo đủ phương thức thanh toán trong Danh mục phương thức thanh toán khớp mã POS (gồm tài khoản thanh toán và chứng từ mặc định), rồi tích thêm ô Thu/Cnợ khi Nhận dữ liệu."
+       "hoi": "Để phần mềm tự sinh Phiếu thu, Giấy báo có và Công nợ khi nhận dữ liệu POS, bạn cần chuẩn bị và tích gì?",
+       "dap_an": "Khai báo đủ phương thức trong Danh mục > Danh mục phương thức thanh toán khớp mã POS (tài khoản thanh toán, chứng từ mặc định). Khi Nhận dữ liệu, tích thêm ô Thu/Cnợ (Thu/Công nợ)."
       }
      ]
     },
@@ -691,33 +834,33 @@
       },
       {
        "id": "PMKT-HN-18-02",
-       "hoi": "Nếu nhà hàng có bán thành phẩm nhiều cấp (cấp 1 làm nguyên liệu cho cấp 2), bạn chạy Bước 2 và Bước 3 tính giá thành theo thứ tự nào?",
-       "dap_an": "Tính giá vốn nguyên liệu ở Bước 1 trước. Sau đó lặp lại Bước 2 và Bước 3 lần lượt từ bán thành phẩm cấp 1, sang cấp 2, đến cấp cuối rồi mới tới thành phẩm bán."
+       "hoi": "Nhà hàng có bán thành phẩm nhiều cấp, cấp 1 làm nguyên liệu cho cấp 2. Bạn chạy Bước 2 và Bước 3 tính giá thành theo thứ tự nào?",
+       "dap_an": "Tính giá vốn nguyên liệu ở Bước 1 trước, rồi lặp lại Bước 2 và Bước 3 từ BTP cấp 1, cấp 2 đến cấp cuối trước khi tính thành phẩm bán."
       },
       {
        "id": "PMKT-HN-18-03",
-       "hoi": "Sau khi bấm Phân bổ tất cả ở màn Tập hợp và phân bổ chi phí, cần kiểm tra hai điểm nào trên màn Xem kết quả?",
-       "dap_an": "Tổng số tiền sau phân bổ phải bằng tổng số tiền trước phân bổ, và mọi chi phí phát sinh đều đã gắn được mã sản phẩm tương ứng."
+       "hoi": "Bạn đã bấm Phân bổ tất cả ở màn hình Tập hợp và phân bổ chi phí. Cần kiểm tra hai điểm nào trên màn hình Xem kết quả?",
+       "dap_an": "Tổng số tiền sau phân bổ phải bằng tổng số tiền trước phân bổ. Mọi chi phí phát sinh đều đã gắn được mã sản phẩm tương ứng."
       },
       {
        "id": "PMKT-HN-18-04",
        "hoi": "Bán nội bộ và Xuất điều chuyển nội bộ giữa các đơn vị khác nhau ở điểm nào?",
-       "dap_an": "Bán nội bộ có tính doanh thu cho đơn vị xuất, còn Xuất điều chuyển nội bộ không tính doanh thu cho đơn vị xuất. Cả hai cách đều tự sinh phiếu nhập ở đơn vị nhận."
+       "dap_an": "Bán nội bộ có tính doanh thu cho đơn vị xuất; Xuất điều chuyển nội bộ thì không. Cả hai đều tự sinh phiếu nhập ở đơn vị nhận."
       },
       {
        "id": "PMKT-HN-18-05",
-       "hoi": "Khi hàng nhận thực tế ít hơn số trên phiếu nhập nội bộ tự sinh (chưa duyệt), đơn vị nhận có được tự sửa số lượng trên phiếu nhập không?",
-       "dap_an": "Không. Đơn vị nhận phải báo đơn vị xuất sửa lại trên phiếu bán hàng nội bộ hoặc phiếu xuất điều chuyển nội bộ gốc, hệ thống sẽ tự cập nhật phiếu nhập theo."
+       "hoi": "Hàng nhận thực tế ít hơn số trên phiếu nhập nội bộ tự sinh, phiếu chưa duyệt. Đơn vị nhận có được tự sửa số lượng trên phiếu nhập không?",
+       "dap_an": "Không. Đơn vị nhận báo đơn vị xuất sửa trên phiếu bán hàng nội bộ hoặc xuất điều chuyển nội bộ gốc; hệ thống tự cập nhật phiếu nhập."
       },
       {
        "id": "PMKT-HN-18-06",
        "hoi": "Nếu đơn vị nhận đã duyệt phiếu nhập nội bộ rồi mới phát hiện sai số lượng, hai bên xử lý thế nào?",
-       "dap_an": "Đơn vị nhận phải xoá phiếu nhập nội bộ đã duyệt trước. Sau đó đơn vị xuất sửa lại phiếu xuất gốc để hệ thống tự sinh phiếu nhập mới, rồi đơn vị nhận duyệt lại."
+       "dap_an": "Đơn vị nhận xoá phiếu nhập nội bộ đã duyệt trước. Sau đó đơn vị xuất sửa phiếu gốc để sinh phiếu nhập mới cho đơn vị nhận duyệt lại."
       },
       {
        "id": "PMKT-HN-18-07",
        "hoi": "Hàng trong kho bị hết hạn sử dụng và không trả lại được cho nhà cung cấp thì lập phiếu ở màn hình nào?",
-       "dap_an": "Vào Phân hệ & nghiệp vụ → Kho → Xuất kho hỏng huỷ."
+       "dap_an": "Vào Phân hệ nghiệp vụ > Kho > Xuất kho hỏng huỷ."
       },
       {
        "id": "PMKT-HN-18-08",
@@ -726,23 +869,23 @@
       },
       {
        "id": "PMKT-HN-18-09",
-       "hoi": "Khi lập phiếu Xuất trả lại NCC, tài khoản Nợ đặt là tài khoản nào và kiểm tra lại công nợ ở báo cáo số mấy?",
+       "hoi": "Khi lập phiếu Xuất trả lại NCC, tài khoản Nợ đặt là tài khoản nào? Kiểm tra lại công nợ ở báo cáo số mấy?",
        "dap_an": "Đặt tài khoản Nợ 3311, sau đó đối chiếu lại công nợ trên báo cáo 2.6 Bảng tổng hợp phát sinh công nợ."
       },
       {
        "id": "PMKT-HN-18-10",
        "hoi": "Khách nói 'tôi sửa công thức chế biến bên IVT rồi mà bên PMKT xuất kho vẫn theo định lượng cũ', nguyên nhân là gì?",
-       "dap_an": "Công thức chế biến bên IVT và Định mức Nguyên vật liệu bên PMKT là hai cơ chế độc lập. Khách phải cập nhật lại bên PMKT và chạy tay Tiện ích > Tạo xuất kho định lượng."
+       "dap_an": "Công thức chế biến bên IVT và Định mức Nguyên vật liệu bên PMKT độc lập nhau. Khách phải cập nhật lại bên PMKT rồi chạy Tiện ích > Tạo xuất kho định lượng."
       },
       {
        "id": "PMKT-HN-18-11",
        "hoi": "Khi khách gọi lên tổng đài nhánh 3 nhưng hỏi lỗi trên máy POS bán hàng, kỹ thuật xử lý thế nào?",
-       "dap_an": "Xin phép giữ máy để chuyển sang bộ phận hỗ trợ phần mềm bán hàng, đồng thời hướng dẫn khách lần sau bấm phím 2 để gặp PMBH (phím 3 gặp PMKT)."
+       "dap_an": "Xin phép giữ máy để chuyển sang bộ phận hỗ trợ phần mềm bán hàng. Đồng thời hướng dẫn khách lần sau bấm phím 2 để gặp PMBH (phím 3 gặp PMKT)."
       },
       {
        "id": "PMKT-HN-18-12",
-       "hoi": "Một kỹ thuật xử lý online qua điện thoại tối đa bao lâu, và nếu quá giờ chưa xong phải làm gì?",
-       "dap_an": "Thời gian tối đa xử lý hoàn thành một vấn đề online là 15 phút; sau 10 phút chưa xử lý được phải báo leader. Nếu lỗi cần trên 20 phút, phải báo trước và xin máy không gấp hoặc backup dữ liệu mang về kiểm."
+       "hoi": "Một kỹ thuật xử lý từ xa qua điện thoại tối đa bao lâu, và nếu quá giờ chưa xong phải làm gì?",
+       "dap_an": "Xử lý từ xa tối đa 15 phút; sau 10 phút chưa xong báo trưởng nhóm. Nếu lỗi cần trên 20 phút, báo trước và xin máy không gấp hoặc sao lưu dữ liệu mang về kiểm."
       }
      ]
     },
@@ -758,36 +901,36 @@
       {
        "id": "PMKT-HN-19-01",
        "hoi": "Khi rút tiền gửi ngân hàng nhập quỹ tiền mặt, bạn phải lập trên Phiếu thu hay Phiếu báo nợ?",
-       "dap_an": "Lập trên Phiếu thu (Phân hệ nghiệp vụ → Kế toán tiền → Phiếu thu), không lập trên Phiếu báo nợ để tránh trùng bút toán."
+       "dap_an": "Lập trên Phiếu thu (Phân hệ nghiệp vụ > Kế toán tiền > Phiếu thu). Không lập trên Phiếu báo nợ để tránh trùng bút toán."
       },
       {
        "id": "PMKT-HN-19-02",
        "hoi": "Khi nộp tiền mặt vào tài khoản ngân hàng, bạn phải lập trên màn hình nào?",
-       "dap_an": "Lập trên Phiếu chi (Phân hệ nghiệp vụ → Kế toán tiền → Phiếu chi), không lập trên Phiếu báo có."
+       "dap_an": "Lập trên Phiếu chi (Phân hệ nghiệp vụ > Kế toán tiền > Phiếu chi), không lập trên Phiếu báo có."
       },
       {
        "id": "PMKT-HN-19-03",
        "hoi": "Sau khi lập Phiếu báo có và Phiếu báo nợ, bạn mở báo cáo nào để kiểm tra dòng tiền gửi?",
-       "dap_an": "Mở Báo cáo → Sổ kế toán → 1.3 Sổ ngân hàng; nếu có công nợ thì kiểm thêm 2.6 Bảng tổng hợp phát sinh công nợ."
+       "dap_an": "Mở Báo cáo > Sổ kế toán > 1.3 Sổ ngân hàng. Nếu có công nợ thì kiểm thêm 2.6 Bảng tổng hợp phát sinh công nợ."
       },
       {
        "id": "PMKT-HN-19-04",
        "hoi": "Bút toán trích lương và bảo hiểm cuối tháng được lập ở menu nào?",
-       "dap_an": "Vào Phân hệ nghiệp vụ → Kế toán tiền → Phiếu kế toán, không lập trên Phiếu chi hay Báo nợ."
+       "dap_an": "Vào Phân hệ nghiệp vụ > Kế toán tiền > Phiếu kế toán, không lập trên Phiếu chi hay Báo nợ."
       },
       {
        "id": "PMKT-HN-19-05",
        "hoi": "Khi trả lương qua chuyển khoản ngân hàng, bạn dùng Phiếu báo có hay Phiếu báo nợ?",
-       "dap_an": "Dùng Phiếu báo nợ (Phân hệ nghiệp vụ → Kế toán tiền → Báo nợ), hạch toán Nợ 3341 / Có 1121."
+       "dap_an": "Dùng Phiếu báo nợ (Phân hệ nghiệp vụ > Kế toán tiền > Báo nợ), hạch toán Nợ 3341 / Có 1121."
       },
       {
        "id": "PMKT-HN-19-06",
-       "hoi": "Trên màn Tồn kho thực tế, với mặt hàng không kiểm kê trong đợt này thì gõ số lượng bằng 0 hay xử lý thế nào?",
+       "hoi": "Trên màn hình Tồn kho thực tế, mặt hàng không kiểm kê đợt này thì gõ số lượng bằng 0 hay xử lý thế nào?",
        "dap_an": "Phải xoá dòng mặt hàng đó khỏi giao diện kiểm kê. Chỉ gõ 0 khi hàng có kiểm kê và thực tế trong kho đã hết sạch."
       },
       {
        "id": "PMKT-HN-19-07",
-       "hoi": "Trước khi vào Phân hệ & nghiệp vụ → Kho → Kiểm kê để kiểm kê cả số lượng và giá trị, bắt buộc phải hoàn tất việc gì?",
+       "hoi": "Trước khi vào Phân hệ nghiệp vụ > Kho > Kiểm kê (cả số lượng và giá trị), bắt buộc phải xong việc gì?",
        "dap_an": "Phải nhập đủ mọi chứng từ kho trong tháng và đã chạy xong bước tính giá vốn cuối kỳ."
       },
       {
@@ -809,12 +952,12 @@
       {
        "id": "PMKT-HN-20-02",
        "hoi": "Tháng phát sinh chứng từ nợ 242 nhưng chưa muốn phân bổ tháng này thì xử lý thế nào?",
-       "dap_an": "Vẫn tập hợp phát sinh để tạo thẻ (không xoá thẻ), chạy phân bổ bình thường rồi kích đúp vào thẻ đưa cột Tháng htại về 0, bấm sang ô khác và lưu lại."
+       "dap_an": "Vẫn tập hợp phát sinh tạo thẻ và chạy phân bổ, không xoá thẻ. Bấm đúp vào thẻ, nhập 0 vào cột Tháng htại (Tháng hiện tại), bấm sang ô khác rồi lưu lại."
       },
       {
        "id": "PMKT-HN-20-03",
-       "hoi": "Kiểm kê CCDC đang sử dụng tại bộ phận khi không biết thiếu thuộc thẻ nào và khi biết rõ thẻ thì khác nhau ở menu nào?",
-       "dap_an": "Biết rõ thẻ dùng Chi phí → Ghi giảm công cụ dụng cụ; không biết thuộc thẻ nào dùng Chi phí → Kiểm kê công cụ dụng cụ (phần mềm tự trừ vào thẻ lâu nhất)."
+       "hoi": "Kiểm kê CCDC tại bộ phận: biết rõ thẻ và không biết thiếu thuộc thẻ nào khác nhau ở menu nào?",
+       "dap_an": "Biết rõ thẻ thì dùng Chi phí > Ghi giảm công cụ dụng cụ. Không biết thuộc thẻ nào thì dùng Chi phí > Kiểm kê công cụ dụng cụ. Phần mềm tự trừ vào thẻ lâu nhất."
       },
       {
        "id": "PMKT-HN-20-04",
@@ -824,37 +967,37 @@
       {
        "id": "PMKT-HN-20-05",
        "hoi": "Khi thanh lý TSCĐ, phải chạy Tính khấu hao trước hay lập Phiếu kế toán ghi giảm nguyên giá trước?",
-       "dap_an": "Cập nhật Thanh lý trên thẻ TSCĐ trước rồi chạy Tính khấu hao TSCĐ kỳ thanh lý. Lấy đủ hao mòn và giá trị còn lại trên báo cáo 7.1 rồi mới lập Phiếu kế toán ghi giảm nguyên giá."
+       "dap_an": "Cập nhật Thanh lý trên thẻ TSCĐ trước rồi chạy Tính khấu hao TSCĐ kỳ thanh lý. Lấy hao mòn và giá trị còn lại trên báo cáo 7.1 rồi lập Phiếu kế toán ghi giảm."
       },
       {
        "id": "PMKT-HN-20-06",
        "hoi": "Để lấy số hao mòn luỹ kế và giá trị còn lại khi ghi giảm TSCĐ, bạn kiểm tra báo cáo nào?",
-       "dap_an": "Mở Báo cáo → Tài sản cố định → 7.1 Sổ chi tiết tài sản cố định hoặc báo cáo tăng giảm tài sản cố định."
+       "dap_an": "Mở Báo cáo > Tài sản cố định > 7.1 Sổ chi tiết tài sản cố định. Hoặc mở báo cáo tăng giảm tài sản cố định."
       },
       {
        "id": "PMKT-HN-20-07",
-       "hoi": "Sau khi chạy kết chuyển cuối kỳ xong mà phát hiện thiếu chứng từ trong tháng, bạn sửa chứng từ xong có bấm Chạy kết chuyển đè lên luôn được không?",
-       "dap_an": "Không, bạn phải bấm Hủy kết quả kết chuyển trước rồi mới bấm lại Chạy kết chuyển."
+       "hoi": "Đã chạy kết chuyển cuối kỳ mà phát hiện thiếu chứng từ trong tháng. Sửa xong có bấm Chạy kết chuyển đè lên luôn được không?",
+       "dap_an": "Không, bạn phải bấm Huỷ kết quả kết chuyển trước rồi mới bấm lại Chạy kết chuyển."
       },
       {
        "id": "PMKT-HN-20-08",
        "hoi": "Thứ tự giữa Tính khấu hao TSCĐ và Kết chuyển cuối kỳ thực hiện thế nào?",
-       "dap_an": "Phải chạy Tính khấu hao TSCĐ (và các bút toán phân bổ cuối tháng) trước, sau đó mới vào Tổng hợp → Kết chuyển cuối kỳ."
+       "dap_an": "Phải chạy Tính khấu hao TSCĐ và các bút toán phân bổ cuối tháng trước. Sau đó mới vào Tổng hợp > Kết chuyển cuối kỳ."
       },
       {
        "id": "PMKT-HN-20-09",
        "hoi": "Khi kiểm kê trên PMKT có mặt hàng bằng 0 và mặt hàng không nằm trong đợt kiểm kê, người dùng phải nhập thế nào?",
-       "dap_an": "Mặt hàng kiểm kê ra bằng 0 phải gõ số lượng kiểm kê bằng 0; mặt hàng không kiểm kê đến thì phải xoá dòng mã hàng đó khỏi giao diện kiểm kê (không để trống)."
+       "dap_an": "Hàng kiểm kê bằng 0 phải gõ số lượng 0. Hàng không kiểm kê đến thì xoá dòng mã hàng đó khỏi giao diện kiểm kê, không để trống."
       },
       {
        "id": "PMKT-HN-20-10",
        "hoi": "Vì sao không được chữa lỗi lưu phiếu chậm trên PMKT bằng cách xoá bớt index?",
-       "dap_an": "Số đo thực tế cho thấy nút thắt lưu phiếu là chờ khoá ghi (LCK_M_IX ~2,3 giây/lượt và LCK_M_SCH_S do chạy DDL ban ngày), không phải đọc đĩa hay ghi log (đều dưới 1 ms)."
+       "dap_an": "Số đo cho thấy lưu phiếu chậm do chờ khoá ghi dữ liệu (LCK_M_IX, ~2,3 giây/lượt) hoặc lệnh đổi cấu trúc bảng ban ngày (LCK_M_SCH_S), không phải đọc đĩa hay ghi log (<1 ms)."
       },
       {
        "id": "PMKT-HN-20-11",
-       "hoi": "Màn hình Mua hàng > Nhập mua sơ chế có áp dụng được khi sơ chế 1 con cá ra 2 phần bán thành phẩm khác nhau không?",
-       "dap_an": "Không. Màn hình Nhập mua sơ chế chỉ áp dụng khi sau sơ chế thu được đúng 1 loại bán thành phẩm; thu từ 2 loại trở lên không dùng màn hình này."
+       "hoi": "Sơ chế 1 con cá ra 2 phần bán thành phẩm khác nhau. Có dùng màn hình Mua hàng > Nhập mua sơ chế được không?",
+       "dap_an": "Không. Màn hình Nhập mua sơ chế chỉ dùng khi sau sơ chế thu được đúng 1 loại bán thành phẩm; từ 2 loại trở lên thì không dùng."
       }
      ]
     },
@@ -868,7 +1011,7 @@
     {
      "id": "PMKT-TV-01",
      "hoi": "Nêu 3 khái niệm trùng tên nhưng khác nghĩa giữa IVT và PMKT (IACC), kèm đường dẫn thao tác kiểm kê bên PMKT.",
-     "dap_an": "Ba khái niệm là Kiểm kê, Giá vốn và Công nợ. Bên PMKT có 2 kiểu kiểm kê: chỉ số lượng tại Kho > Tồn kho thực tế, và cả số lượng lẫn giá trị tại Kho > Kiểm kê (phải tính giá vốn trước); bên IVT chỉ có 1 kiểu tại Menu > Kiểm kê > Kiểm kê.",
+     "dap_an": "Ba khái niệm là Kiểm kê, Giá vốn và Công nợ. Bên PMKT có 2 kiểu kiểm kê: chỉ số lượng tại Kho > Tồn kho thực tế, và cả số lượng lẫn giá trị tại Kho > Kiểm kê (tính giá vốn trước); bên IVT chỉ có 1 kiểu tại Kiểm kê > Kiểm kê.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\11_CHUNG_Ranh_gioi_ba_phan_mem.md (Mục 4: Ba khái niệm trùng tên nhưng khác nghĩa)"
     },
     {
@@ -880,25 +1023,25 @@
     {
      "id": "PMKT-TV-03",
      "hoi": "Khi khách báo doanh thu kế toán lệch doanh thu POS trên PMKT, liệt kê 5 bước kiểm tra theo đúng trình tự.",
-     "dap_an": "Ba bước đầu: (1) Kiểm đã kéo đủ ngày chưa (POS > Nhận dữ liệu từ POS), (2) Đã kéo đúng điểm bán chưa, (3) Đối chiếu bằng Báo cáo > Bán hàng > 3.5 Bảng kê doanh thu đối chiếu với POS. Hai bước sau: (4) Kiểm có thanh toán voucher cần tự hạch toán ở Phiếu kế toán không, (5) Kiểm chế độ kéo là chi tiết hay tổng hợp.",
+     "dap_an": "Ba bước đầu: (1) Kiểm đã kéo đủ ngày chưa (POS > Nhận dữ liệu từ POS), (2) Đã kéo đúng điểm bán chưa. (3) Đối chiếu ở Báo cáo > Bán hàng > 3.5 Bảng kê doanh thu đối chiếu với POS. Hai bước sau: (4) Kiểm voucher cần hạch toán tay ở Phiếu kế toán, (5) Kiểm chế độ kéo chi tiết hay tổng hợp.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục A1: Doanh thu kế toán không khớp doanh thu trên POS)"
     },
     {
      "id": "PMKT-TV-04",
-     "hoi": "Vì sao khách dùng Cách 2 (tự sinh phiếu thu theo phương thức thanh toán) vẫn bị treo công nợ 'thu ngân nhà hàng', và phân biệt với Cách 1 thế nào?",
-     "dap_an": "Khi đồng bộ POS, doanh thu treo trên đối tượng 'thu ngân nhà hàng'. Ở Cách 2, mỗi phương thức trên POS phải khai báo tương ứng ở Danh mục > Danh mục phương thức thanh toán với mã giống hệt nhau; thiếu hoặc sai mã thì không tự sinh phiếu. Ở Cách 1, kế toán tự lập phiếu nhưng hay chọn nhầm đối tượng khách hàng thay vì 'thu ngân nhà hàng'.",
+     "hoi": "Vì sao dùng Cách 2 (tự sinh phiếu thu theo phương thức thanh toán) vẫn treo công nợ 'thu ngân nhà hàng' và khác Cách 1 thế nào?",
+     "dap_an": "Khi đồng bộ POS, doanh thu treo trên đối tượng 'thu ngân nhà hàng'. Ở Cách 2, mỗi phương thức trên POS phải khai báo ở Danh mục > Danh mục phương thức thanh toán với mã giống hệt; thiếu hoặc sai mã sẽ không tự sinh phiếu. Ở Cách 1, kế toán tự lập phiếu nhưng hay chọn nhầm đối tượng khách hàng thay vì 'thu ngân nhà hàng'.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục A2: Tiền thu của thu ngân không khớp)"
     },
     {
      "id": "PMKT-TV-05",
      "hoi": "Nêu thứ tự 6 bước chẩn đoán chậm/treo SQL Server của PMKT và lý do không được đọc chỉ số ngay sau khi restart SQL.",
-     "dap_an": "Restart SQL đưa mọi chỉ số chờ và sử dụng index về 0 (trông giống không lỗi) và làm chậm thêm 1–2 tiếng do cold cache; dưới 60 phút uptime phải hẹn đo lại. Thứ tự 6 bước: (1) Uptime, (2) AUTO_SHRINK và AUTO_CLOSE (kèm DB model), (3) Đĩa trống/tempdb/VLF, (4) Blocking giờ hành chính, (5) Wait stats và mức dùng index, (6) Index.",
+     "dap_an": "Khởi động lại SQL Server đưa mọi chỉ số chờ và dùng index về 0 (trông như hết lỗi) và làm chậm thêm 1–2 tiếng do bộ nhớ đệm lạnh; dưới 60 phút uptime phải hẹn đo lại. Thứ tự 6 bước: (1) Uptime, (2) AUTO_SHRINK và AUTO_CLOSE (kèm DB model), (3) Đĩa trống/tempdb/VLF, (4) Chặn phiên giờ hành chính, (5) Wait stats và mức dùng index, (6) Index.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\07_ACC_Hieu_nang_cham_treo.md (Mục 1–2: Ba cái bẫy và Thứ tự chẩn đoán bắt buộc)"
     },
     {
      "id": "PMKT-TV-06",
      "hoi": "Theo Quy trình hỗ trợ qua điện thoại, kỹ thuật phải tuân thủ những mốc thời gian và quy định ticket nào?",
-     "dap_an": "Trước khi hỗ trợ phải check file bảo trì (HT/KHT, BT/KBT). Xử lý online tối đa 15 phút (10 phút chưa xong báo leader), chỉ tiếp nhận tối đa 3 khách cùng lúc; nếu lỗi cần trên 20 phút phải báo khách. Tạo ticket chậm nhất ngày hôm sau, điền đủ thời gian và Contact, đóng hết ticket cuối tháng để tính KPI.",
+     "dap_an": "Trước khi hỗ trợ phải kiểm file bảo trì (HT/KHT, BT/KBT). Xử lý từ xa tối đa 15 phút (10 phút chưa xong báo trưởng nhóm), nhận tối đa 3 khách cùng lúc; lỗi cần trên 20 phút phải báo khách. Tạo ticket chậm nhất hôm sau, điền đủ giờ và Contact, đóng hết ticket cuối tháng tính KPI.",
      "link": "D:\\trum\\Quy_trinh_IACC_hien_tai\\acc\\Quy trinh triển khai PMKT.xlsx (Sheet: Quy trình hỗ trợ qua điện thoại - Quy định khi hỗ trợ)"
     }
    ],
@@ -906,71 +1049,71 @@
     {
      "id": "PMKT-HL-01",
      "khach_noi": "Khách gọi nhánh 3 nhưng hỏi hỗ trợ phần mềm bán hàng POS, hoặc hỏi mua thêm phần mềm / tách data.",
-     "nguyen_nhan": "Khách bấm nhầm nhánh tổng đài (nhánh 3 là PMKT, nhánh 2 là PMBH), hoặc phát sinh nhu cầu thương mại ngoài phạm vi hỗ trợ kỹ thuật.",
-     "huong_xu_ly": "Nếu hỏi PMBH: xin giữ máy để chuyển sang bộ phận PMBH và dặn lần sau bấm phím 2. Nếu hỏi mua phần mềm POS/kế toán: xin SĐT, tên liên hệ, tên và địa chỉ nhà hàng rồi báo vào group Phần mềm kế toán IPOS cho sale liên hệ. Nếu xin tách data/làm lại dữ liệu: xin thông tin chuyển kỹ thuật phụ trách.",
+     "nguyen_nhan": "Khách bấm nhầm nhánh tổng đài: nhánh 3 là PMKT, nhánh 2 là PMBH. Hoặc khách có nhu cầu thương mại ngoài phạm vi hỗ trợ kỹ thuật.",
+     "huong_xu_ly": "Hỏi PMBH: xin giữ máy chuyển sang PMBH và dặn lần sau bấm phím 2. Mua phần mềm POS/kế toán: xin SĐT, tên liên hệ, tên và địa chỉ nhà hàng, báo vào group Phần mềm kế toán IPOS cho sale. Xin tách data/làm lại dữ liệu: xin thông tin chuyển kỹ thuật phụ trách.",
      "link": "D:\\trum\\Quy_trinh_IACC_hien_tai\\acc\\Quy trinh triển khai PMKT.xlsx (Sheet: Quy trình hỗ trợ qua điện thoại - Mục II.2, II.3, II.9)"
     },
     {
      "id": "PMKT-HL-02",
      "khach_noi": "Khách xin số điện thoại cá nhân kỹ thuật, số trưởng phòng/giám đốc, hoặc xin giữ TeamViewer/UltraViewer mở để chat hỏi dần.",
      "nguyen_nhan": "Khách muốn liên hệ trực tiếp không qua tổng đài, hoặc khiếu nại cần cấp quản lý.",
-     "huong_xu_ly": "Từ chối khéo theo đúng mẫu: trong giờ làm việc phải nghe tổng đài 19004766 nhánh 3 liên tục nên không dùng SĐT cá nhân và không giữ UltraViewer; khách gọi tổng đài đọc tên kỹ thuật và số máy lẻ để chuyển máy. Nếu xin SĐT cấp trên, hướng dẫn gửi email tới ke.toan@ipos.vn.",
+     "huong_xu_ly": "Từ chối khéo theo đúng mẫu: trong giờ phải nghe tổng đài 19004766 nhánh 3 liên tục nên không dùng SĐT cá nhân hay giữ UltraViewer; khách gọi tổng đài đọc tên kỹ thuật và số máy lẻ. Nếu xin SĐT cấp trên, hướng dẫn gửi email ke.toan@ipos.vn.",
      "link": "D:\\trum\\Quy_trinh_IACC_hien_tai\\acc\\Quy trinh triển khai PMKT.xlsx (Sheet: Quy trình hỗ trợ qua điện thoại - Mục II.7, II.10, III)"
     },
     {
      "id": "PMKT-HL-03",
      "khach_noi": "Ca hỗ trợ bị ngắt kết nối, khách không thấy chat TeamViewer hoặc thời gian xử lý kéo dài quá 15–20 phút.",
      "nguyen_nhan": "Mạng gián đoạn, khách bận không nhìn màn hình, hoặc lỗi phức tạp vượt ngưỡng xử lý nhanh 15 phút.",
-     "huong_xu_ly": "Gọi lại ngay khi rớt mạng; nếu khách không thấy chat thì gọi điện hoặc để lại file note lưu trên màn hình có tên kỹ thuật. Quá 10 phút chưa xong báo leader; dự kiến trên 20 phút phải báo khách và xin máy không gấp hoặc xin backup DB về kiểm. Kiểm tra trạng thái bảo trì (HT/KHT, BT/KBT) và tạo ticket chậm nhất hôm sau.",
+     "huong_xu_ly": "Gọi lại ngay khi rớt mạng; không thấy chat thì gọi điện hoặc để file note có tên kỹ thuật trên màn hình. Quá 10 phút chưa xong báo trưởng nhóm; trên 20 phút báo khách, xin máy không gấp hoặc sao lưu DB. Kiểm bảo trì và tạo ticket chậm nhất hôm sau.",
      "link": "D:\\trum\\Quy_trinh_IACC_hien_tai\\acc\\Quy trinh triển khai PMKT.xlsx (Sheet: Quy trình hỗ trợ qua điện thoại - Mục IV và Quy định 3, 6, 7, 8, 12)"
     },
     {
      "id": "PMKT-HL-04",
      "khach_noi": "Doanh thu kế toán trên PMKT không khớp doanh thu trên POS.",
-     "nguyen_nhan": "Chưa kéo đủ ngày hoặc kéo nhầm điểm bán; có thanh toán voucher chưa hạch toán tay; hoặc so nhầm số lượng chứng từ giữa kéo chi tiết và kéo tổng hợp.",
-     "huong_xu_ly": "Kiểm lại POS > Nhận dữ liệu từ POS (kéo từng ngày một, đúng điểm bán). Mở Báo cáo > Bán hàng > 3.5 Bảng kê doanh thu đối chiếu với POS bán hàng. Nếu POS có voucher, hướng dẫn kế toán tự tổng hợp theo ngày và hạch toán vào Phân hệ nghiệp vụ > Kế toán tiền > Phiếu kế toán.",
+     "nguyen_nhan": "Chưa kéo đủ ngày hoặc kéo nhầm điểm bán. Có thanh toán voucher chưa hạch toán tay. Hoặc so nhầm số lượng chứng từ giữa kéo chi tiết và kéo tổng hợp.",
+     "huong_xu_ly": "Kiểm lại POS > Nhận dữ liệu từ POS (kéo từng ngày một, đúng điểm bán). Mở Báo cáo > Bán hàng > 3.5 Bảng kê doanh thu đối chiếu với POS bán hàng. Nếu POS có voucher, hướng dẫn kế toán tổng hợp theo ngày và hạch toán vào Phân hệ nghiệp vụ > Kế toán tiền > Phiếu kế toán.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục A1: Doanh thu kế toán không khớp doanh thu trên POS)"
     },
     {
      "id": "PMKT-HL-05",
      "khach_noi": "Tiền thu của thu ngân không về quỹ, công nợ trên đối tượng 'thu ngân nhà hàng' cứ treo mãi.",
-     "nguyen_nhan": "Ở Cách 1: tạo phiếu thu/báo có/phiếu kế toán nhưng chọn nhầm đối tượng khách hàng thay vì 'thu ngân nhà hàng'. Ở Cách 2: phương thức thanh toán trên POS chưa khai báo hoặc sai mã ở Danh mục phương thức thanh toán.",
-     "huong_xu_ly": "Hỏi khách dùng Cách 1 hay Cách 2; đối chiếu bằng Báo cáo > Bán hàng > Báo cáo đối chiếu thu ngân. Sửa lại đối tượng 'thu ngân nhà hàng' (Cách 1) hoặc khai báo trùng mã phương thức, tài khoản thanh toán, chứng từ mặc định ở Danh mục > Danh mục phương thức thanh toán (Cách 2).",
+     "nguyen_nhan": "Ở Cách 1: lập phiếu thu/báo có/phiếu kế toán nhưng chọn nhầm đối tượng khách hàng thay vì 'thu ngân nhà hàng'. Ở Cách 2: phương thức thanh toán trên POS chưa khai báo hoặc sai mã ở Danh mục > Danh mục phương thức thanh toán.",
+     "huong_xu_ly": "Hỏi khách dùng Cách 1 hay Cách 2; đối chiếu bằng Báo cáo > Bán hàng > Báo cáo đối chiếu thu ngân. Cách 1: sửa lại đối tượng 'thu ngân nhà hàng'. Cách 2: vào Danh mục > Danh mục phương thức thanh toán, khai báo trùng mã phương thức, tài khoản thanh toán, chứng từ mặc định.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục A2: Tiền thu của thu ngân không khớp)"
     },
     {
      "id": "PMKT-HL-06",
      "khach_noi": "Bảng kê thuế GTGT mua vào 6.1 thiếu hoá đơn, hoặc mua hàng không qua kho lên sai tài khoản.",
-     "nguyen_nhan": "Phiếu nhập mua bỏ trống số hoá đơn, số seri, ký hiệu mẫu hoá đơn hoặc loại thuế; hoặc lập Mua hàng > Hoá đơn mà giữ nguyên tài khoản mặc định của kho.",
-     "huong_xu_ly": "Mở lại phiếu nhập kiểm tra 4 trường thông tin hoá đơn GTGT (nếu nhận hoá đơn gộp cuối tháng dùng Mua hàng > Nhận hoá đơn mua hàng); với Mua hàng > Hoá đơn phải đổi Tài khoản mua, mục chi phí, công việc đúng mục đích và không hạch toán vào tài khoản kho.",
+     "nguyen_nhan": "Phiếu nhập mua bỏ trống số hoá đơn, số seri, ký hiệu mẫu hoá đơn hoặc loại thuế. Hoặc lập Mua hàng > Hoá đơn mà giữ nguyên tài khoản mặc định của kho.",
+     "huong_xu_ly": "Mở lại phiếu nhập kiểm tra 4 trường hoá đơn GTGT (nhận hoá đơn gộp cuối tháng thì dùng Mua hàng > Nhận hoá đơn mua hàng). Với Mua hàng > Hoá đơn, đổi Tài khoản mua, mục chi phí, công việc đúng mục đích; không hạch toán vào tài khoản kho.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục A3, A4: Công nợ NCC và Bảng kê thuế GTGT mua vào)"
     },
     {
      "id": "PMKT-HL-07",
      "khach_noi": "Không thêm, sửa, xoá được chứng từ tháng trước, hoặc đã phân quyền cho user rồi mà vẫn không vào được chức năng.",
-     "nguyen_nhan": "Dữ liệu đã bị Khoá sổ (DATE_LOCK), hoặc phân quyền nhiều phần hành liên tiếp mà quên bấm Lưu sau từng phần hành, hoặc thiếu Danh sách đơn vị chuỗi.",
-     "huong_xu_ly": "Kiểm tra theo 4 bước mục C1: xem Tiện ích > Khoá sổ dữ liệu; kiểm Hệ thống > Quản trị người sử dụng, nhắc bấm Lưu ngay sau khi tham chiếu xong từng tab phần hành; kiểm trường Đơn vị và Danh sách đơn vị của user; chứng từ tự sinh phải chạy lại tiện ích sinh ra nó.",
+     "nguyen_nhan": "Dữ liệu đã bị Khoá sổ (DATE_LOCK). Hoặc phân quyền nhiều phần hành liên tiếp mà quên bấm Lưu sau từng phần hành. Hoặc thiếu Danh sách đơn vị chuỗi.",
+     "huong_xu_ly": "Kiểm tra 4 bước: (1) xem Tiện ích > Khoá sổ dữ liệu; (2) kiểm Hệ thống > Quản trị người sử dụng, nhắc bấm Lưu ngay sau khi tham chiếu xong từng tab phần hành; (3) kiểm Đơn vị và Danh sách đơn vị của user; (4) chứng từ tự sinh phải chạy lại tiện ích sinh ra nó.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\06_ACC_Chan_doan_theo_trieu_chung.md (Mục C1: Không thêm / sửa / xoá được chứng từ)"
     },
     {
      "id": "PMKT-HL-08",
      "khach_noi": "Tất cả máy lưu phiếu chậm, hoặc khách vừa khởi động lại SQL Server xong kêu kiểm tra hiệu năng.",
-     "nguyen_nhan": "Uptime SQL Server dưới 60 phút khiến bộ đếm thống kê về 0 và cache lạnh làm chậm thêm 1–2 tiếng; nút thắt lưu phiếu là chờ khoá ghi LCK_M_IX (~2,3 giây/lượt) hoặc lệnh DDL ban ngày LCK_M_SCH_S.",
-     "huong_xu_ly": "Kiểm uptime SQL Server trước; nếu dưới 60 phút hẹn đo lại và dặn khách không tự restart. Đi đúng 6 bước mục 2 (tắt AUTO_SHRINK, AUTO_CLOSE kể cả DB model, kiểm đĩa/tempdb, bắt blocking trong giờ hành chính); tuyệt đối không chữa bằng xoá bớt index và không chạy tạo/rebuild index ban ngày trên bản Express.",
+     "nguyen_nhan": "Uptime SQL Server dưới 60 phút khiến bộ đếm thống kê về 0 và bộ nhớ đệm (cache) lạnh làm chậm 1–2 tiếng. Lưu phiếu chậm do chờ khoá ghi (LCK_M_IX, ~2,3 giây/lượt) hoặc lệnh đổi cấu trúc bảng ban ngày (LCK_M_SCH_S).",
+     "huong_xu_ly": "Kiểm uptime SQL trước; dưới 60 phút thì hẹn đo lại, dặn khách không tự khởi động lại. Đi 6 bước: tắt AUTO_SHRINK, AUTO_CLOSE (kể cả DB model), kiểm đĩa/tempdb, bắt blocking giờ hành chính; không xoá index hay tạo/dựng lại index ban ngày.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\07_ACC_Hieu_nang_cham_treo.md (Mục 1–5: Ba cái bẫy, Thứ tự 6 bước, Lưu phiếu chậm)"
     },
     {
      "id": "PMKT-HL-09",
      "khach_noi": "Chỉ một vài máy trạm vào PMKT bị chậm, trong khi các máy khác vẫn chạy bình thường.",
-     "nguyen_nhan": "Thường do cấu hình AUTO_CLOSE của database đóng DB khi vắng kết nối làm máy vào sau phải chờ mở lại, hoặc do blocking/mạng của máy trạm đó.",
-     "huong_xu_ly": "Làm phép thử rẻ nhất: cho người ở máy chậm sang ngồi máy nhanh làm đúng thao tác đó. Kiểm tra và tắt AUTO_CLOSE, AUTO_SHRINK trên database nghiệp vụ và cả database model.",
+     "nguyen_nhan": "Thường do cấu hình AUTO_CLOSE làm cơ sở dữ liệu tự đóng khi vắng kết nối nên máy vào sau phải chờ mở lại, hoặc do chặn phiên (blocking) hay mạng của máy trạm đó.",
+     "huong_xu_ly": "Thử rẻ nhất: cho người ở máy chậm sang ngồi máy nhanh làm đúng thao tác đó. Kiểm tra và tắt AUTO_CLOSE, AUTO_SHRINK trên cơ sở dữ liệu nghiệp vụ và cả cơ sở dữ liệu model.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\07_ACC_Hieu_nang_cham_treo.md (Mục 1 Bẫy 3 và Mục 3: AUTO_SHRINK và AUTO_CLOSE)"
     },
     {
      "id": "PMKT-HL-10",
      "khach_noi": "Mở báo cáo bán hàng bị văng lỗi OutOfMemoryException tại BES.ReportBase.BESReport.Prepare().",
-     "nguyen_nhan": "BES.MainUI.exe là ứng dụng 32-bit không bật LARGE_ADDRESS_AWARE nên trần bộ nhớ cứng ở 2.048 MB; truy vấn kéo quá nhiều dòng (ví dụ 265.889 dòng x 152 cột) làm client tràn RAM khi đổ vào DataTable.",
-     "huong_xu_ly": "Không đề xuất tạo thêm index (đã đo không cứu được) và không vá cờ exe (hỏng hash chữ ký). Hướng dẫn khách giảm số dòng nhận: lọc bớt đơn vị (ORGANIZATION_ID), chia kỳ báo cáo ngắn hơn, phân trang báo cáo hoặc chuyển sang bản client 64-bit.",
+     "nguyen_nhan": "BES.MainUI.exe là ứng dụng 32-bit không bật LARGE_ADDRESS_AWARE nên trần RAM ở 2.048 MB; truy vấn kéo quá nhiều dòng (265.889 dòng x 152 cột) làm máy trạm tràn RAM khi đổ vào DataTable.",
+     "huong_xu_ly": "Không đề xuất tạo thêm index (đã đo không cứu được) và không vá cờ exe (hỏng hash chữ ký). Hướng dẫn khách giảm số dòng nhận: lọc bớt đơn vị (ORGANIZATION_ID), chia kỳ báo cáo ngắn hơn, phân trang hoặc chuyển sang bản client 64-bit.",
      "link": "D:\\trum\\Tai_Lieu_NotebookLM\\07_ACC_Hieu_nang_cham_treo.md (Mục 6: Báo cáo bán hàng báo OutOfMemoryException)"
     }
    ]

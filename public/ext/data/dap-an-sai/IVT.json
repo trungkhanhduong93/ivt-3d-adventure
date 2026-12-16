@@ -25,9 +25,9 @@
     "Người dùng giữ nguyên dòng đang Hoạt động rồi lập phiếu Điều chỉnh giá trị tồn kho cho kỳ đó; hệ thống sẽ tự lấy mức giá ở dòng tạo trước làm chuẩn."
   ],
   "IVT-TV-06": [
-    "Chỉ cần giống nhau về tên hàng trên POS và trên IVT, còn mã hàng và đơn vị tính phần mềm tự ghép theo thứ tự tạo món.",
-    "Món ăn trên POS và trên IVT chỉ cần trùng giá bán niêm yết và cùng nhóm hàng; mã hàng bên IVT có thể đặt khác để dễ quản lý.",
-    "Chỉ cần giống nhau về mã hàng và bật Theo dõi tồn kho ở cả hai bên; tên hàng và đơn vị tính trên POS không cần khớp với IVT."
+    "Chỉ cần giống tên hàng trên POS và IVT; mã hàng và đơn vị tính tự ghép theo thứ tự tạo.",
+    "Món ăn trên POS và IVT chỉ cần trùng giá bán và nhóm hàng; mã hàng trên IVT có thể đặt khác.",
+    "Chỉ cần trùng mã hàng và bật Theo dõi tồn kho hai bên; tên và đơn vị tính không cần khớp."
   ],
   "IVT-TV-07": [
     "Áp dụng cho 5 loại phiếu: kiểm kê, sơ chế, chế biến, điều chuyển và điều chỉnh giá trị tồn kho. Mọi tài khoản tạo phiếu đều thấy nút Lưu & duyệt.",
@@ -36,8 +36,8 @@
   ],
   "IVT-TV-08": [
     "Áp dụng khi cần lập phiếu Xuất/Nhập chế biến để theo dõi chặt tồn kho bán thành phẩm. Ba bước: tự bật Định lượng nhiều cấp trong Thiết lập > Hệ thống; chỉ khai báo công thức cho món bán; bật Theo dõi tồn kho ở mã BTP.",
-    "Áp dụng khi cửa hàng có sơ chế nguyên liệu tươi sống hằng ngày. Ba bước: gọi 1900 4766 nhánh 2 bật cấu hình; tạo mã Thành phẩm cho bán thành phẩm và món bán; bật Theo dõi tồn kho ở cả mã BTP và mã món bán.",
-    "Áp dụng khi món bán có nhiều kích cỡ hoặc ghi chú thêm bớt nguyên liệu tại POS. Ba bước: bật Định mức biến thiên trong Thiết lập > Chứng từ; lập phiếu Xuất chế biến cho BTP; giữ nguyên Theo dõi tồn kho ở mã BTP."
+    "Áp dụng khi cửa hàng có sơ chế nguyên liệu tươi sống hằng ngày tại bếp. Ba bước: gọi kỹ thuật 1900 4766 nhánh 2 bật cấu hình; tạo mã Thành phẩm cho bán thành phẩm và món bán; bật Theo dõi tồn kho ở cả mã BTP và món bán.",
+    "Áp dụng khi món bán có nhiều kích cỡ hoặc ghi chú thêm bớt nguyên liệu tại POS. Ba bước: bật Định mức biến thiên trong Thiết lập > Chứng từ; lập phiếu Xuất chế biến cho BTP; giữ nguyên trạng thái Theo dõi tồn kho ở mã BTP."
   ],
   "IVT-TV-09": [
     "Tự động tạo phiếu Xuất chế biến cho bán thành phẩm mỗi khi thu ngân bấm thanh toán món chính trên POS mà không cần khai báo công thức cho món bán.",
@@ -50,29 +50,29 @@
     "Số lượng thực tế ít hơn tồn hệ thống thì sinh phiếu Xuất huỷ; số lượng thực tế nhiều hơn tồn hệ thống thì sinh phiếu Nhập mua có công nợ nhà cung cấp."
   ],
   "IVT-TV-11": [
-    "Đơn giá vốn = (Giá trị tồn đầu + Giá trị nhập - Giá trị xuất) / (Số lượng tồn đầu + Số lượng nhập - Số lượng xuất). Tỷ lệ hao hụt A08 = (Giá trị xuất huỷ / Giá trị tồn cuối kỳ) x 100%.",
-    "Đơn giá vốn = Giá trị nhập trong kỳ / Số lượng nhập trong kỳ. Tỷ lệ hao hụt A08 = (Tổng giá trị nhập điều chỉnh kiểm kê thừa và xuất huỷ / Giá trị tồn đầu kỳ) x 100%.",
-    "Đơn giá vốn = (Đơn giá tồn đầu + Đơn giá nhập gần nhất) / 2. Tỷ lệ hao hụt A08 = (Giá trị xuất điều chỉnh kiểm kê thiếu / Tổng giá trị nhập mua trong kỳ) x 100%."
+    "Đơn giá vốn = (Giá trị tồn đầu + Giá trị nhập trong kỳ - Giá trị xuất) / (Số lượng tồn đầu + Số lượng nhập trong kỳ - Số lượng xuất). Tỷ lệ hao hụt A08 = (Giá trị xuất huỷ / Giá trị tồn cuối kỳ) x 100%.",
+    "Đơn giá vốn = Tổng giá trị nhập mua trong kỳ / Tổng số lượng nhập mua trong kỳ. Tỷ lệ hao hụt A08 = (Tổng giá trị nhập điều chỉnh kiểm kê thừa và xuất huỷ / Giá trị tồn đầu kỳ) x 100%.",
+    "Đơn giá vốn = (Đơn giá tồn đầu + Đơn giá nhập mua gần nhất trong kỳ) / 2. Tỷ lệ hao hụt A08 = (Giá trị xuất điều chỉnh kiểm kê thiếu / Tổng giá trị nhập mua trong kỳ) x 100%."
   ],
   "IVT-TV-12": [
-    "Dùng để cập nhật lại số lượng tồn thực tế thay cho phiếu Kiểm kê khi bị lệch. Chỉ chọn được ngày hiện tại trở đi, sau khi lưu không khoá kỳ dữ liệu và tự động cập nhật giá vốn tháng hiện tại.",
-    "Dùng để sửa nhanh đơn giá nhập mua của từng hoá đơn trong tháng đang mở. Có thể chọn bất kỳ ngày nào trong tháng hiện tại hoặc quá khứ, sau khi lưu hệ thống tự chạy Tính giá vốn cho mọi kỳ.",
-    "Dùng để mở khoá dữ liệu các tháng đã chạy lịch khoá sổ và đổi lại giá bán niêm yết trên POS. Chỉ lập được cho ngày cuối cùng của tháng hiện tại và không ảnh hưởng tới kỳ Tính giá vốn sau."
+    "Dùng để cập nhật lại số lượng tồn thực tế thay cho phiếu Kiểm kê khi lệch tồn cuối tháng. Chỉ chọn từ ngày hiện tại trở đi; lưu xong không khoá kỳ dữ liệu và phần mềm tự động cập nhật lại giá vốn tháng hiện tại ngay.",
+    "Dùng để sửa nhanh đơn giá nhập mua của từng hoá đơn trong tháng đang mở khi gõ nhầm giá nhập. Có thể chọn bất kỳ ngày nào trong tháng hiện tại hoặc quá khứ; lưu xong hệ thống tự chạy Tính giá vốn cho toàn bộ các kỳ.",
+    "Dùng để mở khoá dữ liệu các tháng đã chạy lịch khoá sổ và đổi lại giá bán niêm yết trên máy POS. Chỉ lập được cho ngày cuối cùng của tháng hiện tại và không làm ảnh hưởng tới các kỳ Tính giá vốn tháng sau."
   ],
   "IVT-TV-13": [
-    "Thanh toán theo hoá đơn cho phép trả gộp nhiều nhà cung cấp cùng lúc, còn thanh toán vo nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ mới nhất trước.",
-    "Thanh toán theo hoá đơn chỉ dùng khi trả đủ 100% tiền phiếu nhập, còn thanh toán vo chia đều số tiền vừa nhập theo tỷ lệ phần trăm cho toàn bộ hoá đơn đang nợ.",
-    "Thanh toán vo cho phép gõ số tiền trả đích danh từng phiếu nhập mua theo ý muốn, còn thanh toán theo hoá đơn tự trừ một tổng tiền vào phiếu có giá trị lớn nhất."
+    "Thanh toán theo hoá đơn cho phép trả gộp nhiều nhà cung cấp cùng lúc; thanh toán toàn bộ (vo) nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ mới nhất trước.",
+    "Thanh toán theo hoá đơn chỉ dùng khi trả đủ 100% tiền phiếu nhập; thanh toán toàn bộ (vo) chia đều số tiền vừa nhập theo tỷ lệ phần trăm cho toàn bộ hoá đơn đang nợ.",
+    "Thanh toán toàn bộ (vo) cho phép gõ số tiền trả đích danh từng phiếu nhập mua theo ý muốn; thanh toán theo hoá đơn tự trừ một tổng tiền vào phiếu có giá trị lớn nhất."
   ],
   "IVT-TV-14": [
-    "Sơ chế gộp nhiều nguyên liệu thành 1 bán thành phẩm, theo dõi qua C03 và D02. Chế biến tách 1 nguyên liệu gốc thành nhiều phần nhỏ hơn, theo dõi qua C01 và C02.",
-    "Sơ chế tách 1 nguyên liệu gốc thành nhiều nguyên liệu nhỏ hơn, theo dõi qua A06 và A08. Chế biến chỉ dùng để lập công thức cho món bán thẳng trên POS, theo dõi qua C01 và C02.",
-    "Cả Sơ chế và Chế biến đều gộp nhiều nguyên liệu thành 1 mã thành phẩm mới; Sơ chế theo dõi qua C01 và D02 còn Chế biến theo dõi qua C02 và A08."
+    "Sơ chế gộp nhiều nguyên liệu thành 1 bán thành phẩm, theo dõi qua C03 (Hiệu quả chế biến) và D02 (Giá thành chế biến). Chế biến tách 1 nguyên liệu gốc thành nhiều phần nhỏ hơn, theo dõi qua C01 (Tỷ lệ thu hồi) và C02 (Hiệu quả sơ chế).",
+    "Sơ chế tách 1 nguyên liệu gốc thành nhiều nguyên liệu nhỏ hơn, theo dõi qua A06 (Xuất nhập tồn) và A08 (Tỷ lệ hao hụt). Chế biến dùng để lập công thức cho món bán thẳng trên POS, theo dõi qua C01 (Tỷ lệ thu hồi) và C02 (Hiệu quả sơ chế).",
+    "Cả Sơ chế và Chế biến đều gộp nhiều nguyên liệu thành 1 mã thành phẩm mới; Sơ chế theo dõi qua C01 (Tỷ lệ thu hồi) và D02 (Giá thành chế biến), còn Chế biến theo dõi qua C02 (Hiệu quả sơ chế) và A08 (Tỷ lệ hao hụt)."
   ],
   "IVT-TV-15": [
-    "Kho nhận phải tự lập phiếu Xuất trả cho phần thiếu để trừ công nợ. Nếu cần huỷ cả luồng điều chuyển phải huỷ theo thứ tự: Xuất điều chuyển -> Nhập điều chuyển -> Nhập thu hồi.",
-    "Hệ thống tự động trả phần chênh lệch về tồn kho xuất ngay khi bên nhận bấm Nhập kho mà không cần thao tác thu hồi. Khi sai chỉ cần huỷ phiếu Xuất điều chuyển là tự huỷ cả luồng.",
-    "Kho nhận vào Đơn hàng chờ thu hồi bấm Thu hồi để trả phần thiếu về kho xuất. Nếu cần huỷ cả luồng phải huỷ theo thứ tự: Nhập thu hồi -> Xuất điều chuyển -> Nhập điều chuyển."
+    "Kho nhận tự lập phiếu Xuất trả cho phần thiếu để trừ công nợ giữa hai kho. Khi huỷ cả luồng điều chuyển phải theo thứ tự: Xuất điều chuyển -> Nhập điều chuyển -> Nhập thu hồi.",
+    "Hệ thống tự trả phần chênh lệch về tồn kho xuất ngay khi bên nhận bấm Nhập kho mà không cần thu hồi. Khi sai chỉ cần huỷ phiếu Xuất điều chuyển là tự huỷ cả luồng.",
+    "Kho nhận vào Đơn hàng chờ thu hồi bấm Thu hồi để trả phần thiếu về kho xuất. Khi huỷ cả luồng điều chuyển phải theo thứ tự: Nhập thu hồi -> Xuất điều chuyển -> Nhập điều chuyển."
   ],
   "IVT-HN-1-01": [
     "Khách dùng POS PC lấy tại mục Quản lý tài khoản > Mã doanh nghiệp trên trang fabi.ipos.vn. Khách dùng POS FABi liên hệ tổng đài 1900 4766 nhánh 2 để được cấp mã.",
@@ -116,7 +116,7 @@
   ],
   "IVT-HN-3-03": [
     "Mở trực tiếp bảng giá sai để sửa lại đơn giá mới rồi lưu lại, sau đó vào Kế toán > Tính giá vốn chạy lại cho tháng đó.",
-    "Bấm Xoá hẳn dòng bảng giá bị sai trong Danh mục để tránh trùng lịch sử, rồi tạo lại bảng giá mới với đơn giá đúng.",
+    "Bấm Xoá hẳn dòng bảng giá bị sai trong Danh mục > Bảng giá để tránh trùng lịch sử, rồi tạo lại bảng giá mới với đơn giá đúng.",
     "Giữ nguyên trạng thái Hoạt động của bảng giá sai, vào Kiểm kê > Điều chỉnh giá trị tồn kho nhập lại đơn giá đúng."
   ],
   "IVT-HN-4-01": [
@@ -135,14 +135,14 @@
     "Chưa kiểm tra tạm khoá phiếu không cho kế toán xem, Kiểm tra sau là phiếu đã đối chiếu xong khớp hoá đơn, còn Đã kiểm tra là trạng thái chờ người duyệt lại."
   ],
   "IVT-HN-5-01": [
-    "Kiểm tra danh mục hàng hoá xem món Thành phẩm đã bật Theo dõi tồn kho chưa, và kiểm tra xem đã bấm nút Cập nhật giá trong công thức chế biến chưa.",
+    "Kiểm tra Danh mục > Hàng hoá xem món Thành phẩm đã bật Theo dõi tồn kho chưa, và xem đã bấm nút Cập nhật giá trong Công thức chế biến chưa.",
     "Kiểm tra Thiết lập > Định mức tồn kho xem tồn tối thiểu có bằng 0 không, và kiểm tra Kế toán > Tính giá vốn đã chạy cho tháng hiện tại chưa.",
     "Kiểm tra xem món bán đã được phân vào loại Ghi chú chưa, và kiểm tra Thiết lập > Hệ thống đã bật Có người phụ trách duyệt yêu cầu mua hàng chưa."
   ],
   "IVT-HN-5-02": [
-    "Chỉ cần bấm Lưu công thức chế biến là hệ thống tự động trừ lại tồn kho toàn bộ hoá đơn POS cũ của món đó, không cần vào Xuất bán POS.",
-    "Vào Xuất bán POS > Đồng bộ lại, bỏ trống mục Chọn món bán và không tích Đồng bộ lại hoá đơn đã có để tránh ghi đè hoá đơn trong tab Đã đồng bộ.",
-    "Phải xoá các hoá đơn chứa món đó ở tab Đã đồng bộ, tắt Theo dõi tồn kho của nguyên vật liệu rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại."
+    "Chỉ cần bấm Lưu công thức chế biến là hệ thống tự động trừ lại tồn kho toàn bộ hoá đơn POS cũ của món đó, không cần vào Bán hàng > Xuất bán POS.",
+    "Vào Bán hàng > Xuất bán POS > Đồng bộ lại, bỏ trống Chọn món bán và không tích Đồng bộ lại hoá đơn đã có để tránh ghi đè tab Đã đồng bộ.",
+    "Xoá các hoá đơn chứa món đó ở tab Đã đồng bộ, tắt Theo dõi tồn kho của nguyên vật liệu rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại."
   ],
   "IVT-HN-5-03": [
     "Có, nút Cập nhật giá sẽ ghi nhận trực tiếp giá cost vừa cập nhật làm giá thành thực tế trên toàn bộ báo cáo kho và giá vốn cuối tháng.",
@@ -162,22 +162,22 @@
   "IVT-HN-6-03": [
     "Phiếu điều chỉnh không khoá dữ liệu kỳ cũ và hệ thống tự động tính lại luôn giá vốn cho tháng hiện tại ngay sau khi bấm Lưu phiếu.",
     "Người dùng cần quay lại chạy Tính giá vốn cho chính tháng đã điều chỉnh; tháng hiện tại sẽ tự nhận đơn giá mới mà không cần chạy lại.",
-    "Sau khi lập phiếu điều chỉnh cần vào Xuất bán POS bấm Đồng bộ lại hoá đơn đã có của tháng trước, không cần vào Kế toán > Tính giá vốn."
+    "Sau khi lập phiếu điều chỉnh cần vào Bán hàng > Xuất bán POS bấm Đồng bộ lại hoá đơn đã có của tháng trước, không cần vào Kế toán > Tính giá vốn."
   ],
   "IVT-HN-7-01": [
-    "Hệ thống tự phân bổ số tiền thanh toán cho các hoá đơn phát sinh từ gần nhất đến xa nhất, ưu tiên trừ nợ mới nhất trước.",
-    "Hệ thống sắp xếp các hoá đơn theo số tiền từ nhỏ nhất đến lớn nhất để trừ hết các phiếu giá trị thấp trước.",
-    "Hệ thống chia đều số tiền thanh toán theo tỷ lệ phần trăm cho toàn bộ các hoá đơn đang còn công nợ của nhà cung cấp."
+    "Hệ thống tự phân bổ số tiền cho các hoá đơn từ gần nhất đến xa nhất. Nợ mới được trừ trước.",
+    "Hệ thống sắp xếp các hoá đơn theo số tiền từ nhỏ đến lớn để trừ hết phiếu giá trị thấp trước.",
+    "Hệ thống chia đều số tiền thanh toán theo tỷ lệ phần trăm cho toàn bộ các hoá đơn đang nợ."
   ],
   "IVT-HN-7-02": [
     "Hệ thống tự động đổi ngày hoá đơn sang ngày đầu tiên của tháng chưa khoá sổ rồi đẩy vào tab Đã đồng bộ và trừ tồn kho.",
     "Hoá đơn vẫn vào tab Đã đồng bộ bình thường và tự trừ tồn kho vào kỳ đã khoá sổ nhưng không hạch toán giá vốn.",
-    "Hệ thống từ chối nhận dữ liệu và xoá hẳn hoá đơn đó khỏi Xuất bán POS nên không xuất hiện ở cả hai tab Đã đồng bộ và Chưa đồng bộ."
+    "Hệ thống từ chối nhận dữ liệu và xoá hẳn hoá đơn đó khỏi Bán hàng > Xuất bán POS, không hiện ở cả hai tab."
   ],
   "IVT-HN-7-03": [
-    "Có, hệ thống bỏ qua bước Tính giá vốn lỗi và vẫn chạy tiếp Khoá sổ kho theo đơn giá cũ.",
-    "Có, hệ thống tự gán giá vốn bằng 0 cho các mã lỗi để hoàn tất Khoá sổ kho đúng lịch 02:30.",
-    "Không, vì lịch tự chạy thực hiện Khoá sổ kho trước rồi mới chạy Tính giá vốn ở bước cuối cùng."
+    "Có, hệ thống bỏ qua bước Tính giá vốn lỗi và vẫn khoá sổ kho theo đơn giá cũ.",
+    "Có, hệ thống tự gán giá vốn bằng 0 cho các mã lỗi để khoá sổ kho đúng 02:30.",
+    "Không, vì lịch tự chạy thực hiện Khoá sổ kho trước rồi mới Tính giá vốn sau."
   ],
   "IVT-HN-8-01": [
     "Bắt buộc phải bấm Huỷ phiếu đang Chờ nhập đó, sau đó bấm Sao chép tạo lại một phiếu mới từ đầu với số lượng đúng.",
@@ -185,8 +185,8 @@
     "Chỉ sửa được phần ghi chú trên phiếu đang Chờ nhập; nếu sai số lượng thực tế hoặc đơn vị tính thì phải lập thêm phiếu xuất bù."
   ],
   "IVT-HN-8-02": [
-    "So sánh doanh thu bán món trên POS với tổng giá trị nguyên liệu xuất kho để tính ra tỷ lệ lãi gộp theo công thức.",
-    "So sánh số lượng Bán thành phẩm tồn đầu kỳ với số lượng Bán thành phẩm tồn cuối kỳ để tính định mức tồn tối thiểu.",
+    "So sánh doanh thu bán món trên POS với tổng giá trị nguyên liệu xuất kho trong kỳ để tính tỷ lệ lãi gộp theo công thức.",
+    "So sánh số lượng BTP tồn đầu kỳ với số lượng BTP tồn cuối kỳ trong tháng để tính ra định mức tồn kho tối thiểu.",
     "So sánh đơn giá ước tính khi bấm Cập nhật giá với đơn giá mua ngoài của nhà cung cấp trên phiếu nhập mua gần nhất."
   ],
   "IVT-HN-8-03": [
@@ -196,7 +196,7 @@
   ],
   "IVT-HN-9-01": [
     "Hệ thống tự mặc định hình thức chuyển hàng từ kho cung ứng xuống kho nhận là Điều chuyển nội bộ và không phát sinh công nợ.",
-    "Hệ thống báo lỗi thiếu hình thức đáp ứng ở Danh mục Nhà cung cấp và không cho tạo phiếu xuất từ Đặt hàng nội bộ.",
+    "Hệ thống báo lỗi thiếu hình thức đáp ứng ở Danh mục > Nhà cung cấp và không cho tạo phiếu xuất từ Đặt hàng nội bộ.",
     "Hệ thống tự động huỷ Đặt hàng nội bộ và chuyển đơn sang dạng Đặt mua hàng (PO) gửi tới nhà cung cấp bên ngoài."
   ],
   "IVT-HN-9-02": [
@@ -211,98 +211,98 @@
   ],
   "IVT-HL-01": {
     "nguyen_nhan": [
-      "Do kế toán chưa chạy Tính giá vốn cuối tháng hoặc chưa bật lịch khoá sổ kho, khiến hoá đơn POS tạm nằm ở tab Chưa đồng bộ chờ chốt đơn giá.",
-      "Do món Thành phẩm đang tắt Theo dõi tồn kho và chưa khai báo định mức tồn tối thiểu trong Thiết lập > Định mức tồn kho nên hệ thống không nhận diện được.",
-      "Do kho đang dùng gói Standard hoặc tài khoản thu ngân trên POS chưa được cấp quyền Duyệt chứng từ trong Thiết lập > Chức vụ nên hoá đơn bị chặn lại."
+      "Kế toán chưa chạy Tính giá vốn cuối tháng hoặc chưa bật lịch khoá sổ kho, khiến các hoá đơn bán hàng POS tạm nằm lại ở tab Chưa đồng bộ chờ chốt đơn giá.",
+      "Món Thành phẩm đang tắt Theo dõi tồn kho và chưa khai báo định mức tồn tối thiểu trong Thiết lập > Định mức tồn kho nên hệ thống chưa nhận diện được công thức.",
+      "Kho đang dùng gói Standard hoặc tài khoản thu ngân trên POS chưa được cấp quyền Duyệt chứng từ trong Thiết lập > Chức vụ nên hoá đơn bị chặn lại không đồng bộ."
     ],
     "huong_xu_ly": [
-      "Vào Danh mục > Hàng hoá bật nút Theo dõi tồn kho cho tất cả món Thành phẩm chưa trừ, đặt ngày áp dụng công thức từ tháng sau rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại.",
-      "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ xoá hết các hoá đơn lỗi rồi lập một phiếu Xuất khác bù tổng lượng nguyên vật liệu, sau đó kiểm kê lại kho vào cuối ngày.",
-      "Vào Thiết lập > Định mức tồn kho nhập lại tồn tối thiểu bằng 0, chuyển toàn bộ món lỗi từ Thành phẩm sang Hàng bán thẳng rồi khởi động lại máy POS để tự đẩy đơn mới."
+      "Vào Danh mục > Hàng hoá, bật nút Theo dõi tồn kho cho tất cả món Thành phẩm chưa trừ tồn trong tháng. Đặt lại ngày áp dụng công thức từ tháng sau rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại cho toàn bộ kho.",
+      "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ, xoá hết các hoá đơn đang báo lỗi thiếu công thức. Lập một phiếu Xuất khác bù tổng lượng nguyên vật liệu thiếu, sau đó tiến hành kiểm kê lại toàn bộ kho vào cuối ngày.",
+      "Vào Thiết lập > Định mức tồn kho, nhập lại tồn tối thiểu bằng 0 cho các món đang báo lỗi. Chuyển toàn bộ món từ loại Thành phẩm sang Hàng bán thẳng rồi khởi động lại máy POS để phần mềm tự đẩy đơn bán mới về."
     ]
   },
   "IVT-HL-02": {
     "nguyen_nhan": [
-      "Mã Thành phẩm trong Danh mục hàng hoá đang tắt Theo dõi tồn kho nên phần mềm bỏ qua bước trừ kho khi chuyển hoá đơn sang tab Đã đồng bộ.",
-      "Người dùng chưa bấm nút Cập nhật giá trong màn hình Công thức chế biến nên giá thành bằng 0 và hệ thống không trừ tồn nguyên vật liệu.",
-      "Do trong tháng chưa phát sinh phiếu nhập mua hoặc phiếu Kiểm kê cho các nguyên vật liệu cấu thành nên phần mềm giữ nguyên tồn kho ở mức ban đầu."
+      "Mã Thành phẩm trong Danh mục > Hàng hoá đang tắt Theo dõi tồn kho, khiến phần mềm bỏ qua bước trừ kho khi chuyển hoá đơn sang tab Đã đồng bộ.",
+      "Người dùng chưa bấm nút Cập nhật giá trong màn hình Sản xuất > Công thức chế biến, làm giá thành bằng 0 và hệ thống không trừ tồn nguyên vật liệu.",
+      "Trong tháng chưa phát sinh phiếu nhập mua hoặc phiếu Kiểm kê cho các nguyên vật liệu cấu thành, nên phần mềm giữ nguyên tồn kho ở mức ban đầu."
     ],
     "huong_xu_ly": [
-      "Vào Danh mục > Hàng hoá tìm món Thành phẩm bật Theo dõi tồn kho, đồng thời tắt Theo dõi tồn kho ở các nguyên vật liệu con rồi chạy lại Tính giá vốn.",
-      "Vào Danh mục > Hàng hoá tìm món Thành phẩm tắt Theo dõi tồn kho, rồi vào Xuất bán POS bấm Đồng bộ lại nhưng bỏ trống ô Đồng bộ lại hoá đơn đã có để tránh trùng.",
-      "Chuyển mã Thành phẩm sang loại Ghi chú trong Danh mục > Hàng hoá, sau đó lập phiếu Xuất chế biến thủ công theo tổng số lượng món đã bán trong tháng."
+      "Vào Danh mục > Hàng hoá, tìm món Thành phẩm bật Theo dõi tồn kho và lưu lại. Đồng thời tắt Theo dõi tồn kho ở các nguyên vật liệu con rồi vào Kế toán > Tính giá vốn bấm Chạy tính giá lại.",
+      "Vào Danh mục > Hàng hoá, tìm món Thành phẩm tắt Theo dõi tồn kho và lưu lại. Sau đó vào Bán hàng > Xuất bán POS bấm Đồng bộ lại nhưng bỏ trống ô Đồng bộ lại hoá đơn đã có để tránh trùng phiếu.",
+      "Vào Danh mục > Hàng hoá, chuyển mã Thành phẩm sang loại Ghi chú rồi bấm lưu lại. Sau đó vào Sản xuất > Xuất chế biến lập phiếu xuất kho thủ công theo tổng số lượng món đã bán trong tháng."
     ]
   },
   "IVT-HL-03": {
     "nguyen_nhan": [
-      "Do mã Thành phẩm dùng nguyên vật liệu đó đang tắt Theo dõi tồn kho hoặc chưa bấm nút Cập nhật giá trong màn hình Công thức chế biến.",
-      "Do chưa khai báo tồn kho tối thiểu trong Thiết lập > Định mức tồn kho và chưa bật cấu hình Định lượng nhiều cấp khi bán món tại POS.",
-      "Do phiếu nhập mua hàng vẫn còn công nợ chưa lập phiếu thanh toán cho nhà cung cấp và chứng từ vẫn đang ở trạng thái Chưa kiểm tra."
+      "Mã Thành phẩm dùng nguyên vật liệu đó đang tắt Theo dõi tồn kho hoặc chưa bấm nút Cập nhật giá trong màn hình Sản xuất > Công thức chế biến.",
+      "Người dùng chưa khai báo tồn kho tối thiểu trong Thiết lập > Định mức tồn kho và chưa bật cấu hình Định lượng nhiều cấp khi bán món tại POS.",
+      "Phiếu nhập mua hàng vẫn còn công nợ chưa lập phiếu thanh toán cho nhà cung cấp và chứng từ vẫn đang ở trạng thái Chưa kiểm tra."
     ],
     "huong_xu_ly": [
-      "Vào ngay Kiểm kê > Điều chỉnh giá trị tồn kho chọn ngày hiện tại rồi nhập lại đơn giá chuẩn, sau đó bấm Lưu mà không cần kiểm tra lại Thẻ kho hay phiếu cũ.",
-      "Mở Báo cáo > C03 - Hiệu quả chế biến để đối chiếu lại công thức, sau đó bấm nút Cập nhật giá trên từng món ăn để hệ thống tự tính lại giá vốn.",
-      "Vào Danh mục > Hàng hoá xoá bảng giá đang Hoạt động của mã hàng đó rồi vào Xuất bán POS bấm Đồng bộ lại hoá đơn đã có cho cả kỳ."
+      "Vào Kiểm kê > Điều chỉnh giá trị tồn kho, chọn ngày hiện tại rồi nhập lại đơn giá chuẩn của mặt hàng. Bấm Lưu ngay mà không cần kiểm tra lại Thẻ kho hay rà soát các phiếu nhập xuất cũ.",
+      "Mở Báo cáo > C03 - Hiệu quả chế biến để đối chiếu lại công thức từng món ăn trong tháng. Bấm nút Cập nhật giá trong Sản xuất > Công thức chế biến để hệ thống tự tính lại giá vốn.",
+      "Vào Danh mục > Bảng giá, xoá bảng giá đang Hoạt động của mã hàng đó rồi lưu lại thay đổi. Sau đó vào Bán hàng > Xuất bán POS bấm Đồng bộ lại hoá đơn đã có cho cả kỳ để áp lại giá vốn."
     ]
   },
   "IVT-HL-04": {
     "nguyen_nhan": [
-      "Do tất cả chứng từ tháng trước đã được đánh dấu trạng thái Kiểm tra sau trong Kế toán > Kiểm tra chứng từ nên hệ thống khoá đồng bộ POS.",
-      "Do kho đã hết hạn 30 ngày dùng thử gói Pro và chuyển về gói Standard nên phần mềm tự động khoá toàn bộ dữ liệu tháng trước.",
-      "Do tài khoản đang đăng nhập chưa có quyền DUYỆT trong Thiết lập > Chức vụ nên bị chặn thao tác với mọi hoá đơn POS cũ hơn 7 ngày."
+      "Tất cả chứng từ tháng trước đã được đánh dấu trạng thái Kiểm tra sau trong Kế toán > Kiểm tra chứng từ nên hệ thống khoá đồng bộ POS.",
+      "Kho đã hết hạn 30 ngày dùng thử gói Pro và chuyển về gói Standard nên phần mềm tự động khoá toàn bộ dữ liệu của tháng trước đó.",
+      "Tài khoản đang đăng nhập chưa có quyền DUYỆT trong Thiết lập > Chức vụ nên bị chặn thao tác với mọi hoá đơn POS cũ hơn 7 ngày."
     ],
     "huong_xu_ly": [
-      "Vào Kiểm kê > Điều chỉnh giá trị tồn kho lập ngay một phiếu cho ngày hiện tại để hệ thống tự mở khoá sổ tháng trước rồi quay lại đồng bộ hoá đơn POS.",
-      "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ bấm Sao chép các hoá đơn cũ sang ngày hiện tại để lùi ra khỏi mốc khoá sổ rồi bấm Đồng bộ lại.",
-      "Vào Thiết lập > Kế hoạch tự động tắt lịch chạy lúc 02:30 sáng và bấm Lưu lại; hệ thống sẽ tự động mở khoá ngay toàn bộ các tháng đã khoá trước đó."
+      "Vào Kiểm kê > Điều chỉnh giá trị tồn kho, lập ngay một phiếu cho ngày hiện tại để tự động mở khoá sổ tháng trước. Sau đó quay lại Bán hàng > Xuất bán POS bấm Đồng bộ lại hoá đơn đã có.",
+      "Vào Bán hàng > Xuất bán POS > tab Chưa đồng bộ, bấm Sao chép các hoá đơn cũ sang ngày hiện tại để lùi ra khỏi mốc khoá sổ. Sau đó tích chọn tất cả các hoá đơn rồi bấm Đồng bộ lại ngay.",
+      "Vào Thiết lập > Kế hoạch tự động, tắt lịch chạy tự động lúc 02:30 sáng và bấm Lưu lại thiết lập. Hệ thống sẽ tự động mở khoá ngay toàn bộ các tháng đã khoá sổ trước đó để sửa phiếu."
     ]
   },
   "IVT-HL-05": {
     "nguyen_nhan": [
-      "Do khi tạo phiếu Kiểm kê cho ngày hiện tại hệ thống mặc định chốt tồn vào lúc 00:00 đầu ngày thay vì giờ thực tế nên lệch với báo cáo A06.",
-      "Do kế toán chưa vào Kế toán > Tính giá vốn bấm Chạy tính giá lại trước giờ kiểm kê nên số lượng tồn hệ thống trên phiếu kiểm kê chưa cộng nhập mua.",
-      "Do các mã Hàng bán thẳng đang bật Theo dõi tồn kho khiến cột tồn hệ thống trên phiếu Kiểm kê cộng dồn thêm cả số lượng Thành phẩm từ POS."
+      "Khi tạo phiếu Kiểm kê cho ngày hiện tại, hệ thống mặc định chốt tồn vào lúc 00:00 đầu ngày thay vì giờ thực tế nên lệch với báo cáo A06.",
+      "Kế toán chưa vào Kế toán > Tính giá vốn bấm Chạy tính giá lại trước giờ kiểm kê nên cột tồn hệ thống trên phiếu kiểm kê chưa cộng nhập mua.",
+      "Các mã Hàng bán thẳng đang bật Theo dõi tồn kho khiến cột tồn hệ thống trên phiếu Kiểm kê cộng dồn thêm cả số lượng Thành phẩm từ POS."
     ],
     "huong_xu_ly": [
-      "Mở phiếu kiểm kê mới đang bị lệch bấm Sao chép thành một phiếu kiểm kê thứ ba, lưu nháp rồi mới quay lại Huỷ cả hai phiếu kiểm kê cũ trước đó.",
-      "Giữ nguyên phiếu kiểm kê đang mở, sửa trực tiếp số liệu ở cột tồn hệ thống cho khớp báo cáo A06 rồi bấm Lưu lại để chốt tồn kho.",
-      "Không cần huỷ phiếu kiểm kê bị lệch; vào Kiểm kê > Điều chỉnh giá trị tồn kho nhập bù phần chênh lệch số lượng rồi chạy lại Tính giá vốn."
+      "Mở phiếu kiểm kê mới đang bị lệch, bấm Sao chép thành một phiếu kiểm kê thứ ba và lưu nháp trước. Sau đó mới quay lại bấm Huỷ cả hai phiếu kiểm kê cũ đã lập trước đó.",
+      "Giữ nguyên phiếu kiểm kê đang mở, sửa trực tiếp số liệu ở cột tồn hệ thống trên lưới cho khớp báo cáo A06. Cuối cùng bấm Lưu lại để phần mềm tự động chốt tồn kho mới.",
+      "Không cần huỷ phiếu kiểm kê đang bị lệch tồn hệ thống. Vào Kiểm kê > Điều chỉnh giá trị tồn kho nhập bù phần chênh lệch số lượng, rồi vào Kế toán > Tính giá vốn chạy lại."
     ]
   },
   "IVT-HL-06": {
     "nguyen_nhan": [
-      "Do đã bật cấu hình Có người phụ trách duyệt yêu cầu mua hàng nhưng trong Danh mục chưa tạo Bảng giá bán nội bộ cho kho Cửa hàng.",
-      "Do mặt hàng trong phiếu Yêu cầu mua hàng chưa được khai báo Công thức chế biến hoặc đang tắt Theo dõi tồn kho trong Danh mục > Hàng hoá.",
-      "Do kho Cửa hàng chưa điền trường Số điện thoại ở Danh mục > Kho hàng nên không thể tự sinh phiếu Đặt mua hàng (PO) sang kho tổng."
+      "Đã bật cấu hình Có người phụ trách duyệt yêu cầu mua hàng nhưng trong Danh mục > Bảng giá chưa tạo Bảng giá bán nội bộ cho kho Cửa hàng.",
+      "Mặt hàng trong phiếu Yêu cầu mua hàng chưa được khai báo trong Sản xuất > Công thức chế biến hoặc đang tắt Theo dõi tồn kho trong Danh mục > Hàng hoá.",
+      "Kho Cửa hàng chưa điền trường Số điện thoại ở Danh mục > Kho hàng nên hệ thống không thể tự sinh phiếu Đặt mua hàng (PO) gửi sang kho tổng."
     ],
     "huong_xu_ly": [
-      "Vào Danh mục > Kho hàng điền đầy đủ Số điện thoại cho kho Cửa hàng, sau đó bật Theo dõi tồn kho cho toàn bộ nguyên vật liệu rồi tạo lại Yêu cầu mua hàng.",
-      "Vào Thiết lập > Hệ thống tắt ô Có người phụ trách duyệt yêu cầu mua hàng, sau đó bỏ qua Đặt hàng > Cung ứng hàng hoá mà tạo thẳng Đặt mua hàng (PO).",
-      "Bật Có người phụ trách duyệt yêu cầu mua hàng để hệ thống bỏ qua bước khai báo ở Đặt hàng > Cung ứng hàng hoá và tự chọn nhà cung cấp ngẫu nhiên."
+      "Vào Danh mục > Kho hàng, điền đầy đủ Số điện thoại cho kho Cửa hàng rồi lưu lại thông tin. Bật Theo dõi tồn kho cho toàn bộ nguyên vật liệu trong Danh mục > Hàng hoá rồi tạo lại Yêu cầu mua hàng.",
+      "Vào Thiết lập > Hệ thống, tắt ô Có người phụ trách duyệt yêu cầu mua hàng rồi bấm lưu lại. Bỏ qua bước khai báo ở Đặt hàng > Cung ứng hàng hoá mà tạo thẳng Đặt mua hàng (PO) gửi nhà cung cấp.",
+      "Vào Thiết lập > Hệ thống, bật Có người phụ trách duyệt yêu cầu mua hàng để bỏ qua bước khai báo ở Đặt hàng > Cung ứng hàng hoá. Quay lại tạo Yêu cầu mua hàng để hệ thống tự chọn nhà cung cấp."
     ]
   },
   "IVT-HL-07": {
     "nguyen_nhan": [
-      "Do người dùng chưa vào Danh mục > Nhà cung cấp để tạo thủ công mã nhà cung cấp nội bộ trước khi vào Danh mục > Kho hàng tạo kho tổng.",
-      "Do tài khoản chưa được gán vào chức vụ có quyền DUYỆT trong Thiết lập > Chức vụ hoặc chưa cài đặt Thiết lập > Định mức tồn kho.",
-      "Do chưa gọi tổng đài kỹ thuật 1900 4766 nhánh 3 để bật tính năng Định lượng nhiều cấp nên nút tạo Kho tổng bị ẩn đi."
+      "Người dùng chưa vào Danh mục > Nhà cung cấp để tạo thủ công mã nhà cung cấp nội bộ trước khi vào Danh mục > Kho hàng tạo kho tổng.",
+      "Tài khoản chưa được gán vào chức vụ có quyền DUYỆT trong Thiết lập > Chức vụ hoặc chưa cài đặt trong Thiết lập > Định mức tồn kho.",
+      "Chưa gọi tổng đài kỹ thuật 1900 4766 nhánh 3 để bật tính năng Định lượng nhiều cấp nên nút tạo mới Kho tổng đang bị ẩn đi."
     ],
     "huong_xu_ly": [
-      "Vào Danh mục > Nhà cung cấp bấm Thêm mới tạo mã nhà cung cấp nội bộ trước, sau đó quay lại Danh mục > Kho hàng tạo kho tổng mà không cần điền Số điện thoại.",
-      "Vào Thiết lập > Chứng từ bật chức năng Lưu chờ duyệt, sau đó vào Danh mục > Kho hàng chọn nhân bản kho cửa hàng sẵn có thành Kho tổng.",
-      "Vào Thiết lập > Hệ thống tắt cấu hình Có kho tổng để mở khoá danh mục, rồi gọi tổng đài 1900 4766 nhánh 2 xin cấp lại Mã công ty mới."
+      "Vào Danh mục > Nhà cung cấp, bấm Thêm mới tạo mã nhà cung cấp nội bộ trước rồi lưu lại. Quay lại Danh mục > Kho hàng tạo kho tổng mà không cần điền Số điện thoại.",
+      "Vào Thiết lập > Chứng từ, bật chức năng Lưu chờ duyệt cho toàn bộ phiếu điều chuyển rồi lưu lại. Sau đó vào Danh mục > Kho hàng chọn nhân bản kho cửa hàng sẵn có thành Kho tổng.",
+      "Vào Thiết lập > Hệ thống, tắt cấu hình Có kho tổng để mở khoá danh mục kho hàng rồi lưu lại. Gọi tổng đài 1900 4766 nhánh 2 xin cấp lại Mã công ty mới cho cửa hàng."
     ]
   },
   "IVT-HL-08": {
     "nguyen_nhan": [
-      "Do kỳ dữ liệu chứa bảng giá hoặc quy đổi đó đã chạy lịch Khoá sổ kho lúc 02:30 hoặc đã được đánh dấu Đã kiểm tra chứng từ.",
-      "Do tài khoản đang đăng nhập thuộc chức vụ không có quyền DUYỆT nên hệ thống ẩn nút Sửa và Xoá ở chi tiết Quy đổi đơn vị tính và Bảng giá.",
-      "Do kho đang dùng gói Standard nên tính năng Sửa và Xoá quy đổi đơn vị tính và Bảng giá bị khoá; chỉ gói Pro mới mở hai nút này."
+      "Kỳ dữ liệu chứa bảng giá hoặc quy đổi đó đã chạy lịch Khoá sổ kho lúc 02:30 hoặc đã được đánh dấu Đã kiểm tra chứng từ.",
+      "Tài khoản đang đăng nhập thuộc chức vụ không có quyền DUYỆT nên hệ thống ẩn nút Sửa và Xoá ở chi tiết Quy đổi đơn vị tính và Bảng giá.",
+      "Kho đang dùng gói Standard nên tính năng Sửa và Xoá quy đổi đơn vị tính và Bảng giá bị khoá; chỉ gói Pro mới mở hai nút này."
     ],
     "huong_xu_ly": [
-      "Giữ nguyên dòng quy đổi hoặc bảng giá bị sai ở trạng thái Hoạt động rồi bấm Thêm mới một dòng đúng; hệ thống tự động lấy dòng có đơn giá thấp hơn.",
-      "Vào Kiểm kê > Điều chỉnh giá trị tồn kho lập phiếu điều chỉnh cho mặt hàng đó để hệ thống tự ghi đè lại đơn giá trong Bảng giá và hệ số quy đổi.",
-      "Tìm huỷ toàn bộ các phiếu nhập mua và hoá đơn POS đã phát sinh dùng quy đổi đó để làm hiện lại nút Sửa và Xoá, sau đó chỉnh sửa trực tiếp trên dòng cũ."
+      "Giữ nguyên dòng quy đổi hoặc bảng giá bị sai ở trạng thái Hoạt động rồi bấm Thêm mới tạo dòng đúng. Hệ thống sẽ tự động lấy dòng có đơn giá thấp hơn khi lập phiếu.",
+      "Vào Kiểm kê > Điều chỉnh giá trị tồn kho, lập phiếu điều chỉnh cho mặt hàng đó rồi bấm Lưu. Hệ thống sẽ tự ghi đè lại đơn giá trong Bảng giá và hệ số quy đổi.",
+      "Tìm huỷ toàn bộ các phiếu nhập mua và hoá đơn POS đã phát sinh dùng quy đổi đó để làm hiện lại nút Sửa và Xoá. Sau đó mở lại dòng cũ để chỉnh sửa trực tiếp."
     ]
   }
 }
