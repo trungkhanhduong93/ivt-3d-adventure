@@ -98,6 +98,16 @@
        "id": "ACC-HN-12-05",
        "hoi": "Lập phiếu chuyển quỹ từ tiền mặt sang ngân hàng tác động thế nào lên Sổ quỹ, Tổng tồn quỹ và Chi phí hoạt động?",
        "dap_an": "Sổ quỹ tiền mặt ghi giảm và Sổ ngân hàng ghi tăng cùng số tiền; Tổng tồn quỹ và Chi phí hoạt động không đổi."
+      },
+      {
+       "id": "ACC-HN-12-06",
+       "hoi": "Trên Sổ quỹ tiền mặt, số tồn ở mỗi dòng tính thế nào, và dòng tổng cộng ở Danh sách thu chi cộng những phiếu nào?",
+       "dap_an": "Tồn mỗi dòng bằng tồn dòng trước cộng thu trừ chi, dòng cuối bằng số dư quỹ. Dòng tổng cộng chỉ cộng các phiếu đang hiện theo bộ lọc."
+      },
+      {
+       "id": "ACC-HN-12-07",
+       "hoi": "Khách hàng trả tiền cho bill ghi nợ bán trên FABi thì lập phiếu gì, và doanh thu tháng có tăng thêm không?",
+       "dap_an": "Lập phiếu thu nợ khách hàng, chọn khách, bill nợ và quỹ nhận tiền. Công nợ khách giảm, quỹ tăng; doanh thu, lãi lỗ không đổi vì đã ghi lúc bán."
       }
      ]
     },
@@ -139,6 +149,11 @@
        "id": "ACC-HN-13-07",
        "hoi": "Nếu bấm đóng bỏ qua gợi ý tạo thẻ khi vừa lưu phiếu chi phân bổ nhiều kỳ thì vào đâu để tạo lại thẻ?",
        "dap_an": "Vào màn Chi phí phân bổ, mở khối Khoản chờ tạo thẻ để chọn phiếu chi đó và bấm tạo thẻ chi phí phân bổ."
+      },
+      {
+       "id": "ACC-HN-13-08",
+       "hoi": "Trên ứng dụng điện thoại, lập phiếu chi trả nợ nhà cung cấp thì số tiền thanh toán mặc định là bao nhiêu, có trả vượt được không?",
+       "dap_an": "Ứng dụng hiện các phiếu mua còn nợ, số thanh toán mặc định bằng công nợ còn lại và không cho trả vượt. Lưu xong công nợ giảm, web thấy phiếu chi ngay."
       }
      ]
     },
@@ -180,6 +195,11 @@
        "id": "ACC-HN-14-07",
        "hoi": "Khách chọn loại hình Doanh nghiệp trên gói Standard thì phần mềm hiển thị mẫu sổ doanh thu nào theo TT58/2026?",
        "dap_an": "Chỉ hiển thị Sổ doanh thu bán hàng S1-DNSN; các mẫu sổ doanh nghiệp khác không hiện ở gói Standard."
+      },
+      {
+       "id": "ACC-HN-14-08",
+       "hoi": "Xuất Excel hoặc PDF một sổ sách, hay ẩn dòng không phát sinh và tuỳ chỉnh cột, thì số liệu trên sổ có thay đổi không?",
+       "dap_an": "Không. File xuất ra có số bằng màn hình, đủ dòng cuối và số ở dạng số; ẩn dòng hay chọn cột chỉ đổi cách hiện, lựa chọn được lưu lại."
       }
      ]
     },
@@ -226,6 +246,11 @@
        "id": "ACC-HN-15-08",
        "hoi": "Nhân viên chỉ được cấp quyền cửa hàng CH1 và phân hệ Thu chi có vào được Kho bằng cách gõ thẳng URL không?",
        "dap_an": "Không. Nhân viên chỉ thấy số liệu cửa hàng CH1 và phân hệ Thu chi; gõ thẳng đường dẫn URL màn hình khác sẽ bị chặn."
+      },
+      {
+       "id": "ACC-HN-15-09",
+       "hoi": "Tài khoản gói Standard gõ 'công thức chế biến' vào ô Tìm kiếm trên ứng dụng điện thoại thì có ra màn hình đó không?",
+       "dap_an": "Không. Tìm kiếm chỉ ra màn hình, chứng từ của gói Standard, không lộ tính năng gói Plus, Pro; mục Tài khoản ghi đúng gói Standard đang dùng."
       }
      ]
     },
@@ -262,6 +287,11 @@
        "id": "ACC-HN-16-06",
        "hoi": "Khi bấm vào một quỹ tiền hoặc lát biểu đồ tròn tồn quỹ trên Trang chủ thì phần mềm mở ra màn hình gì?",
        "dap_an": "Mở chi tiết lịch sử thu chi và 4 ô tóm tắt đầu kỳ, tổng thu, tổng chi, cuối kỳ của đúng quỹ tiền đó."
+      },
+      {
+       "id": "ACC-HN-16-07",
+       "hoi": "Lập phiếu thu chi hoặc thêm hàng hoá trên ứng dụng điện thoại thì bản web có thấy ngay không, có phải bấm đồng bộ?",
+       "dap_an": "Thấy ngay khi tải lại trang web, không cần bấm đồng bộ, không mất hay trùng dữ liệu. Phiếu chi lý do phân bổ lập trên điện thoại cũng gợi ý tạo thẻ như web."
       }
      ]
     }
@@ -338,6 +368,18 @@
      "hoi": "Khách đang dùng Standard muốn thêm công thức chế biến, nhiều kho cho 1 cửa hàng hoặc dùng chế độ kế toán TT99/2025 thì cần nâng lên gói nào?",
      "dap_an": "Công thức chế biến có từ gói Plus; thêm nhiều kho cho một cửa hàng và chế độ kế toán TT99/2025 hoặc TT133/2016 chỉ có ở gói Pro.",
      "link": "https://iposvni.gitbook.io/accounting/tra-cuu/so-sanh-goi"
+    },
+    {
+     "id": "ACC-TV-13",
+     "hoi": "Sang tháng 12, số đầu kỳ của quỹ tiền, công nợ nhà cung cấp, công nợ khách hàng và tồn kho lấy từ đâu? Tháng 12 có tự phát sinh khoản chi phí nào không?",
+     "dap_an": "Đầu kỳ tháng 12 bằng cuối kỳ tháng 11: số dư từng quỹ, công nợ nhà cung cấp và công nợ khách hàng chuyển sang, tồn kho lấy theo phiếu kiểm kê cuối tháng 11. Tháng 12 tự có phần phân bổ của các thẻ chi phí còn kỳ, không phải lập lại phiếu chi. Xem sổ theo quý thì số bằng cộng các tháng trong quý.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/he-thong/khoa-so"
+    },
+    {
+     "id": "ACC-TV-14",
+     "hoi": "Trên trang chủ ứng dụng, thẻ Lãi lỗ, khối Chi phí trong tháng và khối Mua hàng, Công nợ NCC, Hao hụt kiểm kê lấy số từ đâu? Bấm vào thì mở gì?",
+     "dap_an": "Thẻ Lãi lỗ lấy doanh thu trừ chi phí trong tháng. Chi phí trong tháng gom theo lý do chi phí, không gồm khoản không phải chi phí như trả nợ nhà cung cấp; bấm một dòng mở đúng phiếu. Mua hàng là tổng phiếu mua gồm thuế, Công nợ NCC là số còn phải trả, hao hụt khớp màn kiểm kê; bấm khối mở báo cáo chi tiết, số trên ứng dụng bằng web.",
+     "link": "https://iposvni.gitbook.io/accounting/bat-dau/ung-dung"
     }
    ],
    "hotline": [
@@ -424,6 +466,13 @@
      "nguyen_nhan": "Khi gán cửa hàng sang đơn vị mới, nếu bỏ tích ô đồng bộ lại dữ liệu bán hàng FABi từ ngày bắt đầu làm việc thì doanh thu cũ chưa được kéo về.",
      "huong_xu_ly": "Vào Danh mục > Cửa hàng mở cửa hàng đó gán lại công ty đích; khi hộp xác nhận hỏi đồng bộ dữ liệu FABi từ ngày bắt đầu làm việc thì giữ dấu tích và bấm Xác nhận.",
      "link": "https://iposvni.gitbook.io/accounting/huong-dan/danh-muc/cua-hang"
+    },
+    {
+     "id": "ACC-HL-13",
+     "khach_noi": "Khách đã tạo thẻ phân bổ tiền thuê nhà 3 tháng nhưng giữa tháng mở Chi phí hoạt động chưa thấy khoản phân bổ, Bảng phân bổ vẫn ghi Đã phân bổ 0.",
+     "nguyen_nhan": "Phần phân bổ của mỗi kỳ chỉ ghi nhận khi tới ngày cuối tháng của kỳ đó; trước ngày đó Chi phí hoạt động chưa cộng và thẻ vẫn hiện Đã phân bổ 0.",
+     "huong_xu_ly": "Mở Danh sách thẻ chi phí phân bổ kiểm số kỳ, số tiền mỗi kỳ; đúng thì hẹn khách xem lại sau ngày cuối tháng. Chi phí hoạt động chỉ cộng phần phân bổ, không cộng nguyên phiếu chi gốc.",
+     "link": "https://iposvni.gitbook.io/accounting/huong-dan/chi-phi-phan-bo/chi-phi-cho-phan-bo"
     }
    ]
   },

@@ -422,5 +422,57 @@
       "Vào Hệ thống > Thông tin đơn vị lùi Ngày bắt đầu làm việc về 1 năm trước rồi vào Bán hàng POS bấm Tạo xuất kho BH cho toàn bộ tháng cũ.",
       "Vào Danh mục > Kênh bán hàng bấm Đồng bộ lại và thêm thủ công từng kênh bán hàng cũ thì doanh thu bán hàng trước đó sẽ tự hiện."
     ]
-  }
+  },
+  "ACC-HN-12-06": [
+    "Tồn mỗi dòng bằng số dư đầu kỳ cộng riêng phiếu của dòng đó, không cộng dồn. Dòng tổng cộng luôn cộng mọi phiếu trong tháng, bỏ qua bộ lọc.",
+    "Tồn mỗi dòng chỉ tính lại khi khoá sổ cuối tháng, trong tháng để trống. Dòng tổng cộng cộng cả các phiếu đã xoá để đối chiếu với máy POS.",
+    "Tồn mỗi dòng lấy theo số dư ngân hàng gửi về mỗi ngày. Dòng tổng cộng chỉ cộng các phiếu lập tay, không cộng phiếu đồng bộ từ FABi."
+  ],
+  "ACC-HN-12-07": [
+    "Lập phiếu thu với lý do Thu khác, không cần chọn bill nợ. Công nợ khách tự giảm, doanh thu tháng tăng thêm đúng số tiền khách trả.",
+    "Lập lại một bill bán hàng mới trên máy POS FABi với số tiền khách trả. Công nợ khách giữ nguyên, doanh thu tháng tăng gấp đôi khoản đó.",
+    "Lập phiếu chi trả nợ nhà cung cấp rồi chọn tên khách hàng. Quỹ tiền giảm, công nợ khách giảm và lãi lỗ tháng tăng thêm khoản tiền đó."
+  ],
+  "ACC-HN-13-08": [
+    "Số thanh toán mặc định bằng 0, người dùng tự gõ và được trả vượt công nợ. Phần trả dư tự chuyển thành tiền đặt cọc cho phiếu mua kỳ sau.",
+    "Ứng dụng chưa trả nợ nhà cung cấp được, chỉ xem công nợ. Muốn trả phải mở web lập phiếu chi, rồi bấm đồng bộ để điện thoại thấy số mới.",
+    "Số thanh toán mặc định bằng tổng tiền của phiếu mua, kể cả phần đã trả. Trả vượt vẫn lưu được, công nợ nhà cung cấp hiện số âm trên web."
+  ],
+  "ACC-HN-14-08": [
+    "Có. File Excel chỉ lấy các dòng đang hiện trên trang đầu, số chuyển sang dạng chữ; ẩn dòng không phát sinh làm số cuối kỳ giảm theo.",
+    "Có. Ẩn dòng không phát sinh sẽ xoá hẳn các dòng đó khỏi sổ, tuỳ chỉnh cột phải chọn lại mỗi lần mở; file PDF làm tròn số tới nghìn đồng.",
+    "Không, nhưng chỉ xuất được PDF, không xuất được Excel; ẩn dòng hay chọn cột chỉ có tác dụng một lần, tải lại trang là mất lựa chọn."
+  ],
+  "ACC-HN-15-09": [
+    "Có. Tìm kiếm ra mọi màn hình của cả 3 gói, bấm vào màn Công thức chế biến vẫn tạo được công thức nhưng không lưu được.",
+    "Có. Ứng dụng điện thoại mở đủ tính năng gói Pro cho mọi tài khoản, chỉ bản web mới giới hạn theo gói Standard đang thuê.",
+    "Không, vì ô Tìm kiếm trên ứng dụng chỉ tìm được chứng từ theo số phiếu, không tìm được tên màn hình nào của phần mềm."
+  ],
+  "ACC-HN-16-07": [
+    "Không thấy ngay. Phải vào Thu chi bấm Đồng bộ lại trên web thì phiếu lập trên điện thoại mới hiện, bấm hai lần sẽ tạo thành 2 phiếu trùng.",
+    "Chỉ thấy sau khi khoá sổ tháng, vì dữ liệu trên điện thoại lưu riêng tới cuối tháng mới gửi lên web. Hàng hoá thêm trên điện thoại chỉ dùng ở app.",
+    "Thấy ngay, nhưng phiếu chi lý do phân bổ lập trên điện thoại không gợi ý tạo thẻ, phải mở web tạo thẻ chi phí từ đầu cho phiếu đó."
+  ],
+  "ACC-HL-13": {
+    "nguyen_nhan": [
+      "Do thẻ phân bổ tạo tay chưa được duyệt nên phần mềm giữ ở trạng thái chờ, Chi phí hoạt động không cộng khoản nào của thẻ đó trong cả 3 tháng.",
+      "Do khách chưa khoá sổ tháng trước nên phần mềm chưa cho phân bổ sang tháng này, thẻ giữ Đã phân bổ 0 cho tới khi khoá sổ xong.",
+      "Do phiếu chi gốc đã được cộng nguyên vào Chi phí hoạt động tháng lập phiếu, nên phần mềm bỏ qua phần phân bổ của các tháng sau."
+    ],
+    "huong_xu_ly": [
+      "Xoá thẻ rồi tạo lại thẻ mới với số kỳ là 1 để toàn bộ tiền thuê nhà vào Chi phí hoạt động ngay trong tháng này, không phải chờ tới ngày cuối tháng.",
+      "Vào Hệ thống > Khoá sổ khoá tháng trước rồi mở khoá lại để phần mềm chạy lại phân bổ, sau đó vào Thu chi bấm Đồng bộ lại cho riêng tháng này.",
+      "Lập thêm phiếu chi lý do tiền thuê nhà bằng số tiền mỗi kỳ để Chi phí hoạt động có ngay, tới cuối kỳ thì xoá phiếu đó khi thẻ đã phân bổ xong."
+    ]
+  },
+  "ACC-TV-13": [
+    "Đầu kỳ tháng 12 phải nhập tay lại ở màn Số dư ban đầu cho từng quỹ, công nợ nhà cung cấp và công nợ khách hàng; tồn kho tháng 12 bắt đầu từ 0 tới khi lập phiếu mua mới. Khoản phân bổ tháng 12 phải lập thêm phiếu chi cho mỗi thẻ. Sổ theo quý chỉ lấy số của tháng cuối quý.",
+    "Đầu kỳ tháng 12 chỉ chuyển số dư quỹ tiền mặt, còn quỹ ngân hàng và công nợ về 0 sau khi khoá sổ; tồn kho lấy theo phiếu mua hàng đầu tiên của tháng 12. Thẻ chi phí chỉ phân bổ trong tháng tạo thẻ, sang tháng sau phải tạo thẻ mới. Sổ theo quý lấy trung bình các tháng.",
+    "Đầu kỳ tháng 12 lấy từ số dư FABi gửi về mỗi đầu tháng, không liên quan cuối kỳ tháng 11; tồn kho lấy theo tồn trên máy POS. Tháng 12 không tự có chi phí phân bổ tới khi khoá sổ tháng 11 và bấm Phân bổ lại. Sổ theo quý chỉ xem được sau khi khoá đủ 3 tháng."
+  ],
+  "ACC-TV-14": [
+    "Thẻ Lãi lỗ lấy tổng thu trừ tổng chi của sổ quỹ. Chi phí trong tháng cộng mọi phiếu chi, kể cả trả nợ nhà cung cấp và chuyển quỹ; bấm một dòng mở Danh mục lý do. Mua hàng chỉ lấy tiền hàng chưa gồm thuế, Công nợ NCC là tổng tiền đã mua; số trên ứng dụng cập nhật sau web một ngày.",
+    "Thẻ Lãi lỗ lấy doanh thu FABi trừ giá vốn theo công thức chế biến. Chi phí trong tháng chỉ gồm chi phí phân bổ, không gồm phiếu chi thường; bấm một dòng mở Báo cáo kết quả kinh doanh. Mua hàng là số phiếu mua đã trả tiền, hao hụt lấy theo máy POS; khối trên ứng dụng không bấm vào được.",
+    "Thẻ Lãi lỗ chỉ hiện sau khi khoá sổ tháng. Chi phí trong tháng gom theo nhà cung cấp, không theo lý do; bấm một dòng mở danh sách nhà cung cấp. Mua hàng gồm cả phiếu chuyển quỹ, Công nợ NCC là số đã trả trong tháng, hao hụt là tồn kho cuối kỳ; số trên ứng dụng khác web vì tính riêng."
+  ]
 }

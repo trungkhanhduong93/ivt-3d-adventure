@@ -70,3 +70,29 @@
 | ACC-HL-10 | Khách muốn bỏ bớt một cửa hàng khỏi tài khoản ngân hàng dùng chung ở Danh mục > Quỹ tiền nhưng hệ thống chặn không cho lưu. | Mới | IFASTER-496, D15 |
 | ACC-HL-11 | Khách lập phiếu mua hàng hoặc phiếu kiểm kê bù cho ngày cũ nhưng bấm Lưu bị chặn, báo đã có phát sinh kiểm kê sau ngày đó. | Mới | IFASTER-504, H05, H06 |
 | ACC-HL-12 | Khách gỡ cửa hàng FABi gán nhầm ở đơn vị cũ để gắn sang đơn vị kế toán mới nhưng không thấy doanh thu bán hàng cũ. | Mới | IFASTER-808 |
+| ACC-HN-12-06 | Số tồn từng dòng trên Sổ quỹ tiền mặt, dòng tổng cộng ở Danh sách thu chi. | Mới | F11, F12, F13, L05 |
+| ACC-HN-12-07 | Khách trả tiền bill ghi nợ FABi: lập phiếu thu nợ, doanh thu không đổi. | Mới | F18, F19, FA03, FA06, FA07 |
+| ACC-HN-13-08 | Trả nợ nhà cung cấp trên điện thoại: số mặc định bằng công nợ, không cho trả vượt. | Mới | GA01, GA02, GA03, GA04, GA05, G08 |
+| ACC-HN-14-08 | Xuất Excel, PDF, ẩn dòng, chọn cột không làm đổi số trên sổ. | Mới | L08, L10, LA01, LA03, D12 |
+| ACC-HN-15-09 | Tìm kiếm trên ứng dụng không ra màn ngoài gói Standard. | Mới | OA02, OA03, OA04, CA01, BA01 |
+| ACC-HN-16-07 | Phiếu, hàng hoá lập trên điện thoại hiện ngay trên web. | Mới | OA01, FA01, FA02, DA01, DA02, DA03, IA01 |
+| ACC-TV-13 | Số đầu kỳ tháng 12 lấy từ cuối kỳ tháng 11, phân bổ tự chạy sang tháng 12. | Mới | X01, X02, X03, X04, X05, X06, X07, L09 |
+| ACC-TV-14 | Thẻ Lãi lỗ, khối Chi phí trong tháng, Mua hàng, Công nợ NCC, Hao hụt trên trang chủ ứng dụng. | Mới, theo kết quả mong đợi (ca KA02, KA04, H07 đang Lỗi: IFASTER-470, IFASTER-502, IFASTER-503) | KA02, KA04, H07 |
+| ACC-HL-13 | Giữa tháng chưa thấy khoản phân bổ: phần mềm ghi nhận vào ngày cuối tháng. | Mới, theo ghi chú test J03, J05 | J03, J05, IA01 |
+
+## Màn hình gói Standard chưa ra câu
+
+Kịch bản test có 89 màn. Trước đợt này 39 màn có câu. 9 câu mới phủ thêm 32 màn, nâng lên 71. 18 màn còn lại không ra câu, lý do như sau.
+
+| Màn | Ca | Lý do |
+|---|---|---|
+| Đăng nhập (web) | A01 | Thao tác chung, ca chưa test. |
+| Nhật ký thao tác | C05 | Dev chưa làm xong (Trum chốt 23/11). |
+| Cửa hàng (app) | DA04 | Cùng nội dung ACC-HN-16-03; ca đang Bị chặn. |
+| Sổ công nợ | L06 | Lỗi IFASTER-577: chưa có sổ chi tiết thanh toán người bán TT58. |
+| Sổ nghĩa vụ thuế | L07 | Chưa có doanh thu tháng 11 để so số thuế. |
+| Báo cáo kết quả kinh doanh: thu nhập khác | K04 | Điểm cần chốt số 8. |
+| Thuế (app) | MA01, MA02 | Đã có ACC-HN-14-06; ca MA01, MA02 đang Lỗi. Xem lưu ý dưới. |
+| 11 màn nhóm O: trình duyệt, đồng thời, hiệu năng, xuất Excel, nhập liệu, phiên đăng nhập, hướng dẫn nhanh, chữ nhãn, hiển thị | O01 đến O09, OA05, OA06 | Kiểm giao diện, không phải kiến thức nghiệp vụ. |
+
+Lưu ý: ACC-HN-14-06 ghi hộ kinh doanh tính thuế theo lợi nhuận "vẫn có Kê khai thuế". Ca MA01, MA02 mong đợi ngược lại: DV2L, DV3, DV4 không có mục Kê khai. Cần Trum chốt rồi mới sửa câu.
