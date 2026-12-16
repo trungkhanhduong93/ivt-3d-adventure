@@ -1,4 +1,5 @@
 import { taiThuGlb } from "./glb.js";
+import { coThanThu, dungThanThu } from "./than-thu/index.js";
 
 const NGUYEN_TO = ["gio", "lua", "dat", "nuoc"];
 const SO_LUONG_THEO_HANG = [
@@ -51,6 +52,19 @@ export function dungThu(T, ma, tuyChon = {}) {
 
   const goc = new T.Group();
   goc.name = `quai_${maHopLe}`;
+
+  // Than thu dung bang code (TT) neu da co, chua co thi dung GLB
+  if (coThanThu(maHopLe)) {
+    const con = dungThanThu(T, maHopLe);
+    goc.add(con);
+    goc.userData.capNhat = (t = 0) => con.userData.capNhat?.(t);
+    goc.userData.huy = () => {
+      con.userData.huy?.();
+      goc.remove(con);
+    };
+    goc.userData.sanSang = Promise.resolve();
+    return goc;
+  }
 
   let daHuy = false;
   let conGlb = null;
