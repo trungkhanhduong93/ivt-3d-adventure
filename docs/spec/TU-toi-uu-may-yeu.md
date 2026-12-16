@@ -24,6 +24,11 @@ HIỆN TRẠNG
   Trước khi dịch, trùm ACC từng làm khựng 664 ms. Có lần đo sau đó chỉ còn 31 ms, số chưa ổn định.
 - Thư mục public/ext/quai/glb nặng 13 MB. Trum bảo giữ lại, không xóa.
 
+CÒN NỢ TỪ PHIÊN TRƯỚC, làm trước tiên
+- scripts/kiem_man_hinh.py lúc xanh lúc đỏ: màn thi có lúc không hiện trong 5 giây. Đo riêng trên khung 390x844,
+  chặn tren-dao.js hay không thì thời gian gần như nhau. Chưa tìm ra nguyên nhân.
+- Bản 7360c3f đã lên main nhưng chưa chạy xong tram, cong_noi, dao, song, tong, do_hoa --kiem, muot. Chạy lại cả 10 bộ.
+
 VIỆC LÀM, theo thứ tự
 1. Đo trước khi sửa. Viết scripts/do_may_yeu.py chạy 3 hồ sơ: máy khỏe; máy yếu (CPU chậm 4 lần qua CDP);
    điện thoại 390x844 (CPU chậm 6 lần, devicePixelRatio 3). Mỗi đảo ghi fps, p95, khung dài nhất, số lệnh vẽ,
