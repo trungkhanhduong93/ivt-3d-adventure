@@ -19,6 +19,109 @@ function texDoc(T, dsMau) {
   return tex;
 }
 
+// Mat than thanh: hinh hanh nhan hien tu, mi tren khep nhe, trong vang kim sang o tam, duoi mi vut len
+function matThanThanh(T, boVL, { kichThuoc = 0.12, khoangCach = 0.08, xoayY = 0.5 } = {}) {
+  const nhom = new T.Group();
+  const g = new T.PlaneGeometry(kichThuoc * 1.5, kichThuoc, 2, 2);
+  const pA = g.attributes.position;
+  for (let i = 0; i < pA.count; i++) {
+    const d2 = (pA.getX(i) ** 2 + pA.getY(i) ** 2) / (kichThuoc * kichThuoc);
+    pA.setZ(i, (0.3 - d2) * kichThuoc * 0.35);
+  }
+  for (const ben of [-1, 1]) {
+    const c = document.createElement("canvas");
+    c.width = 192;
+    c.height = 128;
+    const ctx = c.getContext("2d");
+    ctx.translate(96, 64);
+    ctx.scale(ben, 1);
+    // quang mo quanh mat
+    const qg = ctx.createRadialGradient(0, 4, 10, 0, 4, 62);
+    qg.addColorStop(0, "rgba(254,240,138,0.55)");
+    qg.addColorStop(1, "rgba(254,240,138,0)");
+    ctx.fillStyle = qg;
+    ctx.fillRect(-96, -64, 192, 128);
+    // hinh hanh nhan, khoe mat ngoai hoi vut len (hien, khong gat)
+    const vien = () => {
+      ctx.beginPath();
+      ctx.moveTo(-50, 8);
+      ctx.bezierCurveTo(-30, -26, 30, -30, 54, -10);
+      ctx.bezierCurveTo(34, 26, -26, 30, -50, 8);
+      ctx.closePath();
+    };
+    vien();
+    ctx.fillStyle = "#fffbeb";
+    ctx.fill();
+    ctx.save();
+    vien();
+    ctx.clip();
+    // trong mat phat sang: tam trang vang, vien ho phach, khong con nguoi den
+    const ig = ctx.createRadialGradient(2, 0, 1, 2, 0, 30);
+    ig.addColorStop(0, "#ffffff");
+    ig.addColorStop(0.3, "#fef9c3");
+    ig.addColorStop(0.62, "#fbbf24");
+    ig.addColorStop(0.88, "#d97706");
+    ig.addColorStop(1, "#9a3412");
+    ctx.fillStyle = ig;
+    ctx.beginPath();
+    ctx.arc(2, 0, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(2, 0, 18, 0, Math.PI * 2);
+    ctx.stroke();
+    // tia sang 4 canh lap lanh
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    const sx = -8, sy = -9;
+    ctx.moveTo(sx, sy - 13);
+    ctx.quadraticCurveTo(sx + 2, sy - 2, sx + 13, sy);
+    ctx.quadraticCurveTo(sx + 2, sy + 2, sx, sy + 13);
+    ctx.quadraticCurveTo(sx - 2, sy + 2, sx - 13, sy);
+    ctx.quadraticCurveTo(sx - 2, sy - 2, sx, sy - 13);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(13, 11, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // duong mi vang do, duoi vut dai len phia sau nhu net ve phuong
+    ctx.strokeStyle = "#9f1239";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-50, 6);
+    ctx.bezierCurveTo(-24, -24, 28, -28, 54, -10);
+    ctx.quadraticCurveTo(78, -14, 94, -40);
+    ctx.stroke();
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(56, -6);
+    ctx.quadraticCurveTo(80, -6, 94, -24);
+    ctx.stroke();
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-34, 22);
+    ctx.quadraticCurveTo(10, 32, 46, 12);
+    ctx.stroke();
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath();
+    ctx.arc(30, 30, 3, 0, Math.PI * 2);
+    ctx.fill();
+    const tex = new T.CanvasTexture(c);
+    tex.colorSpace = T.SRGBColorSpace;
+    const vl = new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false });
+    boVL.ds.push(vl);
+    const m = new T.Mesh(g, vl);
+    m.position.set(ben * khoangCach, 0, 0);
+    m.rotation.y = ben * xoayY;
+    nhom.add(m);
+  }
+  return nhom;
+}
+
 // S: Phuong Hoang (Lua) - bay luon, canh 3 tang dang chu V, mao 5 lông, duoi 7 dai co mat ngoc
 function dungPhuongHoang(T, goc, boVL, dsDong) {
   const M = { do: 0xdc2626, doSam: 0x9f1239, cam: 0xf97316, vang: 0xfbbf24, sang: 0xfde68a, ngoc: 0x2dd4bf };
@@ -61,9 +164,14 @@ function dungPhuongHoang(T, goc, boVL, dsDong) {
   const dau = taoNhom(T, bay, 0, 2.0, 0.24);
   dsDong.push({ kieu: "vayX", doiTuong: dau, bienDo: 0.06, tocDo: 1.3 });
   taoKhoi(T, new T.SphereGeometry(0.15, 24, 18), boVL.vl(M.cam, { nham: 0.45, phatSang: M.do, cuongDo: 0.2 }), { sx: 0.95, sz: 1.12, cha: dau });
-  const mat = matCute(T, "ngau", { kichThuoc: 0.11, khoangCach: 0.075, xoayY: 0.55 });
-  mat.position.set(0, 0.035, 0.135);
+  const mat = matThanThanh(T, boVL, { kichThuoc: 0.15, khoangCach: 0.085, xoayY: 0.6 });
+  mat.position.set(0, 0.045, 0.15);
   dau.add(mat);
+  // An than tren tran: hat kim cuong vang sang
+  const an = taoKhoi(T, new T.OctahedronGeometry(0.022, 0), boVL.vl(0xfffbeb, { phatSang: M.vang, cuongDo: 2.2, nham: 0.1 }),
+    { y: 0.1, z: 0.125, sy: 1.6, rx: -0.4, cha: dau });
+  an.castShadow = false;
+  dsDong.push({ kieu: "nhipSang", doiTuong: an, tu: 1.4, den: 3.2, tocDo: 1.8 });
   taoKhoi(T, new T.ConeGeometry(0.045, 0.15, 10), vlVang, { y: -0.03, z: 0.21, rx: Math.PI / 2 + 0.3, cha: dau });
   const mao = taoNhom(T, dau, 0, 0.1, -0.02);
   const vlMao = boVL.vl(M.vang, { phatSang: M.cam, cuongDo: 0.9, nham: 0.3 });
