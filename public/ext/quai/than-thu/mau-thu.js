@@ -1,9 +1,150 @@
-// Ban thu than thu dung bang code (4 con mau: D, C, B; S dung Phuong Hoang co san)
+// Ban thu than thu dung bang code (4 con mau: D, C, B, S)
 import {
-  taoBoVatLieu, taoKhoi, taoNhom, themHatSang, dongGoiThu,
-  hinhXoay, hinhOng, longVu, matCute,
+  taoBoVatLieu, taoKhoi, taoNhom, themHatSang, themHaoQuang, dongGoiThu,
+  hinhXoay, hinhOng, longVu, matCute, gopTheoVatLieu,
 } from "../mau-chung.js";
-import { dungLua } from "../mau-lua.js";
+
+// Mau doc than theo v (0 duoi -> 1 tren)
+function texDoc(T, dsMau) {
+  const c = document.createElement("canvas");
+  c.width = 8;
+  c.height = 128;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 128, 0, 0);
+  dsMau.forEach((m, i) => g.addColorStop(i / (dsMau.length - 1), m));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 8, 128);
+  const tex = new T.CanvasTexture(c);
+  tex.colorSpace = T.SRGBColorSpace;
+  return tex;
+}
+
+// S: Phuong Hoang (Lua) - bay luon, canh 3 tang dang chu V, mao 5 lông, duoi 7 dai co mat ngoc
+function dungPhuongHoang(T, goc, boVL, dsDong) {
+  const M = { do: 0xdc2626, doSam: 0x9f1239, cam: 0xf97316, vang: 0xfbbf24, sang: 0xfde68a, ngoc: 0x2dd4bf };
+  const vlVang = boVL.vl(M.vang, { kimLoai: 0.75, nham: 0.25, phatSang: M.cam, cuongDo: 0.25 });
+  const bay = taoNhom(T, goc);
+  dsDong.push({ kieu: "bay", doiTuong: bay, y0: 0, bienDo: 0.07, tocDo: 1.6 });
+
+  // Than giot nuoc nghieng ve truoc, mau do sam -> cam
+  const vlThan = new T.MeshStandardMaterial({
+    map: texDoc(T, ["#881337", "#dc2626", "#f97316"]), roughness: 0.5, metalness: 0.1,
+    emissive: 0x7f1d1d, emissiveIntensity: 0.25,
+  });
+  boVL.ds.push(vlThan);
+  const than = taoNhom(T, bay, 0, 1.15, 0);
+  than.rotation.x = 0.35;
+  taoKhoi(T, hinhXoay(T, [[0, -0.36], [0.12, -0.3], [0.2, -0.15], [0.23, 0.02], [0.21, 0.17], [0.14, 0.3], [0, 0.37]], 24), vlThan, { cha: than });
+  // Lop long nguc vang
+  const banKinh = (y) => (y > 0.17 ? 0.21 - (y - 0.17) * 0.54 : 0.23 - Math.abs(y - 0.02) * 0.13);
+  for (let hang = 0; hang < 4; hang++) {
+    const y = 0.26 - hang * 0.09;
+    for (let k = -2; k <= 2; k++) {
+      const x = k * 0.055;
+      const z = Math.sqrt(Math.max(0, banKinh(y) ** 2 - x * x)) - 0.01;
+      taoKhoi(T, longVu(T, 0.13, 0.08, 0.025), hang % 2 ? boVL.vl(M.sang, { nham: 0.35 }) : vlVang,
+        { x, y, z, rz: Math.PI, ry: x * 2, cha: than });
+    }
+  }
+  const tim = taoKhoi(T, new T.OctahedronGeometry(0.05, 1), boVL.vl(M.sang, { phatSang: M.vang, cuongDo: 1.6, nham: 0.2 }),
+    { y: 0.3, z: 0.17, sz: 0.6, cha: than });
+  dsDong.push({ kieu: "nhipSang", doiTuong: tim, tu: 1, den: 2.6, tocDo: 2.4 });
+  for (const ben of [-1, 1]) {
+    taoKhoi(T, new T.CylinderGeometry(0.022, 0.018, 0.2, 6), vlVang, { x: ben * 0.07, y: -0.36, z: 0.04, rx: 0.4, cha: than });
+  }
+
+  // Co cong chu S
+  taoKhoi(T, hinhOng(T, [[0, 1.42, 0.1], [0, 1.6, 0.17], [0, 1.78, 0.12], [0, 1.92, 0.18]], (t) => 0.095 - t * 0.03, 12),
+    boVL.vl(M.cam, { nham: 0.5, phatSang: M.do, cuongDo: 0.2 }), { cha: bay });
+
+  // Dau: mat ngau ho phach, mo vang, mao 5 long
+  const dau = taoNhom(T, bay, 0, 2.0, 0.24);
+  dsDong.push({ kieu: "vayX", doiTuong: dau, bienDo: 0.06, tocDo: 1.3 });
+  taoKhoi(T, new T.SphereGeometry(0.15, 24, 18), boVL.vl(M.cam, { nham: 0.45, phatSang: M.do, cuongDo: 0.2 }), { sx: 0.95, sz: 1.12, cha: dau });
+  const mat = matCute(T, "ngau", { kichThuoc: 0.11, khoangCach: 0.075, xoayY: 0.55 });
+  mat.position.set(0, 0.035, 0.135);
+  dau.add(mat);
+  taoKhoi(T, new T.ConeGeometry(0.045, 0.15, 10), vlVang, { y: -0.03, z: 0.21, rx: Math.PI / 2 + 0.3, cha: dau });
+  const mao = taoNhom(T, dau, 0, 0.1, -0.02);
+  const vlMao = boVL.vl(M.vang, { phatSang: M.cam, cuongDo: 0.9, nham: 0.3 });
+  for (let k = -2; k <= 2; k++) {
+    const dx = k * 0.045;
+    const cao = 0.42 - Math.abs(k) * 0.07;
+    taoKhoi(T, hinhOng(T, [[dx * 0.3, 0, 0], [dx, cao * 0.55, -0.08], [dx * 1.4, cao * 0.85, -0.22], [dx * 1.7, cao, -0.4]],
+      (t) => 0.022 * (1 - t * 0.75), 6), vlMao, { cha: mao });
+    taoKhoi(T, longVu(T, 0.12, 0.07, 0.02), boVL.vlSang(M.sang, 1.4), { x: dx * 1.7, y: cao, z: -0.4, rx: -1.9, cha: mao });
+  }
+  dsDong.push({ kieu: "vayX", doiTuong: mao, bienDo: 0.12, tocDo: 2.2 });
+  gopTheoVatLieu(mao);
+
+  // Canh: 3 lop hinh canh vien long tron (do - cam - vang), dang chu V
+  function hinhCanh(ben, tiLe, soLong, dsChop) {
+    const L = (u) => [ben * 1.15 * u * tiLe, 0.85 * Math.sin(u * 1.45) * tiLe];
+    const S = (u) => [ben * 1.15 * Math.pow(u, 0.85) * tiLe, (-0.42 + 1.26 * Math.pow(u, 1.8)) * tiLe];
+    const sh = new T.Shape();
+    sh.moveTo(0, 0);
+    for (let i = 1; i <= 10; i++) sh.lineTo(...L(i / 10));
+    for (let i = soLong; i > 0; i--) {
+      const [x1, y1] = S(i / soLong);
+      const [x0, y0] = S((i - 1) / soLong);
+      const dx = x0 - x1, dy = y0 - y1;
+      const d = Math.hypot(dx, dy) || 1;
+      const sau = 0.6 * d;
+      const cx = (x0 + x1) / 2 - (dy / d) * sau * ben;
+      const cy = (y0 + y1) / 2 + (dx / d) * sau * ben;
+      sh.quadraticCurveTo(cx, cy, x0, y0);
+      if (dsChop && i > soLong - 6) dsChop.push([cx, cy]);
+    }
+    sh.lineTo(0, 0);
+    return new T.ShapeGeometry(sh, 6);
+  }
+  const lop = [
+    { tiLe: 1.0, mau: M.do, z: -0.03, so: 9 },
+    { tiLe: 0.78, mau: M.cam, z: 0, so: 8 },
+    { tiLe: 0.5, mau: M.vang, z: 0.03, so: 6 },
+  ];
+  for (const ben of [-1, 1]) {
+    const canh = taoNhom(T, bay, ben * 0.17, 1.45, -0.02);
+    canh.rotation.y = ben * 0.25;
+    for (const l of lop) {
+      const dsChop = l.tiLe === 1 ? [] : null;
+      taoKhoi(T, hinhCanh(ben, l.tiLe, l.so, dsChop),
+        boVL.vl(l.mau, { nham: 0.4, haiMat: true, phatSang: l.mau, cuongDo: 0.35, kimLoai: l.mau === M.vang ? 0.5 : 0.1 }),
+        { z: l.z, cha: canh });
+      for (const [x, y] of dsChop || []) {
+        const h = taoKhoi(T, new T.OctahedronGeometry(0.028, 0), boVL.vlSang(M.sang, 1.6), { x, y, z: -0.04, cha: canh });
+        h.castShadow = false;
+      }
+    }
+    const mep = (u) => [ben * 1.15 * u, 0.85 * Math.sin(u * 1.45), 0.01];
+    taoKhoi(T, hinhOng(T, [0, 0.25, 0.5, 0.75, 1].map(mep), (t) => 0.04 * (1 - t * 0.6), 8), vlVang, { cha: canh });
+    gopTheoVatLieu(canh);
+    dsDong.push({ kieu: "vayZ", doiTuong: canh, rz0: 0, bienDo: 0.16, tocDo: 2.0, pha: ben > 0 ? 0 : Math.PI });
+  }
+
+  // Duoi 7 dai cong ra sau, chop co mat ngoc
+  const duoi = taoNhom(T, bay, 0, 0.92, -0.18);
+  const vlMatNgoc = boVL.vl(M.ngoc, { phatSang: M.ngoc, cuongDo: 1.2, nham: 0.2 });
+  const vlVienMat = boVL.vl(M.vang, { phatSang: M.vang, cuongDo: 1.1, kimLoai: 0.6, nham: 0.25 });
+  for (let k = -3; k <= 3; k++) {
+    const dx = k * 0.13;
+    const dai = 1 - Math.abs(k) * 0.1;
+    const diem = [[0, 0, 0], [dx * 0.3, -0.25, -0.35 * dai], [dx * 0.8, -0.45, -0.8 * dai], [dx * 1.3, -0.45, -1.2 * dai], [dx * 1.6, -0.3, -1.45 * dai]];
+    taoKhoi(T, hinhOng(T, diem, (t) => 0.035 * (1 - t * 0.7), 6), k % 2 ? vlVang : boVL.vl(M.do, { phatSang: M.do, cuongDo: 0.35, nham: 0.4 }), { cha: duoi });
+    const [x, y, z] = diem[diem.length - 1];
+    taoKhoi(T, longVu(T, 0.28, 0.2, 0.04), boVL.vl(M.cam, { haiMat: true, phatSang: M.cam, cuongDo: 0.6, nham: 0.4 }),
+      { x, y, z, rx: -1.2, cha: duoi });
+    taoKhoi(T, new T.CylinderGeometry(0.075, 0.075, 0.012, 16), vlVienMat, { x, y: y + 0.08, z: z - 0.1, rx: 1.1, cha: duoi });
+    taoKhoi(T, new T.CylinderGeometry(0.038, 0.038, 0.016, 12), vlMatNgoc, { x, y: y + 0.083, z: z - 0.095, rx: 1.1, cha: duoi });
+  }
+  gopTheoVatLieu(duoi);
+  dsDong.push({ kieu: "vayY", doiTuong: duoi, bienDo: 0.12, tocDo: 1.4 });
+  gopTheoVatLieu(than);
+
+  themHaoQuang(T, bay, boVL, dsDong, { y: 1.55, z: -0.4, r: 0.78, mau: 0xfdba74, mauPhu: M.cam, nhieuLop: true });
+  themHatSang(T, goc, boVL, dsDong, { soHat: 12, rVong: 0.95, yTu: 0.3, yDen: 2.4, mau: 0xfb923c, kichThuoc: 0.035 });
+  vongDat(T, goc, boVL, dsDong, { r: 0.8, mau: M.cam });
+}
 
 // Than nam ngang: tien dien hinhXoay theo truc Y roi xoay cho truc nam doc +Z (dau o +Z)
 function thanNgang(T, cha, diem, vl, tuyChon = {}) {
@@ -222,7 +363,7 @@ export const MAU_XEM = [
   { ma: "dat-D-cun", ten: "Cún Tuất", hang: "D", nt: "dat", dung: dungCunTuat },
   { ma: "nuoc-C-chep", ten: "Cá Chép Vàng", hang: "C", nt: "nuoc", dung: dungCaChep },
   { ma: "dat-B-nguu", ten: "Kim Ngưu Giáp Vàng", hang: "B", nt: "dat", dung: dungKimNguu },
-  { ma: "lua-S-phung", ten: "Phượng Hoàng", hang: "S", nt: "lua", dung: (T, g, vl, ds) => dungLua(T, "S", 1, g, vl, ds, true) },
+  { ma: "lua-S-phung", ten: "Phượng Hoàng", hang: "S", nt: "lua", dung: dungPhuongHoang },
 ];
 
 export function dungThanThu(T, ma) {
