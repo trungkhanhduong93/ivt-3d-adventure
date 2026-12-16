@@ -1,0 +1,7 @@
+{
+  "nguon": "Quaternius Ultimate Monsters, CC0, qua poly.pizza",
+  "mau": {
+    "dat-D-1": { "mo_hinh": "GreenBlob", "nhom": "Blob", "file": "GreenBlob_Blob.glb", "poly": "y4kJh8EeYS", "cu_dong": "Idle" },
+    "lua-S-1": { "mo_hinh": "Dragon_Evolved", "nhom": "Flying", "file": "Dragon_Evolved_Flying.glb", "poly": "", "cu_dong": "Flying_Idle" }
+  }
+}
