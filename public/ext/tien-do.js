@@ -3,9 +3,10 @@ const DIEM = { HN: 10, HL: 20, TV: 30 };
 const rong = () => ({ cau: {}, diem: 0, thi: {}, huy_hieu: {} });
 let bo = null;
 
-function luu() { window.IVTX.save.set(bo); }
+// Ghi gộp với bản đang lưu để không đè cờ cảnh (canh_*) do module khác ghi sau khi bo đã nạp.
+function luu() { window.IVTX.save.set({ ...window.IVTX.save.get(), ...bo }); }
 export function lay() {
-  if (!bo) { const s = window.IVTX.save.get(); bo = s && s.cau ? s : rong(); }
+  if (!bo) { const s = window.IVTX.save.get(); bo = s && s.cau ? s : { ...s, ...rong() }; }
   return bo;
 }
 
@@ -54,4 +55,4 @@ export function ghiThi(pm, phan_tram) {
   return dat;
 }
 
-export function xoa() { bo = rong(); luu(); document.dispatchEvent(new CustomEvent("ivtx:tien-do", { detail: { id: null, dung: false } })); }
+export function xoa() { bo = rong(); window.IVTX.save.set(bo); document.dispatchEvent(new CustomEvent("ivtx:tien-do", { detail: { id: null, dung: false } })); }

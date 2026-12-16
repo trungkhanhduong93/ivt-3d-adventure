@@ -5917,10 +5917,11 @@ Y("help").onclick=pg;function Ti(){
     Jn("Bắt đầu lại hành trình?",'<p class="dialog-copy">XP, xu, cây cầu và lịch sử luyện tập trên thiết bị này sẽ bị xóa. Không thể hoàn tác.</p><button id="confirm-reset" class="text-button danger centered">'+Xe("reset")+' Xóa tiến trình và chơi lại</button><button id="cancel-reset" class="secondary wide">Giữ lại hành trình</button>',"reset");
     Y("confirm-reset").onclick=()=>{
       localStorage.removeItem("ivt_3d_adventure_save");
-      try{localStorage.removeItem("ivt_game_state_v1");}catch(err){}
-      ie=JSON.parse(JSON.stringify(nl));
+      try{localStorage.removeItem("ivt_game_state_v1");localStorage.removeItem(Kl);}catch(err){}
+      ie=Ga();
       _n();
       Xt();
+      document.dispatchEvent(new CustomEvent("ivtx:choi-lai"));
       cr();
       pl();
       In("Một hành trình mới đang chờ bạn!");

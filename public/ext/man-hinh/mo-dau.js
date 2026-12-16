@@ -112,6 +112,12 @@ export function moManMoDau() {
   else welcome.appendChild(body);
 }
 
+// Nút "Chơi lại từ đầu" của game gốc (Cài đặt) chỉ xoá dữ liệu cũ: xoá luôn tiến độ đào tạo.
+document.addEventListener("ivtx:choi-lai", () => {
+  xoa();
+  xoaCoGD();
+});
+
 // Xoá tiến độ (Cài đặt) khi màn mở đầu đang mở: vẽ lại để ẩn nút Tiếp tục.
 document.addEventListener("ivtx:tien-do", (e) => {
   if (e.detail?.id === null && document.querySelector("[data-ivtx-mo-dau]")) moManMoDau();
