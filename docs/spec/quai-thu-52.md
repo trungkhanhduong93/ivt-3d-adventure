@@ -135,6 +135,8 @@ Mỗi anti một file, không chung file. Hàm chung trong `mau-chung.js` đã c
 | QT3f | 12 con Gió | public/ext/quai/mau-gio.js | Trum duyệt QT3b, xong 1 trong 3 việc trên (tối đa 3 anti song song) |
 | QT3g | 4 trùm | public/ext/quai/mau-trum.js (mới), public/ext/quai/hinh.js (thêm nhánh mã `trum-*`) | đợt 2 |
 
+Spec sẵn để giao: `docs/spec/QT3c-quai-dat.md`, `QT3d-quai-nuoc.md`, `QT3e-quai-lua.md`, `QT3f-quai-gio.md`. Prompt worker trỏ tới file, chép khối LUẬT CẤM thẳng vào prompt.
+
 Mỗi spec anti chép: mục Luật phong cách, bảng Theo hạng, dòng nguyên tố của nó, bảng con của nó, khối LUẬT CẤM trong skill orca-dieu-phoi. Spec mỗi anti dưới 3 KB.
 
 ## Nghiệm thu mỗi việc
