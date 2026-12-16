@@ -24,3 +24,8 @@ export const TRAM_IVT = [
   DAO.IVT.ben, DAI_SAT_HACH.IVT, TONG_DAI.IVT,
   ...Object.values(MOC.IVT),
 ];
+
+// Cổng vòm bắc ngang đường: [x, z, góc quay]; đường ở cả hai chỗ chạy theo trục x.
+export const CONG_PHEP = [[-25, 0, 0], [14, 0, 0]];
+// Đảo đá bay trên trời: [x, y, z, cỡ].
+export const DAO_BAY = [[-40, 22, 30, 1.2], [50, 25, -38, 1], [10, 20, -40, 0.8], [60, 24, 38, 1.1], [-46, 26, -30, 0.9]];

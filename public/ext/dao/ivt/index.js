@@ -2,6 +2,7 @@ import { NHA_PHEP, THAP_PHEP, VONG_PHEP, PHA_LE } from "./cho.js";
 import { dungNhaPhep } from "./nha-phep.js";
 import { dungThapPhep } from "./thap-phep.js";
 import { dungDenPhep } from "./den-phep.js";
+import { dungCanhPhep } from "./canh-phep.js";
 
 // Gỡ cây, bụi rải sẵn của game gốc (InstancedMesh) ở chỗ sắp đặt đồ làng phép.
 function donChoTrong(ivtx, cho) {
@@ -37,5 +38,6 @@ export function buildIvt(ivtx) {
   dungNhaPhep(ivtx, nhom);
   dungThapPhep(ivtx, nhom);
   dungDenPhep(ivtx, nhom);
+  dungCanhPhep(ivtx, nhom);
   ivtx.scene.add(nhom);
 }
