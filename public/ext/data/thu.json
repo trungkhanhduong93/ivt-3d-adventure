@@ -1,0 +1,985 @@
+{
+  "mau": [
+    {
+      "id": "dat-D-1",
+      "ten": "Cục Sỏi Lì",
+      "nguyen_to": "dat",
+      "hang": "D"
+    },
+    {
+      "id": "dat-D-2",
+      "ten": "Nấm Đất Còi",
+      "nguyen_to": "dat",
+      "hang": "D"
+    },
+    {
+      "id": "dat-D-3",
+      "ten": "Ốc Bùn Xám",
+      "nguyen_to": "dat",
+      "hang": "D"
+    },
+    {
+      "id": "dat-D-4",
+      "ten": "Dế Đá Nhỏ",
+      "nguyen_to": "dat",
+      "hang": "D"
+    },
+    {
+      "id": "dat-C-1",
+      "ten": "Tê Tê Đá",
+      "nguyen_to": "dat",
+      "hang": "C"
+    },
+    {
+      "id": "dat-C-2",
+      "ten": "Rùa Đồi Nâu",
+      "nguyen_to": "dat",
+      "hang": "C"
+    },
+    {
+      "id": "dat-C-3",
+      "ten": "Chuột Hang Sâu",
+      "nguyen_to": "dat",
+      "hang": "C"
+    },
+    {
+      "id": "dat-B-1",
+      "ten": "Bò Tót Đá",
+      "nguyen_to": "dat",
+      "hang": "B"
+    },
+    {
+      "id": "dat-B-2",
+      "ten": "Cua Đá Phủ Rêu",
+      "nguyen_to": "dat",
+      "hang": "B"
+    },
+    {
+      "id": "dat-A-1",
+      "ten": "Tượng Đất Nung",
+      "nguyen_to": "dat",
+      "hang": "A"
+    },
+    {
+      "id": "dat-A-2",
+      "ten": "Voi Đá Khắc Vạch",
+      "nguyen_to": "dat",
+      "hang": "A"
+    },
+    {
+      "id": "dat-S-1",
+      "ten": "Long Quy Ngọc Bích",
+      "nguyen_to": "dat",
+      "hang": "S"
+    },
+    {
+      "id": "nuoc-D-1",
+      "ten": "Giọt Sương Đọng",
+      "nguyen_to": "nuoc",
+      "hang": "D"
+    },
+    {
+      "id": "nuoc-D-2",
+      "ten": "Nòng Nọc Mực",
+      "nguyen_to": "nuoc",
+      "hang": "D"
+    },
+    {
+      "id": "nuoc-D-3",
+      "ten": "Bọt Sóng Con",
+      "nguyen_to": "nuoc",
+      "hang": "D"
+    },
+    {
+      "id": "nuoc-D-4",
+      "ten": "Cá Bống Trong",
+      "nguyen_to": "nuoc",
+      "hang": "D"
+    },
+    {
+      "id": "nuoc-C-1",
+      "ten": "Ếch Suối Xanh",
+      "nguyen_to": "nuoc",
+      "hang": "C"
+    },
+    {
+      "id": "nuoc-C-2",
+      "ten": "Sứa Chuông Mỏng",
+      "nguyen_to": "nuoc",
+      "hang": "C"
+    },
+    {
+      "id": "nuoc-C-3",
+      "ten": "Tôm Kìm Nước",
+      "nguyen_to": "nuoc",
+      "hang": "C"
+    },
+    {
+      "id": "nuoc-B-1",
+      "ten": "Rái Cá Sông",
+      "nguyen_to": "nuoc",
+      "hang": "B"
+    },
+    {
+      "id": "nuoc-B-2",
+      "ten": "Cá Chình Dòng Xiết",
+      "nguyen_to": "nuoc",
+      "hang": "B"
+    },
+    {
+      "id": "nuoc-A-1",
+      "ten": "Cá Đuối Vây Lụa",
+      "nguyen_to": "nuoc",
+      "hang": "A"
+    },
+    {
+      "id": "nuoc-A-2",
+      "ten": "Rùa Biển San Hô",
+      "nguyen_to": "nuoc",
+      "hang": "A"
+    },
+    {
+      "id": "nuoc-S-1",
+      "ten": "Giao Long Thuỷ Triều",
+      "nguyen_to": "nuoc",
+      "hang": "S"
+    },
+    {
+      "id": "lua-D-1",
+      "ten": "Đốm Than Nhỏ",
+      "nguyen_to": "lua",
+      "hang": "D"
+    },
+    {
+      "id": "lua-D-2",
+      "ten": "Bọ Cánh Tro",
+      "nguyen_to": "lua",
+      "hang": "D"
+    },
+    {
+      "id": "lua-D-3",
+      "ten": "Tia Lửa Nhen",
+      "nguyen_to": "lua",
+      "hang": "D"
+    },
+    {
+      "id": "lua-D-4",
+      "ten": "Sâu Bếp Đỏ",
+      "nguyen_to": "lua",
+      "hang": "D"
+    },
+    {
+      "id": "lua-C-1",
+      "ten": "Kỳ Nhông Tro Bụi",
+      "nguyen_to": "lua",
+      "hang": "C"
+    },
+    {
+      "id": "lua-C-2",
+      "ten": "Cáo Đuôi Khói",
+      "nguyen_to": "lua",
+      "hang": "C"
+    },
+    {
+      "id": "lua-C-3",
+      "ten": "Diều Hâu Bếp Lò",
+      "nguyen_to": "lua",
+      "hang": "C"
+    },
+    {
+      "id": "lua-B-1",
+      "ten": "Sói Lửa Rừng",
+      "nguyen_to": "lua",
+      "hang": "B"
+    },
+    {
+      "id": "lua-B-2",
+      "ten": "Bò Cạp Đuôi Than",
+      "nguyen_to": "lua",
+      "hang": "B"
+    },
+    {
+      "id": "lua-A-1",
+      "ten": "Hổ Vằn Dung Nham",
+      "nguyen_to": "lua",
+      "hang": "A"
+    },
+    {
+      "id": "lua-A-2",
+      "ten": "Công Đuôi Lửa Hồng",
+      "nguyen_to": "lua",
+      "hang": "A"
+    },
+    {
+      "id": "lua-S-1",
+      "ten": "Phượng Hoàng Lửa Rực",
+      "nguyen_to": "lua",
+      "hang": "S"
+    },
+    {
+      "id": "gio-D-1",
+      "ten": "Làn Gió Thoảng",
+      "nguyen_to": "gio",
+      "hang": "D"
+    },
+    {
+      "id": "gio-D-2",
+      "ten": "Chuồn Chuồn Mây",
+      "nguyen_to": "gio",
+      "hang": "D"
+    },
+    {
+      "id": "gio-D-3",
+      "ten": "Bướm Bụi Trắng",
+      "nguyen_to": "gio",
+      "hang": "D"
+    },
+    {
+      "id": "gio-D-4",
+      "ten": "Chích Choè Gió",
+      "nguyen_to": "gio",
+      "hang": "D"
+    },
+    {
+      "id": "gio-C-1",
+      "ten": "Cú Mèo Đêm",
+      "nguyen_to": "gio",
+      "hang": "C"
+    },
+    {
+      "id": "gio-C-2",
+      "ten": "Dơi Cánh Màng",
+      "nguyen_to": "gio",
+      "hang": "C"
+    },
+    {
+      "id": "gio-C-3",
+      "ten": "Sóc Bay Ngọn Cây",
+      "nguyen_to": "gio",
+      "hang": "C"
+    },
+    {
+      "id": "gio-B-1",
+      "ten": "Ưng Cắt Gió",
+      "nguyen_to": "gio",
+      "hang": "B"
+    },
+    {
+      "id": "gio-B-2",
+      "ten": "Báo Chạy Gió",
+      "nguyen_to": "gio",
+      "hang": "B"
+    },
+    {
+      "id": "gio-A-1",
+      "ten": "Đại Bàng Đỉnh Mây",
+      "nguyen_to": "gio",
+      "hang": "A"
+    },
+    {
+      "id": "gio-A-2",
+      "ten": "Hạc Trắng Bão Tố",
+      "nguyen_to": "gio",
+      "hang": "A"
+    },
+    {
+      "id": "gio-S-1",
+      "ten": "Thiên Điểu Cánh Bão",
+      "nguyen_to": "gio",
+      "hang": "S"
+    },
+    {
+      "id": "trum-IVT",
+      "ten": "Thú Vương Kho Đá",
+      "nguyen_to": "tong",
+      "hang": "TRUM"
+    },
+    {
+      "id": "trum-ACC",
+      "ten": "Ngự Thuỷ Sổ Sách",
+      "nguyen_to": "tong",
+      "hang": "TRUM"
+    },
+    {
+      "id": "trum-PMKT",
+      "ten": "Bão Tố Mạng Lưới",
+      "nguyen_to": "tong",
+      "hang": "TRUM"
+    },
+    {
+      "id": "trum-TONG",
+      "ten": "Hồn Quần Đảo Bốn Mùa",
+      "nguyen_to": "tong",
+      "hang": "TRUM"
+    }
+  ],
+  "thu": [
+    {
+      "id": "IVT-1-1",
+      "pm": "IVT",
+      "ngay": 1,
+      "hang": "B",
+      "nguyen_to": "gio",
+      "mau": "gio-B-1",
+      "cau": [
+        "IVT-HN-1-01",
+        "IVT-HN-1-02",
+        "IVT-HN-1-03"
+      ],
+      "suc_manh": 54
+    },
+    {
+      "id": "IVT-2-1",
+      "pm": "IVT",
+      "ngay": 2,
+      "hang": "B",
+      "nguyen_to": "dat",
+      "mau": "dat-B-1",
+      "cau": [
+        "IVT-HN-2-01",
+        "IVT-HN-2-02",
+        "IVT-HN-2-03"
+      ],
+      "suc_manh": 51
+    },
+    {
+      "id": "IVT-3-1",
+      "pm": "IVT",
+      "ngay": 3,
+      "hang": "B",
+      "nguyen_to": "dat",
+      "mau": "dat-B-2",
+      "cau": [
+        "IVT-HN-3-01",
+        "IVT-HN-3-02",
+        "IVT-HN-3-03"
+      ],
+      "suc_manh": 52
+    },
+    {
+      "id": "IVT-4-1",
+      "pm": "IVT",
+      "ngay": 4,
+      "hang": "D",
+      "nguyen_to": "lua",
+      "mau": "lua-D-1",
+      "cau": [
+        "IVT-HN-4-01"
+      ],
+      "suc_manh": 17
+    },
+    {
+      "id": "IVT-4-2",
+      "pm": "IVT",
+      "ngay": 4,
+      "hang": "C",
+      "nguyen_to": "gio",
+      "mau": "gio-C-1",
+      "cau": [
+        "IVT-HN-4-02",
+        "IVT-HN-4-03"
+      ],
+      "suc_manh": 20
+    },
+    {
+      "id": "IVT-5-1",
+      "pm": "IVT",
+      "ngay": 5,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-1",
+      "cau": [
+        "IVT-HN-5-01"
+      ],
+      "suc_manh": 12
+    },
+    {
+      "id": "IVT-5-2",
+      "pm": "IVT",
+      "ngay": 5,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-1",
+      "cau": [
+        "IVT-HN-5-02",
+        "IVT-HN-5-03"
+      ],
+      "suc_manh": 23
+    },
+    {
+      "id": "IVT-6-1",
+      "pm": "IVT",
+      "ngay": 6,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-2",
+      "cau": [
+        "IVT-HN-6-01"
+      ],
+      "suc_manh": 13
+    },
+    {
+      "id": "IVT-6-2",
+      "pm": "IVT",
+      "ngay": 6,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-2",
+      "cau": [
+        "IVT-HN-6-02",
+        "IVT-HN-6-03"
+      ],
+      "suc_manh": 22
+    },
+    {
+      "id": "IVT-7-1",
+      "pm": "IVT",
+      "ngay": 7,
+      "hang": "D",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-D-1",
+      "cau": [
+        "IVT-HN-7-01"
+      ],
+      "suc_manh": 18
+    },
+    {
+      "id": "IVT-7-2",
+      "pm": "IVT",
+      "ngay": 7,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-3",
+      "cau": [
+        "IVT-HN-7-02",
+        "IVT-HN-7-03"
+      ],
+      "suc_manh": 25
+    },
+    {
+      "id": "IVT-8-1",
+      "pm": "IVT",
+      "ngay": 8,
+      "hang": "D",
+      "nguyen_to": "lua",
+      "mau": "lua-D-2",
+      "cau": [
+        "IVT-HN-8-01"
+      ],
+      "suc_manh": 11
+    },
+    {
+      "id": "IVT-8-2",
+      "pm": "IVT",
+      "ngay": 8,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-1",
+      "cau": [
+        "IVT-HN-8-02",
+        "IVT-HN-8-03"
+      ],
+      "suc_manh": 24
+    },
+    {
+      "id": "IVT-9-1",
+      "pm": "IVT",
+      "ngay": 9,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-3",
+      "cau": [
+        "IVT-HN-9-01"
+      ],
+      "suc_manh": 12
+    },
+    {
+      "id": "IVT-9-2",
+      "pm": "IVT",
+      "ngay": 9,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-4",
+      "cau": [
+        "IVT-HN-9-02"
+      ],
+      "suc_manh": 13
+    },
+    {
+      "id": "IVT-9-3",
+      "pm": "IVT",
+      "ngay": 9,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-1",
+      "cau": [
+        "IVT-HN-9-03"
+      ],
+      "suc_manh": 14
+    },
+    {
+      "id": "ACC-10-1",
+      "pm": "ACC",
+      "ngay": 10,
+      "hang": "D",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-D-2",
+      "cau": [
+        "ACC-HN-10-01"
+      ],
+      "suc_manh": 16
+    },
+    {
+      "id": "ACC-10-2",
+      "pm": "ACC",
+      "ngay": 10,
+      "hang": "C",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-C-1",
+      "cau": [
+        "ACC-HN-10-02",
+        "ACC-HN-10-03"
+      ],
+      "suc_manh": 27
+    },
+    {
+      "id": "ACC-10-3",
+      "pm": "ACC",
+      "ngay": 10,
+      "hang": "B",
+      "nguyen_to": "gio",
+      "mau": "gio-B-2",
+      "cau": [
+        "ACC-HN-10-04",
+        "ACC-HN-10-05",
+        "ACC-HN-10-06"
+      ],
+      "suc_manh": 48
+    },
+    {
+      "id": "ACC-11-1",
+      "pm": "ACC",
+      "ngay": 11,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-2",
+      "cau": [
+        "ACC-HN-11-01",
+        "ACC-HN-11-02"
+      ],
+      "suc_manh": 25
+    },
+    {
+      "id": "ACC-11-2",
+      "pm": "ACC",
+      "ngay": 11,
+      "hang": "B",
+      "nguyen_to": "dat",
+      "mau": "dat-B-1",
+      "cau": [
+        "ACC-HN-11-03",
+        "ACC-HN-11-04",
+        "ACC-HN-11-05"
+      ],
+      "suc_manh": 48
+    },
+    {
+      "id": "ACC-12-1",
+      "pm": "ACC",
+      "ngay": 12,
+      "hang": "D",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-D-3",
+      "cau": [
+        "ACC-HN-12-01"
+      ],
+      "suc_manh": 16
+    },
+    {
+      "id": "ACC-12-2",
+      "pm": "ACC",
+      "ngay": 12,
+      "hang": "C",
+      "nguyen_to": "gio",
+      "mau": "gio-C-2",
+      "cau": [
+        "ACC-HN-12-02",
+        "ACC-HN-12-03"
+      ],
+      "suc_manh": 33
+    },
+    {
+      "id": "ACC-12-3",
+      "pm": "ACC",
+      "ngay": 12,
+      "hang": "A",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-A-1",
+      "cau": [
+        "ACC-HN-12-04",
+        "ACC-HN-12-05",
+        "ACC-HN-12-06",
+        "ACC-HN-12-07"
+      ],
+      "suc_manh": 74
+    },
+    {
+      "id": "ACC-13-1",
+      "pm": "ACC",
+      "ngay": 13,
+      "hang": "D",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-D-4",
+      "cau": [
+        "ACC-HN-13-01"
+      ],
+      "suc_manh": 11
+    },
+    {
+      "id": "ACC-13-2",
+      "pm": "ACC",
+      "ngay": 13,
+      "hang": "C",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-C-2",
+      "cau": [
+        "ACC-HN-13-02",
+        "ACC-HN-13-03"
+      ],
+      "suc_manh": 30
+    },
+    {
+      "id": "ACC-13-3",
+      "pm": "ACC",
+      "ngay": 13,
+      "hang": "S",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-S-1",
+      "cau": [
+        "ACC-HN-13-04",
+        "ACC-HN-13-05",
+        "ACC-HN-13-06",
+        "ACC-HN-13-07",
+        "ACC-HN-13-08"
+      ],
+      "suc_manh": 89
+    },
+    {
+      "id": "ACC-14-1",
+      "pm": "ACC",
+      "ngay": 14,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-2",
+      "cau": [
+        "ACC-HN-14-01"
+      ],
+      "suc_manh": 18
+    },
+    {
+      "id": "ACC-14-2",
+      "pm": "ACC",
+      "ngay": 14,
+      "hang": "B",
+      "nguyen_to": "dat",
+      "mau": "dat-B-2",
+      "cau": [
+        "ACC-HN-14-02",
+        "ACC-HN-14-03",
+        "ACC-HN-14-04"
+      ],
+      "suc_manh": 59
+    },
+    {
+      "id": "ACC-14-3",
+      "pm": "ACC",
+      "ngay": 14,
+      "hang": "A",
+      "nguyen_to": "dat",
+      "mau": "dat-A-1",
+      "cau": [
+        "ACC-HN-14-05",
+        "ACC-HN-14-06",
+        "ACC-HN-14-07",
+        "ACC-HN-14-08"
+      ],
+      "suc_manh": 60
+    },
+    {
+      "id": "ACC-15-1",
+      "pm": "ACC",
+      "ngay": 15,
+      "hang": "D",
+      "nguyen_to": "gio",
+      "mau": "gio-D-1",
+      "cau": [
+        "ACC-HN-15-01"
+      ],
+      "suc_manh": 11
+    },
+    {
+      "id": "ACC-15-2",
+      "pm": "ACC",
+      "ngay": 15,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-3",
+      "cau": [
+        "ACC-HN-15-02"
+      ],
+      "suc_manh": 14
+    },
+    {
+      "id": "ACC-15-3",
+      "pm": "ACC",
+      "ngay": 15,
+      "hang": "C",
+      "nguyen_to": "gio",
+      "mau": "gio-C-3",
+      "cau": [
+        "ACC-HN-15-03",
+        "ACC-HN-15-04"
+      ],
+      "suc_manh": 23
+    },
+    {
+      "id": "ACC-15-4",
+      "pm": "ACC",
+      "ngay": 15,
+      "hang": "S",
+      "nguyen_to": "dat",
+      "mau": "dat-S-1",
+      "cau": [
+        "ACC-HN-15-05",
+        "ACC-HN-15-06",
+        "ACC-HN-15-07",
+        "ACC-HN-15-08",
+        "ACC-HN-15-09"
+      ],
+      "suc_manh": 82
+    },
+    {
+      "id": "ACC-16-1",
+      "pm": "ACC",
+      "ngay": 16,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-4",
+      "cau": [
+        "ACC-HN-16-01"
+      ],
+      "suc_manh": 14
+    },
+    {
+      "id": "ACC-16-2",
+      "pm": "ACC",
+      "ngay": 16,
+      "hang": "C",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-C-3",
+      "cau": [
+        "ACC-HN-16-02",
+        "ACC-HN-16-03"
+      ],
+      "suc_manh": 21
+    },
+    {
+      "id": "ACC-16-3",
+      "pm": "ACC",
+      "ngay": 16,
+      "hang": "A",
+      "nguyen_to": "dat",
+      "mau": "dat-A-2",
+      "cau": [
+        "ACC-HN-16-04",
+        "ACC-HN-16-05",
+        "ACC-HN-16-06",
+        "ACC-HN-16-07"
+      ],
+      "suc_manh": 62
+    },
+    {
+      "id": "PMKT-17-1",
+      "pm": "PMKT",
+      "ngay": 17,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-3",
+      "cau": [
+        "PMKT-HN-17-01",
+        "PMKT-HN-17-02"
+      ],
+      "suc_manh": 34
+    },
+    {
+      "id": "PMKT-17-2",
+      "pm": "PMKT",
+      "ngay": 17,
+      "hang": "B",
+      "nguyen_to": "dat",
+      "mau": "dat-B-1",
+      "cau": [
+        "PMKT-HN-17-03",
+        "PMKT-HN-17-04",
+        "PMKT-HN-17-05"
+      ],
+      "suc_manh": 55
+    },
+    {
+      "id": "PMKT-17-3",
+      "pm": "PMKT",
+      "ngay": 17,
+      "hang": "A",
+      "nguyen_to": "dat",
+      "mau": "dat-A-1",
+      "cau": [
+        "PMKT-HN-17-06",
+        "PMKT-HN-17-07",
+        "PMKT-HN-17-08",
+        "PMKT-HN-17-09"
+      ],
+      "suc_manh": 76
+    },
+    {
+      "id": "PMKT-18-1",
+      "pm": "PMKT",
+      "ngay": 18,
+      "hang": "B",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-B-1",
+      "cau": [
+        "PMKT-HN-18-01",
+        "PMKT-HN-18-02",
+        "PMKT-HN-18-03"
+      ],
+      "suc_manh": 55
+    },
+    {
+      "id": "PMKT-18-2",
+      "pm": "PMKT",
+      "ngay": 18,
+      "hang": "A",
+      "nguyen_to": "dat",
+      "mau": "dat-A-2",
+      "cau": [
+        "PMKT-HN-18-04",
+        "PMKT-HN-18-05",
+        "PMKT-HN-18-06",
+        "PMKT-HN-18-07"
+      ],
+      "suc_manh": 74
+    },
+    {
+      "id": "PMKT-18-3",
+      "pm": "PMKT",
+      "ngay": 18,
+      "hang": "S",
+      "nguyen_to": "dat",
+      "mau": "dat-S-1",
+      "cau": [
+        "PMKT-HN-18-08",
+        "PMKT-HN-18-09",
+        "PMKT-HN-18-10",
+        "PMKT-HN-18-11",
+        "PMKT-HN-18-12"
+      ],
+      "suc_manh": 93
+    },
+    {
+      "id": "PMKT-19-1",
+      "pm": "PMKT",
+      "ngay": 19,
+      "hang": "D",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-D-1",
+      "cau": [
+        "PMKT-HN-19-01"
+      ],
+      "suc_manh": 12
+    },
+    {
+      "id": "PMKT-19-2",
+      "pm": "PMKT",
+      "ngay": 19,
+      "hang": "B",
+      "nguyen_to": "nuoc",
+      "mau": "nuoc-B-2",
+      "cau": [
+        "PMKT-HN-19-02",
+        "PMKT-HN-19-03",
+        "PMKT-HN-19-04"
+      ],
+      "suc_manh": 49
+    },
+    {
+      "id": "PMKT-19-3",
+      "pm": "PMKT",
+      "ngay": 19,
+      "hang": "A",
+      "nguyen_to": "dat",
+      "mau": "dat-A-1",
+      "cau": [
+        "PMKT-HN-19-05",
+        "PMKT-HN-19-06",
+        "PMKT-HN-19-07",
+        "PMKT-HN-19-08"
+      ],
+      "suc_manh": 70
+    },
+    {
+      "id": "PMKT-20-1",
+      "pm": "PMKT",
+      "ngay": 20,
+      "hang": "D",
+      "nguyen_to": "dat",
+      "mau": "dat-D-1",
+      "cau": [
+        "PMKT-HN-20-01"
+      ],
+      "suc_manh": 10
+    },
+    {
+      "id": "PMKT-20-2",
+      "pm": "PMKT",
+      "ngay": 20,
+      "hang": "C",
+      "nguyen_to": "dat",
+      "mau": "dat-C-1",
+      "cau": [
+        "PMKT-HN-20-02",
+        "PMKT-HN-20-03"
+      ],
+      "suc_manh": 37
+    },
+    {
+      "id": "PMKT-20-3",
+      "pm": "PMKT",
+      "ngay": 20,
+      "hang": "B",
+      "nguyen_to": "gio",
+      "mau": "gio-B-1",
+      "cau": [
+        "PMKT-HN-20-04",
+        "PMKT-HN-20-05",
+        "PMKT-HN-20-06"
+      ],
+      "suc_manh": 58
+    },
+    {
+      "id": "PMKT-20-4",
+      "pm": "PMKT",
+      "ngay": 20,
+      "hang": "S",
+      "nguyen_to": "lua",
+      "mau": "lua-S-1",
+      "cau": [
+        "PMKT-HN-20-07",
+        "PMKT-HN-20-08",
+        "PMKT-HN-20-09",
+        "PMKT-HN-20-10",
+        "PMKT-HN-20-11"
+      ],
+      "suc_manh": 95
+    }
+  ]
+}

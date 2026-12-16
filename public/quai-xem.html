@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>48 Mẫu Quái Thú 3D - IVT Adventure</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172554 0%, #0b1120 70%);
+      color: #e2e8f0;
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      padding: 10px 16px 12px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #f8fafc;
+    }
+    .chu-thich {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .chu-thich span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cham {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .luoi {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      position: relative;
+      z-index: 0;
+    }
+    @media (max-width: 1200px) { .luoi { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .luoi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .the {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .the[data-nt="gio"] { border-color: rgba(45, 212, 191, 0.35); }
+    .the[data-nt="lua"] { border-color: rgba(249, 115, 22, 0.35); }
+    .the[data-nt="dat"] { border-color: rgba(132, 204, 22, 0.35); }
+    .the[data-nt="nuoc"] { border-color: rgba(56, 189, 248, 0.35); }
+    .khung3d {
+      width: 100%;
+      height: 114px;
+    }
+    .nhan {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 4px 6px 6px;
+      background: rgba(2, 6, 23, 0.65);
+      color: #f1f5f9;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    canvas#xem-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>48 Mẫu Quái Thú 3D (D · C · B · A · S)</h1>
+    <div class="chu-thich">
+      <span><i class="cham" style="background:#2dd4bf"></i>Gió (12)</span>
+      <span><i class="cham" style="background:#f97316"></i>Lửa (12)</span>
+      <span><i class="cham" style="background:#84cc16"></i>Đất (12)</span>
+      <span><i class="cham" style="background:#38bdf8"></i>Nước (12)</span>
+    </div>
+  </header>
+  <main id="luoi" class="luoi"></main>
+  <canvas id="xem-canvas"></canvas>
+
+  <script type="module">
+    import * as THREE from "/node_modules/three/build/three.module.js";
+    import { MAU_THUONG, dungThu } from "/ext/quai/hinh.js";
+
+    const CAO_MUC = { D: 0.7, C: 0.9, B: 1.1, A: 1.4, S: 1.8 };
+    const MAU_DE = { gio: 0x134e4a, lua: 0x451a03, dat: 0x365314, nuoc: 0x0c4a6e };
+
+    const canvas = document.getElementById("xem-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const luoiEl = document.getElementById("luoi");
+    const gDe = new THREE.CylinderGeometry(0.46, 0.5, 0.03, 16);
+    const dsO = [];
+
+    MAU_THUONG.forEach((ma, idx) => {
+      const [nt, hang] = ma.split("-");
+      const the = document.createElement("div");
+      the.className = "the";
+      the.dataset.nt = nt;
+
+      const khung = document.createElement("div");
+      khung.className = "khung3d";
+
+      const nhan = document.createElement("div");
+      nhan.className = "nhan";
+      nhan.textContent = ma;
+
+      the.append(khung, nhan);
+      luoiEl.appendChild(the);
+
+      const scene = new THREE.Scene();
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const denChinh = new THREE.DirectionalLight(0xfffbeb, 1.5);
+      denChinh.position.set(2.2, 3.5, 3.0);
+      scene.add(denChinh);
+      const denPhu = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      denPhu.position.set(-2.0, 1.5, -2.0);
+      scene.add(denPhu);
+
+      const de = new THREE.Mesh(
+        gDe,
+        new THREE.MeshStandardMaterial({ color: MAU_DE[nt] || 0x1e293b, roughness: 0.85 })
+      );
+      de.position.y = -0.015;
+      scene.add(de);
+
+      const thu = dungThu(THREE, ma, { hatSang: true });
+      scene.add(thu);
+
+      const cao = CAO_MUC[hang] || 1.0;
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
+      const tamY = cao * 0.48;
+      const kc = Math.max(1.55, cao * 1.65);
+      camera.position.set(kc * 0.45, tamY + cao * 0.3, kc);
+      camera.lookAt(0, tamY, 0);
+
+      dsO.push({ khung, scene, camera, thu, pha: idx * 0.25 });
+    });
+
+    function capNhatKichThuoc() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setSize(w, h, false);
+    }
+    capNhatKichThuoc();
+    window.addEventListener("resize", capNhatKichThuoc);
+
+    const batDau = performance.now();
+    function vongLap(now) {
+      const t = (now - batDau) * 0.001;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      renderer.setScissorTest(false);
+      renderer.clear();
+      renderer.setScissorTest(true);
+
+      for (const o of dsO) {
+        const r = o.khung.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > h || r.right < 0 || r.left > w) {
+          continue;
+        }
+        const left = Math.floor(r.left);
+        const bottom = Math.floor(h - r.bottom);
+        const width = Math.ceil(r.width);
+        const height = Math.ceil(r.height);
+
+        o.camera.aspect = width / height;
+        o.camera.updateProjectionMatrix();
+        o.thu.rotation.y = t * 0.7 + o.pha;
+        o.thu.userData.capNhat(t);
+
+        renderer.setViewport(left, bottom, width, height);
+        renderer.setScissor(left, bottom, width, height);
+        renderer.render(o.scene, o.camera);
+      }
+
+      requestAnimationFrame(vongLap);
+    }
+    requestAnimationFrame(vongLap);
+  </script>
+</body>
+</html>

@@ -3917,7 +3917,7 @@ e.addEventListener("touchend",r=>{
   const api={
     version:1,
     ready(cb){if(typeof cb!="function")return;isReady?cb(api):prevQ.push(cb)},
-    THREE:{Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,PlaneGeometry,ConeGeometry,MeshStandardMaterial,MeshBasicMaterial,Color,Vector3,CanvasTexture,Sprite,SpriteMaterial,InstancedMesh:En,Object3D:Mt,Matrix4:rt,Quaternion:rr,Euler:on,Vector2:We,BufferGeometry:Jt,BufferAttribute:kt,Float32BufferAttribute:wt,ShaderMaterial:gn,IcosahedronGeometry:Yi,DodecahedronGeometry:Oa,OctahedronGeometry:Ba,AdditiveBlending:ro,DoubleSide:tn,MathUtils:fr},
+    THREE:{Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,PlaneGeometry,ConeGeometry,MeshStandardMaterial,MeshBasicMaterial,Color,Vector3,CanvasTexture,Sprite,SpriteMaterial,InstancedMesh:En,Object3D:Mt,Matrix4:rt,Quaternion:rr,Euler:on,Vector2:We,BufferGeometry:Jt,BufferAttribute:kt,Float32BufferAttribute:wt,ShaderMaterial:gn,IcosahedronGeometry:Yi,DodecahedronGeometry:Oa,OctahedronGeometry:Ba,AdditiveBlending:ro,DoubleSide:tn,MathUtils:fr,WebGLRenderer:Vm,Scene:Wh,PerspectiveCamera:Wt,DirectionalLight:nu,HemisphereLight:Qh},
     scene:eng.scene,camera:eng.camera,player:eng.player,
     addLand(l){
       if(!l||!l.id)return;

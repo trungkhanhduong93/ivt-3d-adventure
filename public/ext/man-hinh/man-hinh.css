@@ -767,3 +767,176 @@ body.ivtx-overlay-open #interact {
 @keyframes ivtx-ruong-vao { from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } }
 @keyframes ivtx-ruong-lac { 50% { transform: rotate(-12deg) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .ivtx-ruong, .ivtx-ruong-hop { animation: none; } }
+
+/* Hộp bắt thú 2 cột (#dialog.co-quai) */
+#dialog.co-quai[open] {
+  width: min(920px, calc(100vw - 28px)) !important;
+  max-width: 920px !important;
+  max-height: calc(100dvh - 24px) !important;
+  padding: 24px 26px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: 20px;
+  align-items: stretch;
+  overflow: hidden !important;
+}
+
+#dialog.co-quai .dialog-close {
+  z-index: 3;
+}
+
+#dialog.co-quai #dialog-content {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#dialog.co-quai .answer {
+  min-height: 44px !important;
+}
+
+#dialog.co-quai .quai-khung {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(242, 243, 230, 0.92), rgba(220, 234, 224, 0.78));
+  border: 1.5px solid var(--line, #dce4d5);
+  box-sizing: border-box;
+}
+
+#dialog.co-quai .quai-san {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.9), rgba(196, 221, 210, 0.55));
+}
+
+#dialog.co-quai .quai-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#dialog.co-quai .quai-thong-tin {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#dialog.co-quai .quai-dau {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#dialog.co-quai .quai-huy-hieu {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid transparent;
+}
+
+#dialog.co-quai .quai-huy-hieu.hang-D {
+  background: #e5e7eb;
+  color: #374151;
+  border-color: #cbd5e1;
+}
+
+#dialog.co-quai .quai-huy-hieu.hang-C {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+#dialog.co-quai .quai-huy-hieu.hang-B {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+#dialog.co-quai .quai-huy-hieu.hang-A {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border-color: #d8b4fe;
+}
+
+#dialog.co-quai .quai-huy-hieu.hang-S {
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  color: #78350f;
+  border-color: #d97706;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+
+#dialog.co-quai .quai-suc-manh,
+#dialog.co-quai .quai-thu-tu {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink, #194f42);
+  border: 1px solid var(--line, #dce4d5);
+}
+
+#dialog.co-quai .quai-thu-tu {
+  margin-left: auto;
+}
+
+#dialog.co-quai .quai-ten {
+  font-family: var(--font-display, "Baloo 2", Nunito, sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink, #194f42);
+}
+
+@media (max-width: 760px) {
+  #dialog.co-quai[open] {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    padding: 14px 16px 18px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden !important;
+  }
+
+  #dialog.co-quai .quai-khung {
+    order: -1;
+    flex: 0 0 35dvh;
+    height: 35dvh;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  #dialog.co-quai .quai-san {
+    min-height: 0;
+  }
+
+  #dialog.co-quai .quai-ten {
+    font-size: 17px;
+  }
+
+  #dialog.co-quai #dialog-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0;
+  }
+}
