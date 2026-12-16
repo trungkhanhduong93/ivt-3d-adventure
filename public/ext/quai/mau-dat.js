@@ -1,5 +1,6 @@
 import {
   taoKhoi, taoNhom, themMat, themHaoQuang, themHatSang,
+  hinhXoay, hinhOng, longVu, matCute, gopTheoVatLieu,
 } from "./mau-chung.js";
 
 // Bang mau nguyen to Dat: nau, xanh reu, da xam, ngoc luc bao
@@ -22,16 +23,91 @@ export function dungDat(T, hang, stt, goc, boVL, dsDong, coHat) {
   const than = taoNhom(T, goc, 0, 0, 0);
 
   if (key === "D-1") {
-    // Soi tron reu (0.7m)
-    const gChan = new T.BoxGeometry(0.1, 0.08, 0.13);
-    taoKhoi(T, gChan, vl(M.da), { x: -0.1, y: 0.04, z: 0.03, cha: goc });
-    taoKhoi(T, gChan, vl(M.da), { x: 0.1, y: 0.04, z: 0.03, cha: goc });
-    taoKhoi(T, new T.DodecahedronGeometry(0.25, 0), vl(M.daNhat), { y: 0.3, cha: than });
-    taoKhoi(T, new T.SphereGeometry(0.21, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.5), vl(M.reu), { y: 0.38, cha: than });
-    taoKhoi(T, new T.CylinderGeometry(0.015, 0.02, 0.13, 5), vl(M.reuNon), { y: 0.62, cha: than });
-    taoKhoi(T, new T.BoxGeometry(0.12, 0.03, 0.06), vl(M.reuNon), { x: 0.06, y: 0.68, rz: 0.35, cha: than });
-    themMat(T, than, boVL, { x: 0.095, y: 0.33, z: 0.22, r: 0.04 });
-    dsDong.push({ kieu: "tho", doiTuong: than });
+    // Cuc Soi Li (0.7m): than da tron bop det muot, mat cute 35% be ngang, ma hong, mam 2 la, 2 chan map lien than
+    const vlDa = vl(0xb5aea4, { nham: 0.85, kimLoai: 0.02 });
+    const vlChan = vl(0x8c847a, { nham: 0.88, kimLoai: 0.02 });
+    const vlReu = vl(0x65a30d, { nham: 0.82, kimLoai: 0.02 });
+    const vlMam = vl(0x84cc16, { nham: 0.62, kimLoai: 0.04 });
+
+    const gThan = hinhXoay(T, [
+      [0.0, 0.088],
+      [0.12, 0.095],
+      [0.19, 0.118],
+      [0.24, 0.158],
+      [0.264, 0.215],
+      [0.268, 0.275],
+      [0.256, 0.335],
+      [0.228, 0.39],
+      [0.186, 0.436],
+      [0.132, 0.472],
+      [0.068, 0.494],
+      [0.0, 0.502],
+    ], 24);
+    taoKhoi(T, gThan, vlDa, { sx: 1.12, sy: 1.0, sz: 0.92, cha: than });
+
+    // Mu reu mem om lay dinh dau da
+    const gReu = hinhXoay(T, [
+      [0.215, 0.415],
+      [0.194, 0.442],
+      [0.142, 0.475],
+      [0.075, 0.498],
+      [0.0, 0.508],
+    ], 22);
+    taoKhoi(T, gReu, vlReu, { sx: 1.13, sy: 1.0, sz: 0.93, cha: than });
+
+    // 2 chan map moc lien tu trong bung than xuong cham phang y = 0
+    for (const ben of [-1, 1]) {
+      const gChan = hinhOng(
+        T,
+        [
+          [ben * 0.102, 0.15, -0.005],
+          [ben * 0.112, 0.09, 0.015],
+          [ben * 0.124, 0.032, 0.044],
+          [ben * 0.125, 0.0, 0.044],
+        ],
+        (t) => 0.082 - 0.012 * Math.sin(t * Math.PI) + 0.008 * t,
+        12
+      );
+      taoKhoi(T, gChan, vlChan, { cha: than });
+    }
+
+    // Mat cute + ma hong chiem ~35% be ngang mat
+    const capMat = matCute(T, "cute", {
+      kichThuoc: 0.132,
+      khoangCach: 0.098,
+      xoayY: 0.22,
+    });
+    capMat.position.set(0, 0.295, 0.246);
+    capMat.userData.khongGop = true;
+    than.add(capMat);
+    for (const m of capMat.userData.doiMat) {
+      dsDong.push({ kieu: "chopMat", doiTuong: m, sy0: 1, chuKy: 3.4, pha: 0.6 });
+    }
+
+    // Mam cay 2 la tren dinh (dinh la ~0.70m)
+    const mam = taoNhom(T, than, 0, 0.495, 0);
+    const gThanMam = hinhOng(
+      T,
+      [
+        [0, -0.02, 0],
+        [0.005, 0.035, 0.006],
+        [0, 0.085, 0.008],
+        [-0.004, 0.125, 0.004],
+      ],
+      (t) => 0.022 * (1 - 0.4 * t),
+      8
+    );
+    taoKhoi(T, gThanMam, vlReu, { cha: mam });
+    const gLa = longVu(T, 0.125, 0.075, 0.024);
+    taoKhoi(T, gLa, vlMam, { x: -0.006, y: 0.115, z: 0.004, rx: 0.18, rz: 0.96, cha: mam });
+    taoKhoi(T, gLa, vlMam, { x: 0.006, y: 0.115, z: 0.004, rx: 0.18, rz: -0.96, cha: mam });
+    gopTheoVatLieu(mam);
+
+    gopTheoVatLieu(than, { boQua: new Set([mam, capMat]) });
+
+    dsDong.push({ kieu: "tho", doiTuong: than, tocDo: 3.0, bienDo: 0.055 });
+    dsDong.push({ kieu: "vayZ", doiTuong: mam, rz0: 0, bienDo: 0.15, tocDo: 3.2 });
+    dsDong.push({ kieu: "vayX", doiTuong: mam, rx0: 0, bienDo: 0.08, tocDo: 2.1, pha: 0.7 });
   } else if (key === "D-2") {
     // Nhim dat (0.7m)
     const gChan = new T.CylinderGeometry(0.035, 0.04, 0.1, 5);

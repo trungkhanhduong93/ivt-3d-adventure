@@ -72,6 +72,17 @@
       width: 100%;
       height: 114px;
     }
+    .luoi.luoi-lon {
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 16px;
+    }
+    .luoi.luoi-lon .khung3d {
+      height: 500px;
+    }
+    .luoi.luoi-lon .nhan {
+      font-size: 16px;
+      padding: 8px 10px 10px;
+    }
     .nhan {
       position: relative;
       z-index: 2;
@@ -119,11 +130,34 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
 
+    const thamSoMau = new URLSearchParams(window.location.search).get("mau");
+    const dsChon = thamSoMau
+      ? thamSoMau.split(",").map((s) => s.trim()).filter((s) => MAU_THUONG.includes(s))
+      : [];
+    const cheDoLon = dsChon.length > 0;
+    const dsHienThi = cheDoLon ? dsChon : MAU_THUONG;
+
     const luoiEl = document.getElementById("luoi");
+    if (cheDoLon) luoiEl.classList.add("luoi-lon");
     const gDe = new THREE.CylinderGeometry(0.46, 0.5, 0.03, 16);
     const dsO = [];
 
-    MAU_THUONG.forEach((ma, idx) => {
+    function demThongSo(doiTuong) {
+      let luotVe = 0;
+      let tamGiac = 0;
+      doiTuong.traverse((c) => {
+        if (c.isMesh || c.isSprite) {
+          luotVe += 1;
+          if (!c.userData?.laHat && c.geometry) {
+            const g = c.geometry;
+            tamGiac += g.index ? Math.floor(g.index.count / 3) : Math.floor((g.attributes?.position?.count || 0) / 3);
+          }
+        }
+      });
+      return { luotVe, tamGiac };
+    }
+
+    dsHienThi.forEach((ma, idx) => {
       const [nt, hang] = ma.split("-");
       const the = document.createElement("div");
       the.className = "the";
@@ -158,14 +192,17 @@
       const thu = dungThu(THREE, ma, { hatSang: true });
       scene.add(thu);
 
+      const { luotVe, tamGiac } = demThongSo(thu);
+      console.log(`${ma}: ${luotVe} lượt vẽ, ${tamGiac} tam giác`);
+
       const cao = CAO_MUC[hang] || 1.0;
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
       const tamY = cao * 0.48;
-      const kc = Math.max(1.55, cao * 1.65);
-      camera.position.set(kc * 0.45, tamY + cao * 0.3, kc);
+      const kc = Math.max(1.55, cao * (cheDoLon ? 1.85 : 1.65));
+      camera.position.set(kc * 0.35, tamY + cao * 0.24, kc);
       camera.lookAt(0, tamY, 0);
 
-      dsO.push({ khung, scene, camera, thu, pha: idx * 0.25 });
+      dsO.push({ khung, scene, camera, thu, pha: cheDoLon ? 0.2 : idx * 0.25 });
     });
 
     function capNhatKichThuoc() {
@@ -198,7 +235,7 @@
 
         o.camera.aspect = width / height;
         o.camera.updateProjectionMatrix();
-        o.thu.rotation.y = t * 0.7 + o.pha;
+        o.thu.rotation.y = t * (cheDoLon ? 0.24 : 0.7) + o.pha;
         o.thu.userData.capNhat(t);
 
         renderer.setViewport(left, bottom, width, height);
