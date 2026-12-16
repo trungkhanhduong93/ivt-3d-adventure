@@ -5,17 +5,17 @@ import { ghiTrangTri, vatCan } from "../chung/ghi-nhan.js";
 import { NHA_PHEP, DUONG_IVT } from "./cho.js";
 
 const MAU_THAN = [0xfef3c7, 0xfde68a, 0xfef9eb, 0xf5ebd6];
-const MAU_MAI = [0xb91c1c, 0xa855f7, 0x059669, 0xb91c1c, 0xa855f7, 0xb91c1c, 0x059669, 0xa855f7];
+const MAU_MAI = [0xb91c1c, 0x1f7fd1, 0x059669, 0xb91c1c, 0x1f7fd1, 0xb91c1c, 0x059669, 0x1f7fd1];
 
 const CAU_HINH_NHA = [
-  { cao: 3.7, r: 2.28, kieuMai: "tron", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.9, lechGoc: 0.08, kieuPhu: "namCon", kieuLeo: "banCong", mauHoa: 0xf472b6 },
-  { cao: 4.1, r: 2.42, kieuMai: "chop", soCuaSo: 3, benOngKhoi: -1, nghieng: 1.1, lechGoc: -0.1, kieuPhu: "gac", kieuLeo: "thang", mauHoa: 0xc084fc },
+  { cao: 3.7, r: 2.28, kieuMai: "tron", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.9, lechGoc: 0.08, kieuPhu: "namCon", kieuLeo: "banCong", mauHoa: 0xf7934a },
+  { cao: 4.1, r: 2.42, kieuMai: "chop", soCuaSo: 3, benOngKhoi: -1, nghieng: 1.1, lechGoc: -0.1, kieuPhu: "gac", kieuLeo: "thang", mauHoa: 0x38a3e8 },
   { cao: 3.4, r: 2.08, kieuMai: "tron", soCuaSo: 2, benOngKhoi: 1, nghieng: 0.75, lechGoc: 0.12, kieuPhu: "namCon", kieuLeo: "thang", mauHoa: 0xfacc15 },
   { cao: 3.9, r: 2.24, kieuMai: "chop", soCuaSo: 3, benOngKhoi: -1, nghieng: 0.95, lechGoc: -0.07, kieuPhu: "gac", kieuLeo: "banCong", mauHoa: 0x38bdf8 },
   { cao: 3.6, r: 2.15, kieuMai: "tron", soCuaSo: 3, benOngKhoi: -1, nghieng: 1.0, lechGoc: 0.09, kieuPhu: "namCon", kieuLeo: "banCong", mauHoa: 0xfb7185 },
-  { cao: 4.2, r: 2.48, kieuMai: "chop", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.85, lechGoc: -0.11, kieuPhu: "gac", kieuLeo: "thang", mauHoa: 0xc084fc },
+  { cao: 4.2, r: 2.48, kieuMai: "chop", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.85, lechGoc: -0.11, kieuPhu: "gac", kieuLeo: "thang", mauHoa: 0x38a3e8 },
   { cao: 3.3, r: 2.02, kieuMai: "chop", soCuaSo: 2, benOngKhoi: -1, nghieng: 1.05, lechGoc: 0.1, kieuPhu: "gac", kieuLeo: "banCong", mauHoa: 0xfacc15 },
-  { cao: 4.0, r: 2.36, kieuMai: "tron", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.8, lechGoc: -0.08, kieuPhu: "namCon", kieuLeo: "thang", mauHoa: 0xf472b6 },
+  { cao: 4.0, r: 2.36, kieuMai: "tron", soCuaSo: 3, benOngKhoi: 1, nghieng: 0.8, lechGoc: -0.08, kieuPhu: "namCon", kieuLeo: "thang", mauHoa: 0xf7934a },
 ];
 
 const CHAM_TRON = [

@@ -13,7 +13,7 @@ import { lapVat } from "../chung/lap.js";
 import { dangKy } from "../chung/hoat-canh.js";
 import { ghiTrangTri, vatCan } from "../chung/ghi-nhan.js";
 
-const MAU_PHEP = [0x38bdf8, 0xc084fc, 0xf472b6];
+const MAU_PHEP = [0x38bdf8, 0x38a3e8, 0xf7934a];
 const MAU_DA = [0x7c768a, 0x8e889c, 0x6b667a];
 const NHA_VA_THAP = [...NHA_PHEP, THAP_PHEP, VONG_PHEP];
 
@@ -69,9 +69,9 @@ function taoHinhDenLong(T) {
   ]);
 
   const dsKhung = [
-    { hinh: new T.ConeGeometry(0.38, 0.18, 6), y: 0.39, mau: 0x3b2d4a },
+    { hinh: new T.ConeGeometry(0.38, 0.18, 6), y: 0.39, mau: 0x2a3a4d },
     { hinh: new T.CylinderGeometry(0.06, 0.06, 0.12, 6), y: 0.51, mau: 0xfbbf24 },
-    { hinh: new T.CylinderGeometry(0.24, 0.20, 0.08, 6), y: -0.34, mau: 0x3b2d4a },
+    { hinh: new T.CylinderGeometry(0.24, 0.20, 0.08, 6), y: -0.34, mau: 0x2a3a4d },
     { hinh: new T.ConeGeometry(0.08, 0.22, 5), y: -0.47, rx: Math.PI, mau: 0xf59e0b },
   ];
   for (let i = 0; i < 6; i++) {
@@ -80,7 +80,7 @@ function taoHinhDenLong(T) {
       hinh: new T.CylinderGeometry(0.022, 0.022, 0.62, 4),
       x: Math.cos(goc) * 0.31,
       z: Math.sin(goc) * 0.31,
-      mau: 0x2e233b,
+      mau: 0x22303f,
     });
   }
   const hinhKhung = gopHinh(T, dsKhung);
@@ -244,7 +244,7 @@ function boTriPhaLe(ivtx, T, nhom, rnd) {
   const meshDe = new T.Mesh(gopHinh(T, dsDe), vatLieu(T, null, { nham: 0.9, kimLoai: 0.05 }));
   const meshPhaLe = new T.Mesh(
     gopHinh(T, dsPhaLe),
-    vatLieu(T, null, { nham: 0.2, kimLoai: 0.12, phatSang: 0x3b2d68 })
+    vatLieu(T, null, { nham: 0.2, kimLoai: 0.12, phatSang: 0x233a5c })
   );
   nhom.add(meshDe, meshPhaLe);
 }
@@ -315,7 +315,7 @@ function boTriNamSang(T, nhom, rnd) {
   ]);
 
   const vlThan = vatLieu(T, 0xfef3c7, { nham: 0.78 });
-  const vlMu = vatLieu(T, 0xffffff, { nham: 0.28, kimLoai: 0.05, phatSang: 0x3b2e66 });
+  const vlMu = vatLieu(T, 0xffffff, { nham: 0.28, kimLoai: 0.05, phatSang: 0x24395e });
 
   const meshThan = lapVat(T, hinhThan, vlThan, dsNam);
   const meshMu = lapVat(T, hinhMu, vlMu, dsNam);

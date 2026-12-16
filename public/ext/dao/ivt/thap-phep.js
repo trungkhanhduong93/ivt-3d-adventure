@@ -10,13 +10,13 @@ const MAU_DA_DAM = 0x8f897f;
 const MAU_TUONG = 0xd6d0c4;
 const MAU_GO = 0xb7794b;
 const MAU_GO_DAM = 0x7c4a26;
-const MAU_MAI_TIM = 0x4c1d95;
-const MAU_MAI_DAM = 0x3b0764;
+const MAU_MAI_TIM = 0x0a3d6b;
+const MAU_MAI_DAM = 0x072c4f;
 const MAU_VANG = 0xf59e0b;
 const MAU_SAO = 0xfbbf24;
 const MAU_KHUNG_CUA = 0x1e293b;
 const MAU_XANH_LO = 0x22d3ee;
-const MAU_TIM_VONG = 0xa855f7;
+const MAU_TIM_VONG = 0x1f7fd1;
 const MAU_DA_VONG = 0x7c7484;
 
 function taoSaoVang(T, ds, x, y, z) {
@@ -673,21 +673,21 @@ function dungHinhVongRune(T, banKinh, soRune) {
 
 function taoHinhSach(T) {
   return gopHinh(T, [
-    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: -0.17, y: 0.04, z: 0, rz: 0.32, mau: 0x7c3aed },
-    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: 0.17, y: 0.04, z: 0, rz: -0.32, mau: 0x7c3aed },
+    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: -0.17, y: 0.04, z: 0, rz: 0.32, mau: 0x005ea3 },
+    { hinh: new T.BoxGeometry(0.32, 0.04, 0.44), x: 0.17, y: 0.04, z: 0, rz: -0.32, mau: 0x005ea3 },
     { hinh: new T.BoxGeometry(0.08, 0.05, 0.44), x: 0, y: 0, z: 0, mau: MAU_VANG },
     { hinh: new T.BoxGeometry(0.27, 0.05, 0.4), x: -0.16, y: 0.08, z: 0, rz: 0.28, mau: 0xfef3c7 },
     { hinh: new T.BoxGeometry(0.27, 0.05, 0.4), x: 0.16, y: 0.08, z: 0, rz: -0.28, mau: 0xfef3c7 },
-    { hinh: new T.BoxGeometry(0.05, 0.02, 0.24), x: 0.06, y: 0.11, z: 0.2, rx: 0.25, mau: 0xec4899 },
+    { hinh: new T.BoxGeometry(0.05, 0.02, 0.24), x: 0.06, y: 0.11, z: 0.2, rx: 0.25, mau: 0xf3781d },
   ]);
 }
 
 function taoHinhCo(T) {
   return gopHinh(T, [
-    { hinh: new T.BoxGeometry(0.85, 0.46, 0.04), x: 0.42, y: 0, z: 0, mau: 0xec4899 },
+    { hinh: new T.BoxGeometry(0.85, 0.46, 0.04), x: 0.42, y: 0, z: 0, mau: 0xf3781d },
     { hinh: new T.BoxGeometry(0.65, 0.14, 0.05), x: 0.32, y: 0.17, z: 0, mau: MAU_VANG },
-    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: 0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xec4899 },
-    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: -0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xec4899 },
+    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: 0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xf3781d },
+    { hinh: new T.ConeGeometry(0.11, 0.55, 4), x: 1.08, y: -0.14, z: 0, rz: -Math.PI * 0.5, mau: 0xf3781d },
   ]);
 }
 
@@ -697,11 +697,11 @@ function taoTextureCotSang(T) {
   cv.height = 256;
   const ctx = cv.getContext("2d");
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0.0, "rgba(147, 51, 234, 0)");
-  grad.addColorStop(0.22, "rgba(168, 85, 247, 0.06)");
-  grad.addColorStop(0.62, "rgba(168, 85, 247, 0.34)");
-  grad.addColorStop(0.92, "rgba(192, 132, 252, 0.72)");
-  grad.addColorStop(1.0, "rgba(192, 132, 252, 0)");
+  grad.addColorStop(0.0, "rgba(0, 94, 163, 0)");
+  grad.addColorStop(0.22, "rgba(31, 127, 209, 0.06)");
+  grad.addColorStop(0.62, "rgba(31, 127, 209, 0.34)");
+  grad.addColorStop(0.92, "rgba(56, 163, 232, 0.72)");
+  grad.addColorStop(1.0, "rgba(56, 163, 232, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 64, 256);
   return new T.CanvasTexture(cv);
@@ -747,7 +747,7 @@ export function dungThapPhep(ivtx, nhom) {
   // 4. Ba vong rune phat sang xoay nguoc chieu quanh than thap
   const cauHinhVong = [
     { y: 5.2, r: 3.38, soRune: 12, rx: 0.14, rz: -0.09, tocDo: 0.45, mau: MAU_XANH_LO },
-    { y: 9.0, r: 2.98, soRune: 10, rx: -0.24, rz: 0.18, tocDo: -0.58, mau: 0xc084fc },
+    { y: 9.0, r: 2.98, soRune: 10, rx: -0.24, rz: 0.18, tocDo: -0.58, mau: 0x38a3e8 },
     { y: 16.3, r: 2.75, soRune: 10, rx: 0.14, rz: 0.16, tocDo: 0.72, mau: 0x38bdf8 },
   ];
   const vongRune = [];
@@ -841,7 +841,7 @@ export function dungThapPhep(ivtx, nhom) {
 
   const hatVong = taoHat(ivtx, {
     so: 26,
-    mau: 0xc084fc,
+    mau: 0x38a3e8,
     kichCo: 0.24,
     vung: { x: vx, z: vz, r: 2.65, yMin: 0.15, yMax: 4.8 },
     kieu: "bay-len",

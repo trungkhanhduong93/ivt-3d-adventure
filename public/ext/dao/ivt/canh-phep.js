@@ -15,13 +15,13 @@ import { lapVat } from "../chung/lap.js";
 import { dangKy } from "../chung/hoat-canh.js";
 import { ghiTrangTri, vatCan } from "../chung/ghi-nhan.js";
 
-const MAU_CANH_HOA = [0xf9a8d4, 0xd8b4fe, 0x93c5fd, 0xa7f3d0, 0xfde68a];
+const MAU_CANH_HOA = [0xfcc99a, 0xa9d4f5, 0x93c5fd, 0xa7f3d0, 0xfde68a];
 const MAU_LA_HOA = [0x6ee7b7, 0x86efac, 0x4ade80];
-const MAU_NHUY = [0xfef08a, 0xfbcfe8, 0xa5f3fc];
+const MAU_NHUY = [0xfef08a, 0xfde0c2, 0xa5f3fc];
 const MAU_DA_LAT = [0x6b667a, 0x7c768a, 0x5c576b];
 const MAU_DA_CONG = [0x7c768a, 0x8e889c, 0x6b667a];
 const MAU_REU = [0x5fa85c, 0x7cc35a, 0x4ade80];
-const MAU_TAN_TIM = [0xc084fc, 0xd8b4fe, 0xa855f7];
+const MAU_TAN_TIM = [0x38a3e8, 0xa9d4f5, 0x1f7fd1];
 
 function taoBoNgauNhien(seed = 202619) {
   let s = seed >>> 0;
@@ -302,14 +302,14 @@ function dungCongVom(ivtx, T, nhom, rnd) {
       const zDen = ben * 1.92;
       bienDoiVaoCong(
         dsGo,
-        { hinh: new T.CylinderGeometry(0.025, 0.025, 0.62, 5), y: 4.02, z: zDen, mau: 0x3b2d4a },
+        { hinh: new T.CylinderGeometry(0.025, 0.025, 0.62, 5), y: 4.02, z: zDen, mau: 0x2a3a4d },
         cx,
         cz,
         ry
       );
       bienDoiVaoCong(
         dsGo,
-        { hinh: new T.ConeGeometry(0.22, 0.16, 6), y: 3.72, z: zDen, mau: 0x3b2d4a },
+        { hinh: new T.ConeGeometry(0.22, 0.16, 6), y: 3.72, z: zDen, mau: 0x2a3a4d },
         cx,
         cz,
         ry
@@ -474,7 +474,7 @@ function boTriThamHoa(T, nhom, rnd) {
   hinhNhuy.translate(0, 0.27, 0);
 
   const vlCanh = vatLieu(T, 0xffffff, { nham: 0.85 });
-  const vlCanhHoa = vatLieu(T, 0xffffff, { nham: 0.48, phatSang: 0x201538 });
+  const vlCanhHoa = vatLieu(T, 0xffffff, { nham: 0.48, phatSang: 0x142338 });
   const vlNhuy = vatLieu(T, 0xffffff, { nham: 0.22, kimLoai: 0.05, phatSang: 0x6b5b1e });
 
   const meshCanh = lapVat(T, hinhCanh, vlCanh, dsHoa);
@@ -662,14 +662,14 @@ function themNhaNamTiHon(T, dsCung, dsSang, x, y, z, co, gocThac, rnd) {
     y: y + 1.56 * s,
     z,
     ry: rnd() * 0.5,
-    mau: 0xf472b6,
+    mau: 0xf7934a,
   });
   dsCung.push({
     hinh: new T.CylinderGeometry(1.14 * s, 1.02 * s, 0.18 * s, 8),
     x,
     y: y + 1.05 * s,
     z,
-    mau: 0xdb2777,
+    mau: 0xd9620f,
   });
   // Cua so phat sang o mat huong ra thac nuoc
   const wx = x + Math.sin(gocThac) * 0.61 * s;
@@ -687,7 +687,7 @@ function themNhaNamTiHon(T, dsCung, dsSang, x, y, z, co, gocThac, rnd) {
 function dungDaoBay(T, nhom, rnd) {
   const dsNhomDao = [];
   const vlCung = vatLieu(T, null, { nham: 0.88, kimLoai: 0.04 });
-  const vlSang = vatLieu(T, null, { nham: 0.25, phatSang: 0x4a3570 });
+  const vlSang = vatLieu(T, null, { nham: 0.25, phatSang: 0x2f4a6e });
   const vlThac = vatLieu(T, 0x7dd3fc, { nham: 0.15, phatSang: 0x155e75, trongSuot: 0.64 });
 
   const hinhDaNgoai = new T.DodecahedronGeometry(1.1, 0);
