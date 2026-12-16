@@ -103,13 +103,14 @@ Mọi hạng, kể cả D:
 
 | Hạng | Cao (m) | Hạt sáng | Thêm so với hạng dưới | Lượt vẽ tối đa | Tam giác tối đa |
 |---|---|---|---|---|---|
-| D | 0.9–1.1 | 6 | 1 phụ kiện sáng (vòng cổ, chuông, ngọc) | 30 | 5k |
-| C | 1.1–1.3 | 8 | hoa văn trên thân (texture canvas), phụ kiện thứ hai | 35 | 6k |
-| B | 1.3–1.6 | 10 | giáp hoặc sừng lớn, đuôi/bờm có hiệu ứng hệ, vongDat 2 vòng | 45 | 7k |
-| A | 1.7–2.1 | 14 | cánh hoặc bờm lớn, viền sáng theo hệ, hào quang 1 lớp (`themHaoQuang`) | 55 | 8k |
-| S | 2.6–3.0 | 20 | hào quang 2 lớp (`nhieuLop: true`), nhiều lớp hiệu ứng, dáng uy nghi | 70 | 10k |
-| Trùm | 3.0–3.4 | 24 | vương miện vàng, hào quang 2 lớp, vòng đất 2 tầng | 75 | 12k |
+| D | 0.9–1.1 | 6 | 1 phụ kiện sáng (vòng cổ, chuông, ngọc) | 40 | 5k |
+| C | 1.1–1.3 | 8 | hoa văn trên thân (texture canvas), phụ kiện thứ hai | 45 | 6k |
+| B | 1.3–1.6 | 10 | giáp hoặc sừng lớn, đuôi/bờm có hiệu ứng hệ, vongDat 2 vòng | 55 | 7k |
+| A | 1.7–2.1 | 14 | cánh hoặc bờm lớn, viền sáng theo hệ, hào quang 1 lớp (`themHaoQuang`) | 70 | 8k |
+| S | 2.6–3.0 | 20 | hào quang 2 lớp (`nhieuLop: true`), nhiều lớp hiệu ứng, dáng uy nghi | 90 | 10k |
+| Trùm | 3.2–3.8 | 24 | vương miện vàng, hào quang 2 lớp, vòng đất 2 tầng | 115 | 12k |
 
+- Ngưỡng lượt vẽ đã tính phần hiệu ứng bắt buộc (hào quang, hạt sáng, vòng đất chiếm 10–60 lượt). Không cắt hiệu ứng để lọt ngưỡng.
 - Lượt vẽ cao thì gộp: gọi `gopTheoVatLieu(nhom)` cho nhóm không có cử động. Không gộp nhóm đã đẩy vào `dsDong`.
 - Không dùng `MeshPhysicalMaterial`, đèn riêng (PointLight), bóng đổ riêng trong thú.
 

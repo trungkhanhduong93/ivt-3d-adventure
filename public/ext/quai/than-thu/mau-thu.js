@@ -269,6 +269,7 @@ export function vongDat(T, cha, boVL, dsDong, { r = 0.7, mau = 0xfbbf24, y = 0.0
     const a = (i / 6) * Math.PI * 2;
     taoKhoi(T, gNgoc, boVL.vlSang(mau, 1.5), { x: Math.cos(a) * r, z: Math.sin(a) * r, y: 0.03, cha: n });
   }
+  gopTheoVatLieu(n);
   dsDong.push({ kieu: "xoayY", doiTuong: n, tocDo: 0.5 });
   return n;
 }
