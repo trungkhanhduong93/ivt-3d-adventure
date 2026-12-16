@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Quái thú GLB thử</title>
+  <style>
+    body { margin: 0; background: radial-gradient(ellipse at top, #16244f, #0a0f1e 60%); color: #e2e8f0; font: 14px system-ui, sans-serif; }
+    h1 { font-size: 15px; margin: 12px 16px; }
+    .luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 16px; padding: 0 16px 16px; }
+    .the { border: 1px solid #334155; border-radius: 10px; overflow: hidden; background: #0f172a; }
+    .khung { height: 500px; }
+    .nhan { padding: 10px; text-align: center; font-weight: 600; background: #020617; }
+  </style>
+  <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+  <h1>Quái thú từ mô hình GLB (Quaternius, CC0) — thử D và S</h1>
+  <div class="luoi" id="luoi"></div>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "/node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+    import { taiThuGlb } from "/ext/quai/glb.js";
+
+    const DS = [
+      {
+        ten: "dat-D-1 · Blob xanh", file: "/ext/quai/glb/blob-xanh.glb", cao: 0.7, hang: "D", cuDong: "Idle", de: 0x3f6212,
+        mau: { Green_Main: { mau: 0x84cc16, nham: 0.6 }, Eye_White: { mau: 0xffffff, nham: 0.2 } },
+      },
+      {
+        ten: "lua-S-1 · Rồng Hoả Vương", file: "/ext/quai/glb/rong-tien-hoa.glb", cao: 2.6, hang: "S", cuDong: "Flying_Idle", de: 0x3b0f0a,
+        mau: {
+          Dragon_Main: { mau: 0xdc2626, phatSang: 0x7f1d1d, cuongDo: 0.35, nham: 0.45 },
+          Dragon_Secondary: { mau: 0xf59e0b, phatSang: 0xb45309, cuongDo: 0.35, kimLoai: 0.55, nham: 0.3 },
+          Dragon_Horn: { mau: 0xfde68a, phatSang: 0xd97706, cuongDo: 0.25, kimLoai: 0.65, nham: 0.25 },
+          Eye_White: { mau: 0xfef3c7, phatSang: 0xfbbf24, cuongDo: 1.2 },
+        },
+        hieuUng: { mau1: "#fef08a", mau2: "#f97316" },
+      },
+    ];
+
+    const luoi = document.getElementById("luoi");
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+    renderer.setScissorTest(true);
+    Object.assign(renderer.domElement.style, { position: "fixed", inset: "0", pointerEvents: "none" });
+    document.body.appendChild(renderer.domElement);
+    const ds = [];
+
+    for (const m of DS) {
+      const the = document.createElement("div");
+      the.className = "the";
+      the.innerHTML = `<div class="khung"></div><div class="nhan">${m.ten}</div>`;
+      luoi.appendChild(the);
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xfff7ed, 0x1e293b, 1.1));
+      const d1 = new THREE.DirectionalLight(0xfffbeb, 1.8);
+      d1.position.set(2.2, 3.5, 3);
+      scene.add(d1);
+      const d2 = new THREE.DirectionalLight(0x93c5fd, 0.6);
+      d2.position.set(-2, 1.5, -2);
+      scene.add(d2);
+      const de = new THREE.Mesh(new THREE.CylinderGeometry(m.cao * 0.8, m.cao * 0.86, 0.03, 24), new THREE.MeshStandardMaterial({ color: m.de, roughness: 0.9 }));
+      de.position.y = -0.015;
+      scene.add(de);
+      const thu = await taiThuGlb(THREE, GLTFLoader, m);
+      scene.add(thu);
+      let luot = 0, tam = 0;
+      thu.traverse((o) => { if (o.isMesh) { luot++; tam += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+      console.log(`${m.ten}: ${luot} lượt vẽ, ${Math.round(tam)} tam giác, cử động: ${thu.userData.cuDong.join(", ")}`);
+      const cam = new THREE.PerspectiveCamera(36, 1, 0.05, 40);
+      const kc = Math.max(1.8, m.cao * 2.5);
+      cam.position.set(kc * 0.4, m.cao * 0.8, kc);
+      cam.lookAt(0, m.cao * 0.48, 0);
+      ds.push({ khung: the.querySelector(".khung"), scene, cam, thu });
+    }
+
+    const dongHo = new THREE.Clock();
+    function ve() {
+      const t = dongHo.getElapsedTime();
+      renderer.setSize(innerWidth, innerHeight, false);
+      renderer.domElement.style.width = innerWidth + "px";
+      renderer.domElement.style.height = innerHeight + "px";
+      renderer.clear();
+      for (const o of ds) {
+        const r = o.khung.getBoundingClientRect();
+        o.thu.userData.capNhat(t);
+        o.thu.rotation.y = Math.sin(t * 0.3) * 0.5;
+        o.cam.aspect = r.width / r.height;
+        o.cam.updateProjectionMatrix();
+        const y = innerHeight - r.bottom;
+        renderer.setViewport(r.left, y, r.width, r.height);
+        renderer.setScissor(r.left, y, r.width, r.height);
+        renderer.render(o.scene, o.cam);
+      }
+      requestAnimationFrame(ve);
+    }
+    ve();
+  </script>
+</body>
+</html>
