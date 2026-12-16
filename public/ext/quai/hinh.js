@@ -17,6 +17,12 @@ export const MAU_THUONG = NGUYEN_TO.flatMap((nt) =>
 );
 
 const MAU_TRUM = ["trum-IVT", "trum-ACC", "trum-PMKT", "trum-TONG"];
+const NGUYEN_TO_TRUM = {
+  "trum-IVT": "dat",
+  "trum-ACC": "nuoc",
+  "trum-PMKT": "gio",
+  "trum-TONG": "tong",
+};
 const MA_HOP_LE = new Set([...MAU_THUONG, ...MAU_TRUM]);
 
 let bangKePromise = null;
@@ -40,7 +46,7 @@ export function dungThu(T, ma, tuyChon = {}) {
   if (!T) throw new Error("Thieu tham so THREE (T)");
   const maHopLe = MA_HOP_LE.has(ma) ? ma : MAU_THUONG[0];
   const laTrum = maHopLe.startsWith("trum-");
-  const [nguyenTo, hang] = laTrum ? ["tong", "TRUM"] : maHopLe.split("-");
+  const [nguyenTo, hang] = laTrum ? [NGUYEN_TO_TRUM[maHopLe] || "tong", "TRUM"] : maHopLe.split("-");
 
   const goc = new T.Group();
   goc.name = `quai_${maHopLe}`;
