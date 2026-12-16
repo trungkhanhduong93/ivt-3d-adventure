@@ -136,6 +136,8 @@ Ngoài phạm vi: thú trên đảo (QT4). Cảnh đảo dùng three của lõi,
 
 ## Chia việc anti
 
+Prompt giao sẵn: `docs/spec/QT6a-glb-nen.md`, `QT6b-glb-dat-nuoc.md`, `QT6c-glb-lua-gio.md`, `QT6d-glb-trum.md` (đã kèm LUẬT CẤM).
+
 | Việc | Làm gì | File sở hữu | Chờ |
 |---|---|---|---|
 | QT6a | Mục Code 1 đến 5, script tải, bảng kê đủ 52 dòng, tải 48 file, chạy được 4 con mẫu (dat-D-1, nuoc-C-1, gio-B-1, lua-S-1) | lib/three/, glb.js, hinh.js, khung.js, quai-xem.html, quai-glb.html, scripts/tai_quai_glb.cjs, data/quai-glb.json, quai/glb/ | không |
