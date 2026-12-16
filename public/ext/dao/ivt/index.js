@@ -1,4 +1,5 @@
 import { NHA_PHEP, THAP_PHEP, VONG_PHEP, PHA_LE } from "./cho.js";
+import { theoDoiXa } from "../xa-gan.js";
 import { dungNhaPhep } from "./nha-phep.js";
 import { dungThapPhep } from "./thap-phep.js";
 import { dungDenPhep } from "./den-phep.js";
@@ -40,4 +41,5 @@ export function buildIvt(ivtx) {
   dungDenPhep(ivtx, nhom);
   dungCanhPhep(ivtx, nhom);
   ivtx.scene.add(nhom);
+  theoDoiXa(ivtx, "IVT", nhom);
 }
