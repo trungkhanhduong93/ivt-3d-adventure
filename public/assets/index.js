@@ -4002,6 +4002,8 @@ e.addEventListener("touchend",r=>{
       eng.obstacles.splice(idx,1);
       return!0;
     },
+    diDuoc(x,z){return eng.canMove(x,z)},
+    dichVat(vat){return eng.renderer.compileAsync(vat,eng.camera,eng.scene)},
     setCameraOverride(fn){
       if(typeof fn==="function"){
         eng._camReturn=null;
@@ -4387,9 +4389,12 @@ nearWorkstation(){
   for(let c of crateChecks){
     if(Math.hypot(px-c.pos[0], pz-c.pos[1]) < 2.4) return { type:c.id, name:c.name, hint:c.hint, subs:c.subs };
   }
+  let gan=null,ganKc=Infinity; // hai trạm chồng tầm thì lấy trạm gần hơn
   for(const st of this._extStations.values()){
-    if(Math.hypot(px-st.x, pz-st.z) <= st.radius) return { _ext:st, type:"ext:"+st.id, name:st.label, hint:st.label, subs:[] };
+    const kc=Math.hypot(px-st.x, pz-st.z);
+    if(kc<=st.radius&&kc<ganKc){gan=st;ganKc=kc}
   }
+  if(gan) return { _ext:gan, type:"ext:"+gan.id, name:gan.label, hint:gan.label, subs:[] };
 return null;
 }
 nearMilo(){return Math.hypot(this.player.position.x-this.milo.position.x,this.player.position.z-this.milo.position.z)<3.1}canMove(e,t){if(this.obstacles.some(r=>Math.abs(e-r.x)<r.radius+.35&&Math.hypot(e-r.x,t-r.z)<r.radius+.35))return!1;if(this._extraLandAt(e,t))return!0;const n=fe.margin;return!(e<fe.west.minX+n||e>fe.east.maxX-n||t<fe.minZ+n||t>fe.maxZ-n||e>Qe.riverMin-.3&&e<Qe.riverMax+.3&&Math.abs(t)>1.25)}movement(e){

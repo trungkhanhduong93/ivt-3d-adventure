@@ -75,7 +75,7 @@ Hạng D cũng không được tầm thường, phải có nét đẹp riêng. H
 | | gio-A-2 | Kỳ Lân Một Sừng | Unicorn |
 | | gio-S-1 | Đại Bàng Gió Hræsvelgr | đại bàng huy hiệu, bay đập cánh |
 | | trum-PMKT | Thanh Long (Long) | trùm, rồng Á Đông, tứ linh |
-| Tổng | trum-TONG | Hoàng Long Tứ Sắc | trùm tổng |
+| Tổng | trum-TONG | Bạch Trạch Kim Giáp | trùm tổng |
 
 ## Luật phong cách
 

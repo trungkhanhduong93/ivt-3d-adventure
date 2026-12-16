@@ -43,7 +43,7 @@ export async function hoiTrum(ivtx, ma) {
     return true;
   }
   const bo = lay();
-  const dat = pm === "TONG" ? !!bo.thi?.TONG?.some((x) => x?.dat) : !!bo.huy_hieu?.[pm];
+  const dat = pm === "TONG" ? !!(bo.dau_tong || bo.thi?.TONG?.some((x) => x?.dat)) : !!bo.huy_hieu?.[pm];
   if (dat) {
     ghiThuPhuc(ma);
     ivtx.toast(`Đã thu phục ${ten}!`);

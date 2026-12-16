@@ -51,6 +51,7 @@ export function ghiThi(pm, phan_tram) {
   ds.unshift({ luc: new Date().toISOString(), phan_tram, dat });
   ds.length = Math.min(ds.length, 5);
   if (dat && pm !== "TONG") bo.huy_hieu[pm] = true;
+  if (dat && pm === "TONG") bo.dau_tong = true; // giữ riêng vì thi chỉ lưu 5 lần gần nhất
   luu();
   return dat;
 }

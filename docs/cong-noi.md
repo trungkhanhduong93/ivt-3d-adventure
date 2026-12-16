@@ -19,6 +19,7 @@ window.IVTX = {
   setStationDone(id, done),  // đổi nhãn trạm sang dạng đã xong
   addObstacle({ x, z, radius }), // đăng ký vật cản tròn vào this.obstacles (chặn cả đi phím và navigateToPoint), trả id
   removeObstacle(id),        // gỡ đúng vật cản theo id trả từ addObstacle
+  diDuoc(x, z),              // true khi nhân vật đứng được ở điểm đó (trên đất, ngoài vật cản)
   openQuestion(q, onDone),   // q = { id, tag, title, prompt, options: [{ text, correct }], hint, explanation }
                              // hiện bằng hộp Ticket sẵn có (phím 1-4), onDone({ id, correct }) sau khi người chơi đóng hộp
   onTick(fn),                // fn(dt giây) mỗi khung hình
@@ -29,6 +30,7 @@ window.IVTX = {
   getSky(),                  // trả { top, horizon, fog, light } (hex và hệ số cường độ đèn mặt trời)
   setSky(p, giay = 2),       // chuyển dần sang { top, horizon, fog, light } trong giay giây
   dichTruoc(),               // dịch trước shader mọi vật (cả vật đang ẩn) để lần đầu thấy đảo không khựng
+  dichVat(vat),              // dịch shader của một vật chưa thêm vào cảnh, trả Promise; xong mới scene.add và mới dispose
   perf(),                    // trả chế độ máy hiện tại ("smooth" | "high" | "ultra") đọc từ localStorage "ivt_perf_mode"
   info(),                    // trả { calls, triangles, geometries, textures } từ renderer.info
   toast(text),

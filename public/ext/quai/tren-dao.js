@@ -2,13 +2,14 @@ import * as BA_DU from "../lib/three/three.module.js";
 import { DAI_SAT_HACH, MOC, daoTai } from "../ban-do.js";
 import { daThuPhuc } from "../tien-do.js";
 import { dangMoHop } from "../tram/hop.js";
-import { dungThanThu } from "./than-thu/index.js";
+import { coThanThu, dungThanThu } from "./than-thu/index.js";
 import { hoiThu, hoiTrum } from "./thu-phuc.js";
 
 const TOI_DA_DUNG = 8;
 const BAN_KINH_DUNG = 40;
 const BAN_KINH_HUY = 55;
 const CHU_KY_KIEM = 0.3;
+const CHO_KHI_SANG_DAO = 2; // nhường cảnh bay lên đảo chạy trước
 const TOC_DO_DI = 0.5;
 const BAN_KINH_DI = 2.2;
 const BAN_KINH_TRAM = 3.5;
@@ -119,10 +120,10 @@ window.IVTX?.ready(async (ivtx) => {
   if (!res.ok) throw new Error(`Khong tai duoc thu.json (${res.status})`);
   const data = await res.json();
   const tenTheoMau = new Map((data.mau || []).map((m) => [m.id, m.ten]));
-  const danhSach = tinhChoNhaThu(data.thu || [], tenTheoMau);
+  const danhSach = tinhChoNhaThu(data.thu || [], tenTheoMau).filter((c) => coThanThu(c.mau));
 
   let dangChay = false;
-  for (const c of danhSach) {
+  function dangKyTram(c) {
     ivtx.addStation({
       id: c.tramId,
       label: c.ten,
@@ -143,14 +144,42 @@ window.IVTX?.ready(async (ivtx) => {
     });
   }
 
+  danhSach.forEach(dangKyTram);
+
   const capNhatXong = () => {
     for (const c of danhSach) ivtx.setStationDone(c.tramId, daThuPhuc(c.id));
   };
   capNhatXong();
   document.addEventListener("ivtx:thu-phuc", capNhatXong);
+  document.addEventListener("ivtx:tien-do", (e) => { if (e.detail.id === null) capNhatXong(); }); // xoá tiến độ
+
+  // Vật cản của đảo có thể đăng ký sau lúc nạp, nên soát chỗ đứng ở lần dựng đầu tiên.
+  function tranhVatCan(c) {
+    c.daSoat = true;
+    if (ivtx.diDuoc(c.nhaX, c.nhaZ)) return;
+    const [cx, cz] = c.laTrum ? [c.nhaX, c.nhaZ] : MOC[c.pm][c.thu.ngay];
+    for (const r of c.laTrum ? [2, 4] : [6.5, 7.5, 8.5, 5.5]) {
+      for (let k = 0; k < 16; k++) {
+        const x = cx + Math.cos((k * Math.PI) / 8) * r;
+        const z = cz + Math.sin((k * Math.PI) / 8) * r;
+        if (!hopLeTrenDao(c.pm, x, z) || !ivtx.diDuoc(x, z)) continue;
+        if (danhSach.some((o) => o !== c && Math.hypot(o.nhaX - x, o.nhaZ - z) < 3)) continue;
+        c.nhaX = c.x = c.dichX = x;
+        c.nhaZ = c.z = c.dichZ = z;
+        ivtx.removeStation(c.tramId);
+        dangKyTram(c);
+        ivtx.setStationDone(c.tramId, daThuPhuc(c.id));
+        return;
+      }
+    }
+  }
+
+  const duongThong = (c, x, z) => [0.25, 0.5, 0.75, 1].every((u) => ivtx.diDuoc(c.x + (x - c.x) * u, c.z + (z - c.z) * u));
 
   const daDung = new Set();
   let hangCho = [];
+  let choDung = 0;
+  let dangDich = false;
   let tongThoiGian = 0;
   let thoiGianKiem = CHU_KY_KIEM;
   let lastKiemX = Infinity;
@@ -158,22 +187,29 @@ window.IVTX?.ready(async (ivtx) => {
 
   function dungCon(c) {
     if (c.nhom) return;
+    if (!c.daSoat) tranhVatCan(c);
     const con = dungThanThu(T, c.mau);
     const nhom = new T.Group();
     nhom.name = `quai_${c.id}`;
     nhom.position.set(c.x, c.y, c.z);
     nhom.rotation.y = c.goc;
     nhom.add(con);
-    ivtx.scene.add(nhom);
     c.con = con;
     c.nhom = nhom;
     daDung.add(c);
+    // Dịch shader xong mới thả vào cảnh, không thì khung hình đầu khựng tới nửa giây
+    dangDich = true;
+    c.dich = ivtx.dichVat(nhom).catch((e) => console.warn("[ivtx] dich shader thu", c.mau, e)).then(() => {
+      dangDich = false;
+      if (c.nhom === nhom) ivtx.scene.add(nhom);
+    });
   }
 
   function huyCon(c) {
     if (!c.nhom) return;
-    c.con?.userData?.huy?.();
-    if (c.con) c.nhom.remove(c.con);
+    const con = c.con;
+    c.dich.then(() => con.userData?.huy?.()); // huỷ vật liệu giữa lúc đang dịch thì three báo lỗi
+    c.nhom.remove(con);
     c.nhom.removeFromParent?.();
     c.con = null;
     c.nhom = null;
@@ -211,13 +247,15 @@ window.IVTX?.ready(async (ivtx) => {
       const nhayXa = Math.hypot(pos.x - lastKiemX, pos.z - lastKiemZ) > 15;
       if (thoiGianKiem >= CHU_KY_KIEM || nhayXa) {
         thoiGianKiem = 0;
+        if (nhayXa) choDung = CHO_KHI_SANG_DAO;
         lastKiemX = pos.x;
         lastKiemZ = pos.z;
         kiemTraXaGan(pos);
       }
     }
 
-    if (hangCho.length > 0 && daDung.size < TOI_DA_DUNG) {
+    choDung -= dtAnToan;
+    if (choDung <= 0 && !dangDich && hangCho.length > 0 && daDung.size < TOI_DA_DUNG) {
       const tiep = hangCho.shift();
       if (tiep && !tiep.nhom) dungCon(tiep);
     }
@@ -232,7 +270,7 @@ window.IVTX?.ready(async (ivtx) => {
               const a = Math.random() * Math.PI * 2;
               const tx = c.nhaX + Math.cos(a) * r;
               const tz = c.nhaZ + Math.sin(a) * r;
-              if (hopLeTrenDao(c.pm, tx, tz)) {
+              if (hopLeTrenDao(c.pm, tx, tz) && duongThong(c, tx, tz)) {
                 c.dichX = tx;
                 c.dichZ = tz;
                 break;
