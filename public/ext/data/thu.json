@@ -2,139 +2,139 @@
   "mau": [
     {
       "id": "dat-D-1",
-      "ten": "Cục Sỏi Lì",
+      "ten": "Cục Rêu Lăn",
       "nguyen_to": "dat",
       "hang": "D"
     },
     {
       "id": "dat-D-2",
-      "ten": "Nấm Đất Còi",
+      "ten": "Nấm Lùn Mập",
       "nguyen_to": "dat",
       "hang": "D"
     },
     {
       "id": "dat-D-3",
-      "ten": "Ốc Bùn Xám",
+      "ten": "Gai Rêu Tròn",
       "nguyen_to": "dat",
       "hang": "D"
     },
     {
       "id": "dat-D-4",
-      "ten": "Dế Đá Nhỏ",
+      "ten": "Cún Đất Sét",
       "nguyen_to": "dat",
       "hang": "D"
     },
     {
       "id": "dat-C-1",
-      "ten": "Tê Tê Đá",
+      "ten": "Xương Rồng Nhí",
       "nguyen_to": "dat",
       "hang": "C"
     },
     {
       "id": "dat-C-2",
-      "ten": "Rùa Đồi Nâu",
+      "ten": "Thỏ Đồi Nâu",
       "nguyen_to": "dat",
       "hang": "C"
     },
     {
       "id": "dat-C-3",
-      "ten": "Chuột Hang Sâu",
+      "ten": "Mèo Hang Đá",
       "nguyen_to": "dat",
       "hang": "C"
     },
     {
       "id": "dat-B-1",
-      "ten": "Bò Tót Đá",
+      "ten": "Nấm Chiến Binh",
       "nguyen_to": "dat",
       "hang": "B"
     },
     {
       "id": "dat-B-2",
-      "ten": "Cua Đá Phủ Rêu",
+      "ten": "Tiểu Thạch Nhân",
       "nguyen_to": "dat",
       "hang": "B"
     },
     {
       "id": "dat-A-1",
-      "ten": "Tượng Đất Nung",
+      "ten": "Xương Rồng Đại Tướng",
       "nguyen_to": "dat",
       "hang": "A"
     },
     {
       "id": "dat-A-2",
-      "ten": "Voi Đá Khắc Vạch",
+      "ten": "Khủng Long Đá Khắc",
       "nguyen_to": "dat",
       "hang": "A"
     },
     {
       "id": "dat-S-1",
-      "ten": "Long Quy Ngọc Bích",
+      "ten": "Thạch Vương Ngọc Bích",
       "nguyen_to": "dat",
       "hang": "S"
     },
     {
       "id": "nuoc-D-1",
-      "ten": "Giọt Sương Đọng",
+      "ten": "Cá Bống Tròn",
       "nguyen_to": "nuoc",
       "hang": "D"
     },
     {
       "id": "nuoc-D-2",
-      "ten": "Nòng Nọc Mực",
+      "ten": "Giọt Thạch Biển",
       "nguyen_to": "nuoc",
       "hang": "D"
     },
     {
       "id": "nuoc-D-3",
-      "ten": "Bọt Sóng Con",
+      "ten": "Tuyết Cầu Con",
       "nguyen_to": "nuoc",
       "hang": "D"
     },
     {
       "id": "nuoc-D-4",
-      "ten": "Cá Bống Trong",
+      "ten": "Cá Bong Bóng",
       "nguyen_to": "nuoc",
       "hang": "D"
     },
     {
       "id": "nuoc-C-1",
-      "ten": "Ếch Suối Xanh",
+      "ten": "Mực Bay Nhí",
       "nguyen_to": "nuoc",
       "hang": "C"
     },
     {
       "id": "nuoc-C-2",
-      "ten": "Sứa Chuông Mỏng",
+      "ten": "Tinh Linh Thạch Nước",
       "nguyen_to": "nuoc",
       "hang": "C"
     },
     {
       "id": "nuoc-C-3",
-      "ten": "Tôm Kìm Nước",
+      "ten": "Hồn Sương Biển",
       "nguyen_to": "nuoc",
       "hang": "C"
     },
     {
       "id": "nuoc-B-1",
-      "ten": "Rái Cá Sông",
+      "ten": "Ếch Chiến Suối Xanh",
       "nguyen_to": "nuoc",
       "hang": "B"
     },
     {
       "id": "nuoc-B-2",
-      "ten": "Cá Chình Dòng Xiết",
+      "ten": "Cá Chiến Vây Gai",
       "nguyen_to": "nuoc",
       "hang": "B"
     },
     {
       "id": "nuoc-A-1",
-      "ten": "Cá Đuối Vây Lụa",
+      "ten": "Cá Thần Bong Bóng",
       "nguyen_to": "nuoc",
       "hang": "A"
     },
     {
       "id": "nuoc-A-2",
-      "ten": "Rùa Biển San Hô",
+      "ten": "Rồng Nước Con",
       "nguyen_to": "nuoc",
       "hang": "A"
     },
@@ -146,163 +146,163 @@
     },
     {
       "id": "lua-D-1",
-      "ten": "Đốm Than Nhỏ",
+      "ten": "Gà Than Hồng",
       "nguyen_to": "lua",
       "hang": "D"
     },
     {
       "id": "lua-D-2",
-      "ten": "Bọ Cánh Tro",
+      "ten": "Mèo Đốm Lửa",
       "nguyen_to": "lua",
       "hang": "D"
     },
     {
       "id": "lua-D-3",
-      "ten": "Tia Lửa Nhen",
+      "ten": "Yêu Tinh Bếp Lò",
       "nguyen_to": "lua",
       "hang": "D"
     },
     {
       "id": "lua-D-4",
-      "ten": "Sâu Bếp Đỏ",
+      "ten": "Ninja Tàn Tro",
       "nguyen_to": "lua",
       "hang": "D"
     },
     {
       "id": "lua-C-1",
-      "ten": "Kỳ Nhông Tro Bụi",
+      "ten": "Pháp Sư Đốm Lửa",
       "nguyen_to": "lua",
       "hang": "C"
     },
     {
       "id": "lua-C-2",
-      "ten": "Cáo Đuôi Khói",
+      "ten": "Quỷ Nhỏ Bay Lửa",
       "nguyen_to": "lua",
       "hang": "C"
     },
     {
       "id": "lua-C-3",
-      "ten": "Diều Hâu Bếp Lò",
+      "ten": "Mặt Nạ Lửa Bay",
       "nguyen_to": "lua",
       "hang": "C"
     },
     {
       "id": "lua-B-1",
-      "ten": "Sói Lửa Rừng",
+      "ten": "Khỉ Lửa Rừng",
       "nguyen_to": "lua",
       "hang": "B"
     },
     {
       "id": "lua-B-2",
-      "ten": "Bò Cạp Đuôi Than",
+      "ten": "Chiến Binh Dung Nham",
       "nguyen_to": "lua",
       "hang": "B"
     },
     {
       "id": "lua-A-1",
-      "ten": "Hổ Vằn Dung Nham",
+      "ten": "Hoả Quỷ Sừng Vàng",
       "nguyen_to": "lua",
       "hang": "A"
     },
     {
       "id": "lua-A-2",
-      "ten": "Công Đuôi Lửa Hồng",
+      "ten": "Hoả Ảnh Kiếm Sư",
       "nguyen_to": "lua",
       "hang": "A"
     },
     {
       "id": "lua-S-1",
-      "ten": "Phượng Hoàng Lửa Rực",
+      "ten": "Rồng Hoả Vương",
       "nguyen_to": "lua",
       "hang": "S"
     },
     {
       "id": "gio-D-1",
-      "ten": "Làn Gió Thoảng",
+      "ten": "Chim Bông Gió",
       "nguyen_to": "gio",
       "hang": "D"
     },
     {
       "id": "gio-D-2",
-      "ten": "Chuồn Chuồn Mây",
+      "ten": "Bồ Câu Mây",
       "nguyen_to": "gio",
       "hang": "D"
     },
     {
       "id": "gio-D-3",
-      "ten": "Bướm Bụi Trắng",
+      "ten": "Lốc Xoáy Nhí",
       "nguyen_to": "gio",
       "hang": "D"
     },
     {
       "id": "gio-D-4",
-      "ten": "Chích Choè Gió",
+      "ten": "Bồ Câu Lượn",
       "nguyen_to": "gio",
       "hang": "D"
     },
     {
       "id": "gio-C-1",
-      "ten": "Cú Mèo Đêm",
+      "ten": "Ong Giáp Gió",
       "nguyen_to": "gio",
       "hang": "C"
     },
     {
       "id": "gio-C-2",
-      "ten": "Dơi Cánh Màng",
+      "ten": "Lạc Đà Mây",
       "nguyen_to": "gio",
       "hang": "C"
     },
     {
       "id": "gio-C-3",
-      "ten": "Sóc Bay Ngọn Cây",
+      "ten": "Chim Bão Mập",
       "nguyen_to": "gio",
       "hang": "C"
     },
     {
       "id": "gio-B-1",
-      "ten": "Ưng Cắt Gió",
+      "ten": "Thầy Mo Gió",
       "nguyen_to": "gio",
       "hang": "B"
     },
     {
       "id": "gio-B-2",
-      "ten": "Báo Chạy Gió",
+      "ten": "Hồn Gió Đêm",
       "nguyen_to": "gio",
       "hang": "B"
     },
     {
       "id": "gio-A-1",
-      "ten": "Đại Bàng Đỉnh Mây",
+      "ten": "Ong Chúa Bão Tố",
       "nguyen_to": "gio",
       "hang": "A"
     },
     {
       "id": "gio-A-2",
-      "ten": "Hạc Trắng Bão Tố",
+      "ten": "Sứ Giả Trời Cao",
       "nguyen_to": "gio",
       "hang": "A"
     },
     {
       "id": "gio-S-1",
-      "ten": "Thiên Điểu Cánh Bão",
+      "ten": "Lạc Vương Cánh Bão",
       "nguyen_to": "gio",
       "hang": "S"
     },
     {
       "id": "trum-IVT",
-      "ten": "Thú Vương Kho Đá",
+      "ten": "Nấm Vương Kho Đá",
       "nguyen_to": "tong",
       "hang": "TRUM"
     },
     {
       "id": "trum-ACC",
-      "ten": "Ngự Thuỷ Sổ Sách",
+      "ten": "Băng Vương Sổ Sách",
       "nguyen_to": "tong",
       "hang": "TRUM"
     },
     {
       "id": "trum-PMKT",
-      "ten": "Bão Tố Mạng Lưới",
+      "ten": "Bão Vương Mặt Nạ Xương",
       "nguyen_to": "tong",
       "hang": "TRUM"
     },
