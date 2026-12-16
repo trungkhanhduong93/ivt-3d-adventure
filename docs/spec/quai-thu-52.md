@@ -6,7 +6,14 @@ Phiên sau dùng file này để giao anti. Viết ngày 16/12/2026.
 
 1. Kiểm kết quả việc QT3b: 2 mẫu thử `dat-D-1`, `lua-S-1`. Xem trang http://localhost:3000/quai-xem.html?mau=dat-D-1,lua-S-1 (chạy `npm run dev`, cổng 3000).
 2. Mở ảnh `docs/anh/quai-thu-2.png` cho Trum duyệt. Trum chưa ưng thì sửa 2 mẫu đó trước, chưa giao 46 con.
-3. Sửa mắt `lua-S-1` từ kiểu "ngau" sang kiểu cute. Trum chốt 16/12: hạng nào cũng phải cute.
+3. Làm lại `lua-S-1`. Trum chê 16/12: "nhìn ác, không cute". Sửa đúng các chỗ sau:
+   - Đầu to hơn, tròn hơn, đầu so với thân khoảng 1 : 2. Mắt kiểu "cute" to như dat-D-1, tròng sáng ấm, 2 đốm sáng, má hồng, miệng cười nhỏ.
+   - Mỏ nhỏ, tròn đầu, màu vàng kem. Bỏ mọi góc nhọn quanh mắt, bỏ chân mày xếch.
+   - Cánh: lông chóp tròn, xếp lớp mềm như cánh chim non phóng to. Không xoè nhọn hình quạt gai.
+   - Thân tròn mềm, chân mập ngắn có móng tròn. Không khối vuông.
+   - Màu sáng ấm: cam đào, vàng nắng, đỏ san hô. Bớt đỏ thẫm và đen than.
+   - Giữ độ hoành tráng: cánh nhiều tầng, vương miện nhỏ xinh, viền sáng, hạt lửa, vòng dưới chân.
+   Trum chốt 16/12: hạng nào cũng phải cute, kể cả S và trùm.
 4. Ghi tên các hàm dựng hình QT3b đã thêm vào `mau-chung.js`, xem bằng `than`: hinhXoay, hinhOng, longVu, matCute, vienSang, gopTheoVatLieu. Tên nào khác thì sửa lại file này cho khớp.
 
 ## Luật phong cách (Trum chốt 16/12/2026)
