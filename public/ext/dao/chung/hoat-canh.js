@@ -1,4 +1,5 @@
 import { DAO, CAU } from "../../ban-do.js";
+import { dangHien } from "../xa-gan.js";
 
 const kenhDao = new Map();
 let cheDo = null;
@@ -38,6 +39,7 @@ export function dangKy(dao, fn, tuyChon = {}) {
       if (kenh.daGan) return;
       kenh.daGan = true;
       ivtx.onTick((dt) => {
+        if (!dangHien(dao)) return;
         const pos = ivtx.player?.position;
         if (pos && !trongTam(dao, pos.x, pos.z)) return;
         const buoc = Math.min(dt, 0.1);

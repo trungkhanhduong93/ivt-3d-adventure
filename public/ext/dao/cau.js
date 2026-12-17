@@ -463,7 +463,7 @@ export function buildCau(ivtx) {
         px <= c.maxX + 45 &&
         pz >= c.minZ - 45 &&
         pz <= c.maxZ + 45;
-      if (near && !ultra) cauData.capNhat(dt);
+      if (cauData.group.visible && near && !ultra) cauData.capNhat(dt);
     }
     // Rào một chiều: chỉ chặn người đang đứng trên đảo phía đầu đó, từ cầu đi vào đảo thì không chặn.
     const dao = daoTai(px, pz);

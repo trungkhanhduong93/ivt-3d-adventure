@@ -1,5 +1,6 @@
 import { DAO, MOC, DAI_SAT_HACH, TONG_DAI } from "../ban-do.js";
 import { vatLieu } from "./chung/vat-lieu.js";
+import { mergeGeometries } from "../lib/three/utils/BufferGeometryUtils.js";
 import { buildAcc } from "./acc/index.js";
 import { buildPmkt } from "./pmkt/index.js";
 import { buildIvt } from "./ivt/index.js";
@@ -45,12 +46,17 @@ export function buildDiaHinh(ivtx) {
   clearFloatingScatter(ivtx);
 
   const root = new T.Group();
+  const geosByColor = new Map();
   const addBox = (x, y, z, sx, sy, sz, color, ry = 0) => {
-    const m = new T.Mesh(new T.BoxGeometry(sx, sy, sz), vatLieu(T, color));
-    m.position.set(x, y, z);
-    if (ry) m.rotation.y = ry;
-    root.add(m);
-    return m;
+    const g = new T.BoxGeometry(sx, sy, sz);
+    if (ry) g.rotateY(ry);
+    g.translate(x, y, z);
+    let list = geosByColor.get(color);
+    if (!list) {
+      list = [];
+      geosByColor.set(color, list);
+    }
+    list.push(g);
   };
 
   // Paths connecting milestones in day order
@@ -79,6 +85,11 @@ export function buildDiaHinh(ivtx) {
   for (let i = 0; i < pmktLine.length - 1; i++) addPath(pmktLine[i], pmktLine[i + 1], 0xd1d5db);
   addPath([200, -110], DAO.PMKT.ben, 0xd1d5db);
   addPath(MOC.PMKT[18], TONG_DAI.PMKT, 0xd1d5db);
+
+  for (const [color, geos] of geosByColor) {
+    const merged = mergeGeometries(geos);
+    if (merged) root.add(new T.Mesh(merged, vatLieu(T, color)));
+  }
 
   ivtx.scene.add(root);
 

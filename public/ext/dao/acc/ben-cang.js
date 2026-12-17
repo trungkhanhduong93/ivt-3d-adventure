@@ -154,27 +154,65 @@ export function dungBenCang(ivtx, nhom) {
 
   const haiAu = [];
   for (let i = 0; i < 4; i++) {
-    const chim = new T.Group();
-    const than = new T.Mesh(hinhThanChim, vlChim);
-    const mo = new T.Mesh(hinhMoChim, vlMo);
-    mo.position.set(0, 0, 0.45);
-    const canhTrai = new T.Mesh(hinhCanh, vlChim);
-    canhTrai.position.set(-0.08, 0.04, 0);
-    canhTrai.scale.x = -1;
-    const canhPhai = new T.Mesh(hinhCanh, vlChim);
-    canhPhai.position.set(0.08, 0.04, 0);
-    chim.add(than, mo, canhTrai, canhPhai);
-    nhom.add(chim);
     haiAu.push({
-      chim,
-      canhTrai,
-      canhPhai,
       r: 8.5 + i * 1.9,
       y: 8.6 + (i % 2) * 1.4,
       tocDo: 0.48 + i * 0.07,
       pha: i * 1.57,
     });
   }
+  const meshThanChim = new T.InstancedMesh(hinhThanChim, vlChim, haiAu.length);
+  const meshMoChim = new T.InstancedMesh(hinhMoChim, vlMo, haiAu.length);
+  const meshCanhChim = new T.InstancedMesh(hinhCanh, vlChim, haiAu.length * 2);
+  meshThanChim.frustumCulled = false;
+  meshMoChim.frustumCulled = false;
+  meshCanhChim.frustumCulled = false;
+  nhom.add(meshThanChim, meshMoChim, meshCanhChim);
+
+  const objChim = new T.Object3D();
+  const objLocal = new T.Object3D();
+  const matChim = new T.Matrix4();
+  const matKet = new T.Matrix4();
+
+  const capNhatHaiAu = (t) => {
+    for (let i = 0; i < haiAu.length; i++) {
+      const h = haiAu[i];
+      const goc = t * h.tocDo + h.pha;
+      objChim.position.set(
+        110 + Math.cos(goc) * h.r,
+        h.y + Math.sin(t * 1.6 + h.pha) * 0.45,
+        -20 + Math.sin(goc) * h.r,
+      );
+      objChim.rotation.set(0, -goc, 0);
+      objChim.updateMatrix();
+      matChim.copy(objChim.matrix);
+      meshThanChim.setMatrixAt(i, matChim);
+
+      objLocal.position.set(0, 0, 0.45);
+      objLocal.rotation.set(0, 0, 0);
+      objLocal.updateMatrix();
+      matKet.multiplyMatrices(matChim, objLocal.matrix);
+      meshMoChim.setMatrixAt(i, matKet);
+
+      const dap = Math.sin(t * 7.5 + h.pha) * 0.55;
+      // Xoay PI quanh Y truoc roi -dap quanh Z (ZYX) de lat canh trai ma giu determinant duong
+      objLocal.position.set(-0.08, 0.04, 0);
+      objLocal.rotation.set(0, Math.PI, -dap, "ZYX");
+      objLocal.updateMatrix();
+      matKet.multiplyMatrices(matChim, objLocal.matrix);
+      meshCanhChim.setMatrixAt(i * 2, matKet);
+
+      objLocal.position.set(0.08, 0.04, 0);
+      objLocal.rotation.set(0, 0, dap);
+      objLocal.updateMatrix();
+      matKet.multiplyMatrices(matChim, objLocal.matrix);
+      meshCanhChim.setMatrixAt(i * 2 + 1, matKet);
+    }
+    meshThanChim.instanceMatrix.needsUpdate = true;
+    meshMoChim.instanceMatrix.needsUpdate = true;
+    meshCanhChim.instanceMatrix.needsUpdate = true;
+  };
+  capNhatHaiAu(0);
 
   let gio = 0;
   dangKy("ACC", (dt) => {
@@ -189,18 +227,6 @@ export function dungBenCang(ivtx, nhom) {
 
     cumTreo.rotation.z = Math.sin(gio * 1.35) * 0.06;
 
-    for (let i = 0; i < haiAu.length; i++) {
-      const h = haiAu[i];
-      const goc = gio * h.tocDo + h.pha;
-      h.chim.position.set(
-        110 + Math.cos(goc) * h.r,
-        h.y + Math.sin(gio * 1.6 + h.pha) * 0.45,
-        -20 + Math.sin(goc) * h.r,
-      );
-      h.chim.rotation.y = -goc;
-      const dap = Math.sin(gio * 7.5 + h.pha) * 0.55;
-      h.canhTrai.rotation.z = -dap;
-      h.canhPhai.rotation.z = dap;
-    }
+    capNhatHaiAu(gio);
   });
 }

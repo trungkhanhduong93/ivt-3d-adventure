@@ -257,6 +257,8 @@ export function dungHologram(ivtx, nhom) {
     { hinh: new T.CylinderGeometry(0.36, 0.48, 0.14, 8), y: 0.35, mau: 0x0ea5e9 },
   ]);
   const deVl = vatLieu(T, null, { nham: 0.5, kimLoai: 0.3 });
+  const deMesh = new T.InstancedMesh(deGeo, deVl, VI_TRI_HOLOGRAM.length);
+  const dummyDe = new T.Object3D();
 
   const tiaGeo = new T.CylinderGeometry(1.45, 0.36, 1.85, 6, 1, true);
   const tiaVl = vatLieu(T, 0x06b6d4, {
@@ -275,6 +277,8 @@ export function dungHologram(ivtx, nhom) {
     { hinh: new T.BoxGeometry(0.1, 2.26, 0.12), x: 1.7, mau: 0x9333ea },
   ]);
   const khungVl = vatLieuPhatSang(T, 0x06b6d4, 0.7);
+  const khungMesh = new T.InstancedMesh(khungGeo, khungVl, VI_TRI_HOLOGRAM.length);
+  khungMesh.frustumCulled = false;
   const tamGeo = new T.PlaneGeometry(3.3, 2.06);
   const manVl = [texA, texB].map(
     (tex) =>
@@ -298,9 +302,9 @@ export function dungHologram(ivtx, nhom) {
     const hx = m[0] + (dx / kc) * 7.0;
     const hz = m[1] + (dz / kc) * 7.0;
 
-    const de = new T.Mesh(deGeo, deVl);
-    de.position.set(hx, 0, hz);
-    nhom.add(de);
+    dummyDe.position.set(hx, 0, hz);
+    dummyDe.updateMatrix();
+    deMesh.setMatrixAt(i, dummyDe.matrix);
 
     dummyTia.position.set(hx, 1.32, hz);
     dummyTia.rotation.set(0, cfg.ry, 0);
@@ -308,25 +312,38 @@ export function dungHologram(ivtx, nhom) {
     dummyTia.updateMatrix();
     tiaMesh.setMatrixAt(i, dummyTia.matrix);
 
-    const tam = new T.Group();
+    const tam = new T.Mesh(tamGeo, manVl[i % 2]);
     tam.position.set(hx, 3.1, hz);
     tam.rotation.y = cfg.ry;
-
-    tam.add(new T.Mesh(tamGeo, manVl[i % 2]));
-    tam.add(new T.Mesh(khungGeo, khungVl));
     nhom.add(tam);
-    dsTam.push(tam);
+    dsTam.push({ tam, x: hx, z: hz, ry: cfg.ry });
 
     vatCan(ivtx, hx, hz, 0.85);
     ghiTrangTri("PMKT", hx, hz);
   }
+  deMesh.instanceMatrix.needsUpdate = true;
+  deMesh.computeBoundingSphere();
+  nhom.add(deMesh);
   tiaMesh.instanceMatrix.needsUpdate = true;
   nhom.add(tiaMesh);
+  nhom.add(khungMesh);
+
+  const capNhatHologram = (t) => {
+    for (let i = 0; i < dsTam.length; i++) {
+      const d = dsTam[i];
+      const py = 3.1 + Math.sin(t * 1.9 + i * 1.5) * 0.4;
+      d.tam.position.y = py;
+      dummyDe.position.set(d.x, py, d.z);
+      dummyDe.rotation.set(0, d.ry, 0);
+      dummyDe.updateMatrix();
+      khungMesh.setMatrixAt(i, dummyDe.matrix);
+    }
+    khungMesh.instanceMatrix.needsUpdate = true;
+  };
+  capNhatHologram(0);
 
   dangKy("PMKT", (_dt, t) => {
-    for (let i = 0; i < dsTam.length; i++) {
-      dsTam[i].position.y = 3.1 + Math.sin(t * 1.9 + i * 1.5) * 0.4;
-    }
+    capNhatHologram(t);
   });
 }
 
