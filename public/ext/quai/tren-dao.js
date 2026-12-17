@@ -14,6 +14,7 @@ const TOC_DO_DI = 0.5;
 const BAN_KINH_DI = 2.2;
 const BAN_KINH_TRAM = 3.5;
 const TAM_NHIN_TRUM = 15;
+const MAU_LAM_AM = ["dat-D-1", "dat-A-1", "dat-S-1", "nuoc-D-1", "nuoc-S-1", "lua-S-1"];
 // Cao trên đảo: hạng D bằng nhân vật (2.2), mỗi hạng sau to hơn hạng trước 25%.
 // Bạch Trạch Kim Giáp (trum-TONG) tính trên trùm một bậc.
 const CAO_NHAN_VAT = 2.2;
@@ -190,6 +191,7 @@ window.IVTX?.ready(async (ivtx) => {
   const duongThong = (c, x, z) => [0.25, 0.5, 0.75, 1].every((u) => ivtx.diDuoc(c.x + (x - c.x) * u, c.z + (z - c.z) * u));
 
   const daDung = new Set();
+  const giuShader = [];
   let hangCho = [];
   let choDung = 0;
   let dangDich = false;
@@ -198,19 +200,92 @@ window.IVTX?.ready(async (ivtx) => {
   let lastKiemX = Infinity;
   let lastKiemZ = Infinity;
 
+  const doiKhung = () => new Promise((r) => requestAnimationFrame(r));
+
+  // Dịch và vẽ nháp 1 khung các nhóm vật liệu thú lúc mới mở để lúc vào đảo không khựng shader
+  async function lamAmThu(chiShader = false) {
+    for (const mau of MAU_LAM_AM) {
+      if (!coThanThu(mau)) continue;
+      while (dangDich) await doiKhung();
+      const con = dungThanThu(T, mau);
+      const nhom = new T.Group();
+      nhom.add(con);
+      nhom.scale.setScalar(0.0001);
+      nhom.traverse((o) => { if (o.isMesh || o.isPoints) o.frustumCulled = false; });
+      dangDich = true;
+      try {
+        await ivtx.dichVat(nhom).catch(() => {});
+        const p = ivtx.player?.position;
+        nhom.position.set(p?.x || 0, -50, p?.z || 0);
+        ivtx.scene.add(nhom);
+        await doiKhung();
+        await doiKhung();
+        ivtx.scene.remove(nhom);
+        giuShader.push(nhom);
+      } finally {
+        dangDich = false;
+      }
+    }
+    if (chiShader) return;
+    for (const c of danhSach) {
+      if (!c.laTrum || c.nhom || c._nhomSan) continue;
+      while (dangDich) await doiKhung();
+      const con = dungThanThu(T, c.mau);
+      con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
+      const nhom = new T.Group();
+      nhom.name = `quai_${c.id}`;
+      nhom.add(con);
+      dangDich = true;
+      try {
+        await ivtx.dichVat(nhom).catch(() => {});
+      } finally {
+        dangDich = false;
+      }
+      if (!c.nhom) {
+        c._conSan = con;
+        c._nhomSan = nhom;
+      } else {
+        con.userData?.huy?.();
+      }
+      await doiKhung();
+    }
+  }
+
+  let laUltra = false;
+  try { laUltra = localStorage.getItem("ivt_perf_mode") === "ultra"; } catch {}
+  lamAmThu(false);
+  document.addEventListener("ivtx:perf", (e) => {
+    const u = e.detail?.mode === "ultra";
+    if (u !== laUltra) {
+      laUltra = u;
+      while (giuShader.length) giuShader.pop().children[0]?.userData?.huy?.();
+      lamAmThu(true);
+    }
+  });
+
   function dungCon(c) {
     if (c.nhom) return;
     if (!c.daSoat) tranhVatCan(c);
-    const con = dungThanThu(T, c.mau);
-    con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
-    const nhom = new T.Group();
-    nhom.name = `quai_${c.id}`;
+    const coSan = Boolean(c._nhomSan);
+    const con = c._conSan || dungThanThu(T, c.mau);
+    if (!coSan) con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
+    const nhom = c._nhomSan || new T.Group();
+    if (!coSan) {
+      nhom.name = `quai_${c.id}`;
+      nhom.add(con);
+    }
     nhom.position.set(c.x, c.y, c.z);
     nhom.rotation.y = c.goc;
-    nhom.add(con);
     c.con = con;
     c.nhom = nhom;
+    c._conSan = null;
+    c._nhomSan = null;
     daDung.add(c);
+    if (coSan) {
+      c.dich = Promise.resolve();
+      ivtx.scene.add(nhom);
+      return;
+    }
     // Dịch shader xong mới thả vào cảnh, không thì khung hình đầu khựng tới nửa giây
     dangDich = true;
     c.dich = ivtx.dichVat(nhom).catch((e) => console.warn("[ivtx] dich shader thu", c.mau, e)).then(() => {
@@ -222,12 +297,19 @@ window.IVTX?.ready(async (ivtx) => {
   function huyCon(c) {
     if (!c.nhom) return;
     const con = c.con;
-    c.dich.then(() => con.userData?.huy?.()); // huỷ vật liệu giữa lúc đang dịch thì three báo lỗi
-    c.nhom.remove(con);
-    c.nhom.removeFromParent?.();
-    c.con = null;
+    const nhom = c.nhom;
     c.nhom = null;
+    c.con = null;
     daDung.delete(c);
+    if (c.laTrum) {
+      nhom.removeFromParent?.();
+      c._nhomSan = nhom;
+      c._conSan = con;
+      return;
+    }
+    c.dich.then(() => con.userData?.huy?.()); // huỷ vật liệu giữa lúc đang dịch thì three báo lỗi
+    nhom.remove(con);
+    nhom.removeFromParent?.();
   }
 
   function kiemTraXaGan(pos) {
