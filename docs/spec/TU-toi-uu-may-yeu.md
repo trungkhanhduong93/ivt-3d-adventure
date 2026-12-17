@@ -78,3 +78,10 @@ NGHIỆM THU
 - Máy dev (AMD Radeon 610M, card onboard) là một máy yếu thật: đo trước khi sửa đạt 43–46 fps khi đi bộ, lần đầu sang IVT khựng 811 ms.
 - Script đo: scripts/do_may_yeu.py (3 hồ sơ, --boc bóc nhóm tốn), scripts/do_ro_tai.py (rò bộ nhớ: không rò; lúc mở game không tải GLB).
   Chế độ --boc còn nhiễu, sai số lớn hơn mức chênh, phải sửa cách đo trước khi dùng.
+
+## Tiến độ 17/12/2026 (bản 27f0491)
+
+- Xong: --boc đo xen kẽ 5 vòng lấy trung vị (bang-ton-may-yeu.md); thú xa vẽ bản nhẹ (so-do-MY3.md); gộp vật lặp lại (so-do-MY4.md); hạt sáng bằng shader, nhãn cột mốc gộp (so-do-MY6.md); lõi bớt việc mỗi khung (so-do-MY25.md).
+- build và 10 bộ kiem_* xanh trên 27f0491, kể cả canh, tong 6/6, do_hoa --kiem, muot.
+- Còn nợ: lần đầu sang IVT máy yếu còn 297 ms (đích < 200); ACC khựng 600 ms khi tuGiamTai đổi sang ultra (dịch lại shader); máy yếu đi bộ 16-20 fps (đích 40). Chỗ tốn còn lại: updateMatrixWorld, cập nhật bóng mỗi khung (thử vẽ bóng thưa hơn), getProgramInfoLog.
+- Số đo MY25 chỉ một lần lúc máy tải cao, cần đo lại trước khi sửa tiếp.
