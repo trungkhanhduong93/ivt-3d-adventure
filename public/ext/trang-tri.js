@@ -129,23 +129,7 @@ function dungCoBan(T, ivtx, trams, doanDuongs) {
     (Math.abs(x - 200) < 5 && Math.abs(z + 50) < 4.5) ||
     (Math.abs(x - 200) < 5 && Math.abs(z + 110) < 4.5);
 
-  // IVT: bờ cát quanh rìa đất và hai bên bờ sông (y = 0)
-  const dIvt = DAO.IVT;
-  for (let x = dIvt.minX; x <= dIvt.maxX; x += 3.2) {
-    for (const z of [dIvt.minZ - 0.6, dIvt.maxZ + 0.6]) {
-      if (x >= 2 && x <= 12) continue;
-      if (ganDauCau(x, z) || !cachXaTram(x, z, trams, 3.0)) continue;
-      const k = Math.abs(Math.round(x * 7 + z * 11));
-      catDs.push({ x, y: -0.01, z, sx: 3.35, sy: 0.12, sz: 2.2 + (k % 3) * 0.45, mau: mauCat[k % mauCat.length] });
-    }
-  }
-  for (let z = dIvt.minZ + 3.2; z <= dIvt.maxZ - 3.2; z += 3.2) {
-    for (const x of [dIvt.minX - 0.6, dIvt.maxX + 0.6]) {
-      if (ganDauCau(x, z) || !cachXaTram(x, z, trams, 3.0)) continue;
-      const k = Math.abs(Math.round(x * 13 + z * 5));
-      catDs.push({ x, y: -0.01, z, sx: 2.2 + (k % 3) * 0.45, sy: 0.12, sz: 3.35, mau: mauCat[k % mauCat.length] });
-    }
-  }
+  // IVT: chỉ giữ bờ cát hai bên bờ sông (đảo IVT nối liền thảm cỏ gốc nên không rải phiến cát cắt ngang cỏ)
   for (let z = -42; z <= 42; z += 3.0) {
     if (Math.abs(z) < 3.4) continue;
     for (const x of [3.1, 10.9]) {
@@ -213,45 +197,65 @@ function dungCoBan(T, ivtx, trams, doanDuongs) {
   );
   if (catMesh) nhom.add(catMesh);
 
-  // 2. Đường lát đá nối trạm (tránh đè tâm trạm >= 3 và tránh sông/vật cản)
+  // 2. Đường đá cuội nối trạm: viên nhỏ 0.35–0.6, 4 màu xám ấm, xếp dày lệch nhau trong 1 InstancedMesh
   const daDs = [];
-  const mauDa = [0xcbd5e1, 0xb8c4d0, 0xd8d3c6];
+  const mauDa = [0xa89f91, 0x91887b, 0x7d7468, 0xbab1a3];
+  const hash01 = (n) => {
+    const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
   for (let idx = 0; idx < doanDuongs.length; idx++) {
     const [[x1, z1], [x2, z2]] = doanDuongs[idx];
     const dx = x2 - x1;
     const dz = z2 - z1;
     const len = Math.hypot(dx, dz);
     if (len < 0.5) continue;
-    const ry = -Math.atan2(dz, dx);
-    const nx = -dz / len;
-    const nz = dx / len;
-    const buoc = 1.65;
-    const n = Math.floor(len / buoc);
+    const ux = dx / len;
+    const uz = dz / len;
+    const nx = -uz;
+    const nz = ux;
+    const buoc = 0.45;
+    const n = Math.max(2, Math.floor(len / buoc));
     for (let i = 1; i < n; i++) {
       const t = i / n;
-      const lech = (i % 2 === 0 ? 1 : -1) * 0.28;
-      const px = x1 + dx * t + nx * lech;
-      const pz = z1 + dz * t + nz * lech;
-      if (px > 3.2 && px < 10.8) continue;
-      if (!cachXaTram(px, pz, trams, 3.0)) continue;
-      if (!ivtx.diDuoc(px, pz)) continue;
-      const k = idx * 31 + i;
-      daDs.push({
-        x: px,
-        y: 0.025,
-        z: pz,
-        ry: ry + ((k % 5) - 2) * 0.06,
-        sx: 0.95 + (k % 3) * 0.14,
-        sy: 0.05,
-        sz: 0.72 + ((k + 1) % 2) * 0.14,
-        mau: mauDa[k % mauDa.length],
-      });
+      const bx = x1 + dx * t;
+      const bz = z1 + dz * t;
+      const hang = i % 2 === 0 ? [-0.68, 0.0, 0.68] : [-0.36, 0.36];
+      for (let j = 0; j < hang.length; j++) {
+        const seed = idx * 997 + i * 37 + j * 13;
+        const r1 = hash01(seed + 1);
+        const r2 = hash01(seed + 2);
+        const r3 = hash01(seed + 3);
+        const r4 = hash01(seed + 4);
+        const doc = (r1 - 0.5) * 0.2;
+        const ngang = hang[j] + (r2 - 0.5) * 0.18;
+        const px = bx + ux * doc + nx * ngang;
+        const pz = bz + uz * doc + nz * ngang;
+        if (px > 3.2 && px < 10.8 && Math.abs(pz) < 46) continue;
+        if (!cachXaTram(px, pz, trams, 3.0)) continue;
+        if (!ivtx.diDuoc(px, pz)) continue;
+        const pm = THU_TU.find((p) => {
+          const d = DAO[p];
+          return px >= d.minX && px <= d.maxX && pz >= d.minZ && pz <= d.maxZ;
+        });
+        const yDat = pm ? doCaoDat(pm, px, pz) : 0;
+        daDs.push({
+          x: px,
+          y: yDat + 0.032,
+          z: pz,
+          ry: r3 * Math.PI * 2,
+          sx: 0.38 + r1 * 0.2,
+          sy: 0.04,
+          sz: 0.38 + r4 * 0.2,
+          mau: mauDa[Math.floor(r2 * mauDa.length) % mauDa.length],
+        });
+      }
     }
   }
 
   const daMesh = taoInstanced(
     T,
-    new T.BoxGeometry(1, 1, 1),
+    new T.CylinderGeometry(0.45, 0.54, 1, 6),
     new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 }),
     daDs,
     false,
@@ -275,19 +279,21 @@ function dungChiTietSmooth(T, ivtx, trams, doanDuongs) {
   const nhom = new T.Group();
   nhom.name = "trang_tri_chi_tiet";
 
-  // 3. Cụm hoa 3–5 bông (không rải li ti)
+  // 3. Cụm hoa 3–5 bông có lá, 3 màu tươi (không rải li ti)
   const thanHoa = [];
+  const laHoa = [];
   const bongHoa = [];
-  const mauHoa = [0xf472b6, 0xfbbf24, 0xfb7185, 0xa78bfa, 0xfef3c7];
+  const nhuyHoa = [];
+  const mauHoa = [0xff4d8d, 0xfacc15, 0x38bdf8];
   const cumTam = [
     // IVT
-    ["IVT", -42, -34], ["IVT", -20, -28], ["IVT", -22, 24], ["IVT", -38, 28], ["IVT", -8, -32],
+    ["IVT", -46, -22], ["IVT", -42, -34], ["IVT", -36, -32], ["IVT", -34, -22], ["IVT", -20, -28], ["IVT", -22, 24], ["IVT", -38, 28], ["IVT", -8, -32],
     ["IVT", 18, -28], ["IVT", 24, 22], ["IVT", 45, -26], ["IVT", 62, 26], ["IVT", 46, 36],
     // ACC
-    ["ACC", 142, -36], ["ACC", 164, -18], ["ACC", 192, -26], ["ACC", 226, -24], ["ACC", 256, -34],
+    ["ACC", 142, -36], ["ACC", 154, -14], ["ACC", 164, -18], ["ACC", 174, -30], ["ACC", 192, -26], ["ACC", 215, 20], ["ACC", 226, -24], ["ACC", 256, -34],
     ["ACC", 258, 28], ["ACC", 234, 20], ["ACC", 196, 26], ["ACC", 166, 28], ["ACC", 142, 36],
     // PMKT
-    ["PMKT", 156, -132], ["PMKT", 164, -162], ["PMKT", 162, -188], ["PMKT", 214, -124],
+    ["PMKT", 156, -132], ["PMKT", 186, -138], ["PMKT", 208, -136], ["PMKT", 164, -162], ["PMKT", 162, -188], ["PMKT", 214, -124],
     ["PMKT", 238, -148], ["PMKT", 242, -172], ["PMKT", 206, -190],
   ];
 
@@ -295,16 +301,19 @@ function dungChiTietSmooth(T, ivtx, trams, doanDuongs) {
     const [pm, cx, cz] = cumTam[i];
     if (!hopLeDatVat(cx, cz, pm, trams, doanDuongs, ivtx, 3.5, 2.5)) continue;
     const soBong = 3 + (i % 3); // 3..5 bông mỗi cụm
-    const mau = mauHoa[i % mauHoa.length];
     const yDat = doCaoDat(pm, cx, cz);
     for (let j = 0; j < soBong; j++) {
       const ang = (j / soBong) * Math.PI * 2 + i * 0.7;
-      const r = j === 0 ? 0.12 : 0.36 + (j % 2) * 0.14;
+      const r = j === 0 ? 0.16 : 0.42 + (j % 2) * 0.16;
       const fx = cx + Math.cos(ang) * r;
       const fz = cz + Math.sin(ang) * r;
-      const cao = 0.22 + (j % 2) * 0.06;
-      thanHoa.push({ x: fx, y: yDat + cao / 2, z: fz, sx: 0.1, sy: cao, sz: 0.1, mau: 0x4d7c0f });
-      bongHoa.push({ x: fx, y: yDat + cao + 0.07, z: fz, sx: 0.24, sy: 0.15, sz: 0.24, mau });
+      const cao = 0.26 + (j % 2) * 0.09;
+      const mau = mauHoa[(i + j) % mauHoa.length];
+      thanHoa.push({ x: fx, y: yDat + cao / 2, z: fz, sx: 0.1, sy: cao, sz: 0.1, mau: 0x3f8f29 });
+      laHoa.push({ x: fx, y: yDat + 0.11, z: fz, ry: ang + 0.5, sx: 0.36, sy: 0.06, sz: 0.14, mau: 0x4ade80 });
+      laHoa.push({ x: fx, y: yDat + 0.13, z: fz, ry: ang - 0.65, sx: 0.32, sy: 0.06, sz: 0.13, mau: 0x22c55e });
+      bongHoa.push({ x: fx, y: yDat + cao + 0.07, z: fz, ry: ang, sx: 0.34, sy: 0.17, sz: 0.34, mau });
+      nhuyHoa.push({ x: fx, y: yDat + cao + 0.15, z: fz, sx: 0.14, sy: 0.06, sz: 0.14, mau: 0xfef9c3 });
     }
   }
 
@@ -314,14 +323,28 @@ function dungChiTietSmooth(T, ivtx, trams, doanDuongs) {
     new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }),
     thanHoa
   );
+  const laMesh = taoInstanced(
+    T,
+    new T.BoxGeometry(1, 1, 1),
+    new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }),
+    laHoa
+  );
   const bongMesh = taoInstanced(
     T,
     new T.BoxGeometry(1, 1, 1),
-    new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 }),
+    new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72 }),
     bongHoa
   );
+  const nhuyMesh = taoInstanced(
+    T,
+    new T.BoxGeometry(1, 1, 1),
+    new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65 }),
+    nhuyHoa
+  );
   if (thanMesh) nhom.add(thanMesh);
+  if (laMesh) nhom.add(laMesh);
   if (bongMesh) nhom.add(bongMesh);
+  if (nhuyMesh) nhom.add(nhuyMesh);
 
   // 4. Cầu gỗ có lan can ở chỗ đã có cầu (sông IVT + cầu IVT-ACC)
   const cauVan = [];
@@ -391,8 +414,8 @@ function dungChiTietSmooth(T, ivtx, trams, doanDuongs) {
     if (!pm || !hopLeDatVat(lx, lz, pm, trams, doanDuongs, ivtx, 3.6, 2.2)) continue;
     const yDat = doCaoDat(pm, lx, lz);
     truDen.push({ x: lx, y: yDat + 1.1, z: lz, sx: 0.22, sy: 2.2, sz: 0.22, mau: 0x334155 });
-    chupDen.push({ x: lx, y: yDat + 2.26, z: lz, sx: 0.48, sy: 0.14, sz: 0.48, mau: 0x1e293b });
-    bongDen.push({ x: lx, y: yDat + 2.04, z: lz, sx: 0.3, sy: 0.32, sz: 0.3 });
+    chupDen.push({ x: lx, y: yDat + 2.26, z: lz, sx: 0.52, sy: 0.13, sz: 0.52, mau: 0x1e293b });
+    bongDen.push({ x: lx, y: yDat + 2.04, z: lz, sx: 0.34, sy: 0.34, sz: 0.34 });
   }
 
   const truDenMesh = taoInstanced(
@@ -412,7 +435,7 @@ function dungChiTietSmooth(T, ivtx, trams, doanDuongs) {
   const bongDenMesh = taoInstanced(
     T,
     new T.BoxGeometry(1, 1, 1),
-    new T.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfde047, emissiveIntensity: 1.2, roughness: 0.3 }),
+    new T.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.85, roughness: 0.3 }),
     bongDen,
     false,
     false
