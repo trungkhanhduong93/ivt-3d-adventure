@@ -49,6 +49,7 @@ export async function hoiTrum(ivtx, ma) {
     ivtx.toast(`Đã thu phục ${ten}!`);
     return true;
   }
-  ivtx.toast(pm === "TONG" ? `Thi đậu bài thi tổng để thu phục ${ten}` : `Thi đậu Đài Sát Hạch ${pm} để thu phục ${ten}`);
+  ivtx.toast(`Khiêu chiến ${ten}: thi đậu để thu phục`);
+  document.dispatchEvent(new CustomEvent("ivtx:mo-thi", { detail: { pm } }));
   return false;
 }

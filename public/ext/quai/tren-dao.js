@@ -18,9 +18,9 @@ const BAN_KINH_DI = 2.2;
 const BAN_KINH_TRAM = 3.5;
 const TAM_NHIN_TRUM = 15;
 const MAU_LAM_AM = ["dat-D-1", "dat-A-1", "dat-S-1", "nuoc-D-1", "nuoc-S-1", "lua-S-1"];
-// Cao trên đảo: hạng D bằng nhân vật (2.2), mỗi hạng sau to hơn hạng trước 25%.
+// Cao trên đảo: hạng D gấp 1.5 nhân vật (2.2 × 1.5), mỗi hạng sau to hơn hạng trước 25%.
 // Bạch Trạch Kim Giáp (trum-TONG) tính trên trùm một bậc.
-const CAO_NHAN_VAT = 2.2;
+const CAO_NHAN_VAT = 2.2 * 1.5;
 const BUOC_HANG = 1.25;
 const BAC_HANG = { D: 0, C: 1, B: 2, A: 3, S: 4, TRUM: 5, TONG: 6 };
 

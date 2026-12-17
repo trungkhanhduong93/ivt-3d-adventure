@@ -53,11 +53,14 @@ function ganKhungThu(ivtx, thu) {
   khung.appendChild(thongTin);
   hop.appendChild(khung);
 
-  const dongThu = moKhungThu(ivtx, thu, san);
+  // Dựng WebGL sau khung đầu để hộp hiện ngay, không chờ tạo renderer
+  let dongThu = () => {};
+  const raf = requestAnimationFrame(() => { dongThu = moKhungThu(ivtx, thu, san); });
   let daDon = false;
   const donDep = () => {
     if (daDon) return;
     daDon = true;
+    cancelAnimationFrame(raf);
     hop.removeEventListener("close", donDep);
     dongThu();
     khung.remove();
@@ -71,7 +74,8 @@ export function hoiCau(ivtx, q, thu) {
   if (!q || dangMoHop()) return Promise.resolve({ daTraLoi: false, correct: false });
   return new Promise((resolve) => {
     let xong = false;
-    let donDep = () => {};
+    // Gắn cột thú trước khi mở hộp để hộp mở thẳng dạng 2 cột, không nhảy khung
+    const donDep = thu ? ganKhungThu(ivtx, thu) : () => {};
     ivtx.openQuestion(q, (res) => {
       if (xong) return;
       xong = true;
@@ -81,6 +85,5 @@ export function hoiCau(ivtx, q, thu) {
       const daTraLoi = daChon || (nutTiep ? !nutTiep.hidden : false);
       resolve({ daTraLoi, correct: !!res?.correct });
     });
-    if (thu) donDep = ganKhungThu(ivtx, thu);
   });
 }
