@@ -5,18 +5,24 @@ if (canvas) canvas.style.imageRendering = "pixelated";
 
 window.IVTX?.ready((ivtx) => {
   const VL = ivtx.THREE.MeshStandardMaterial;
-  // Chia ánh sáng thành 4 nấc kiểu hoạt hình (tính trên thang sRGB cho nấc tối đỡ bị dồn)
+  // Màu tươi thêm 25%, ánh sáng chia 6 nấc (đủ mịn để bóng dưới cây không bị làm tròn mất), tính trên thang sRGB
   VL.prototype.onBeforeCompile = function (shader) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <opaque_fragment>",
-      `{ float l = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);
-        if (l > 0.0) { float s = pow(l, 1.0 / 2.2); float q = floor(s * 4.0 + 0.5) / 4.0;
+      `outgoingLight = max(mix(vec3(dot(outgoingLight, vec3(0.299, 0.587, 0.114))), outgoingLight, 1.25), 0.0);
+      { float l = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);
+        if (l > 0.0) { float s = pow(l, 1.0 / 2.2); float q = floor(s * 6.0 + 0.5) / 6.0;
           outgoingLight *= pow(q, 2.2) / l; } }
       #include <opaque_fragment>`
     );
   };
-  // Vật đã dựng trước khi file này chạy phải dịch lại shader
   ivtx.scene.traverse((o) => {
+    // Cỏ, hoa li ti (nhóm nhân bản >= 500 cây, mỗi cây nhỏ hơn 0.6) thành hạt nhiễu khi vẽ thô: ẩn đi
+    if (o.isInstancedMesh && o.count >= 500) {
+      o.geometry.computeBoundingSphere();
+      if (o.geometry.boundingSphere.radius < 0.6) o.visible = false;
+    }
+    // Vật đã dựng trước khi file này chạy phải dịch lại shader
     const ds = Array.isArray(o.material) ? o.material : [o.material];
     for (const m of ds) if (m instanceof VL) m.needsUpdate = true;
   });

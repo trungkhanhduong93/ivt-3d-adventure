@@ -4086,7 +4086,7 @@ e.addEventListener("touchend",r=>{
   // Tự chỉnh theo máy khi người chơi chưa tự chọn: đo mỗi 2 giây; chậm thì hạ độ nét, hạ hết mà còn chậm thì tắt bóng (ultra);
   // nhanh thì nâng độ nét lại; ultra do tự hạ mà nhanh suốt 20 giây thì thử lại "smooth" một lần
   tranPr(mode){
-    if(/[?&]pixel=1/.test(location.search))return mode==="ultra"?0.25:1/3; // ?pixel=1: vẽ thô 3-4 lần rồi phóng to thành ô pixel
+    if(/[?&]pixel=1/.test(location.search))return mode==="ultra"?1/3:0.5; // ?pixel=1: vẽ thô 2-3 lần rồi phóng to thành ô pixel
     if(mode==="ultra")return this._yeu?0.75:0.9;
     return this._yeu?0.9:1.0;
   }
