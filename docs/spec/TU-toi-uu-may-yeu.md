@@ -61,3 +61,12 @@ NGHIỆM THU
 - build và 10 bộ exit 0: quai, man_hinh, tram, canh, cong_noi, dao, song, tong, do_hoa --kiem, muot.
 - Ảnh chụp 3 đảo trên máy khỏe, đặt cạnh ảnh cũ, không thấy xấu đi.
 ```
+
+## Trum chốt 17/12/2026
+
+- Máy yếu vẫn phải giữ đồ họa cao: không bớt thú (giữ 8 con), không tắt bóng, không hạ hình dáng, màu.
+  Chỉ tối ưu cách vẽ: gộp lưới, InstancedMesh, dịch shader trước, bỏ tính cử động vật ngoài tầm nhìn, vẽ bóng thưa hơn.
+- Chỉ kiểm trên giao diện web. Không thử app, MuMu, điện thoại thật; điện thoại đo bằng giả lập trong trình duyệt.
+- Máy dev (AMD Radeon 610M, card onboard) là một máy yếu thật: đo trước khi sửa đạt 43–46 fps khi đi bộ, lần đầu sang IVT khựng 811 ms.
+- Script đo: scripts/do_may_yeu.py (3 hồ sơ, --boc bóc nhóm tốn), scripts/do_ro_tai.py (rò bộ nhớ: không rò; lúc mở game không tải GLB).
+  Chế độ --boc còn nhiễu, sai số lớn hơn mức chênh, phải sửa cách đo trước khi dùng.
