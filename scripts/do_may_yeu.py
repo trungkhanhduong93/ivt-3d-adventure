@@ -303,6 +303,7 @@ def main():
     ap.add_argument("--boc", action="store_true")
     ap.add_argument("--vong", type=int, default=5)
     ap.add_argument("--bang")
+    ap.add_argument("--che-do", choices=["smooth", "ultra"])
     args = ap.parse_args()
 
     ds_hs = [args.ho_so] if args.ho_so else list(HO_SO)
@@ -321,7 +322,11 @@ def main():
                     hs = HO_SO[ten_hs]
                     ctx_kw = {c: v for c, v in hs.items() if c != "cpu"}
                     ctx = b.new_context(**ctx_kw)
-                    if args.boc:
+                    if args.che_do:
+                        ctx.add_init_script(
+                            f"localStorage.setItem('ivt_perf_mode', '{args.che_do}'); localStorage.setItem('ivt_perf_tay', '1');"
+                        )
+                    elif args.boc:
                         ctx.add_init_script("localStorage.setItem('ivt_perf_tay', '1');")
                     pg = ctx.new_page()
                     loi_trang = []

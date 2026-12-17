@@ -4,11 +4,16 @@ Không ép chế độ đồ hoạ: game dùng chế độ đang lưu trong loca
 
 Chạy: python scripts/kiem_muot.py   In "MUOT OK" và exit 0 khi mọi đảo có jsmax < 120 ms và đi bộ p50 <= 34 ms.
 """
+import argparse
 import subprocess
 import sys
 
 import kiem_do_hoa as k
 from playwright.sync_api import sync_playwright
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--che-do", choices=["smooth", "ultra"])
+args = ap.parse_args()
 
 CONG = 4195
 DAO = {"IVT": (0, 0), "ACC": (200, 0), "PMKT": (200, -155)}
@@ -37,6 +42,10 @@ try:
         b = p.chromium.launch(headless=True, channel="chrome")
         pg = b.new_context(viewport={"width": 1856, "height": 906}).new_page()
         pg.add_init_script(BOC_RAF)
+        if args.che_do:
+            pg.add_init_script(
+                f"localStorage.setItem('ivt_perf_mode', '{args.che_do}'); localStorage.setItem('ivt_perf_tay', '1');"
+            )
         pg.goto(f"http://127.0.0.1:{CONG}", wait_until="networkidle")
         pg.wait_for_function("() => !!window.IVTX")
         k.enter_game(pg)
