@@ -3,11 +3,14 @@ import { DAI_SAT_HACH, MOC, daoTai } from "../ban-do.js";
 import { daThuPhuc } from "../tien-do.js";
 import { dangMoHop } from "../tram/hop.js";
 import { coThanThu, dungThanThu } from "./than-thu/index.js";
+import { banNheThu, huyBanNhe } from "./ban-nhe.js";
 import { hoiThu, hoiTrum } from "./thu-phuc.js";
 
 const TOI_DA_DUNG = 8;
 const BAN_KINH_DUNG = 40;
 const BAN_KINH_HUY = 55;
+const KHOANG_NHE = 18;
+const TRE_NHE = 2;
 const CHU_KY_KIEM = 0.3;
 const CHO_KHI_SANG_DAO = 2; // nhường cảnh bay lên đảo chạy trước
 const TOC_DO_DI = 0.5;
@@ -232,9 +235,11 @@ window.IVTX?.ready(async (ivtx) => {
       while (dangDich) await doiKhung();
       const con = dungThanThu(T, c.mau);
       con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
+      const banNhe = banNheThu(T, con);
       const nhom = new T.Group();
       nhom.name = `quai_${c.id}`;
       nhom.add(con);
+      nhom.add(banNhe);
       dangDich = true;
       try {
         await ivtx.dichVat(nhom).catch(() => {});
@@ -243,8 +248,10 @@ window.IVTX?.ready(async (ivtx) => {
       }
       if (!c.nhom) {
         c._conSan = con;
+        c._banNheSan = banNhe;
         c._nhomSan = nhom;
       } else {
+        huyBanNhe(banNhe);
         con.userData?.huy?.();
       }
       await doiKhung();
@@ -263,52 +270,90 @@ window.IVTX?.ready(async (ivtx) => {
     }
   });
 
+  function capNhatMucChiTiet(c, pos, khoiTao = false) {
+    if (!c.con || !c.banNhe) return;
+    const kc = pos ? Math.hypot(c.x - pos.x, c.z - pos.z) : 0;
+    let nhe = c.dangNhe;
+    if (khoiTao) {
+      nhe = kc > KHOANG_NHE;
+    } else if (!nhe && kc > KHOANG_NHE + TRE_NHE) {
+      nhe = true;
+    } else if (nhe && kc < KHOANG_NHE - TRE_NHE) {
+      nhe = false;
+    }
+    c.dangNhe = nhe;
+    c.con.visible = !nhe;
+    c.banNhe.visible = nhe;
+  }
+
   function dungCon(c) {
     if (c.nhom) return;
     if (!c.daSoat) tranhVatCan(c);
     const coSan = Boolean(c._nhomSan);
     const con = c._conSan || dungThanThu(T, c.mau);
     if (!coSan) con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
+    const banNhe = c._banNheSan || banNheThu(T, con);
     const nhom = c._nhomSan || new T.Group();
     if (!coSan) {
       nhom.name = `quai_${c.id}`;
       nhom.add(con);
+      nhom.add(banNhe);
     }
     nhom.position.set(c.x, c.y, c.z);
     nhom.rotation.y = c.goc;
     c.con = con;
+    c.banNhe = banNhe;
     c.nhom = nhom;
     c._conSan = null;
+    c._banNheSan = null;
     c._nhomSan = null;
     daDung.add(c);
     if (coSan) {
+      c.daDich = true;
+      capNhatMucChiTiet(c, ivtx.player?.position, true);
       c.dich = Promise.resolve();
       ivtx.scene.add(nhom);
       return;
     }
+    c.daDich = false;
+    con.visible = true;
+    banNhe.visible = true;
     // Dịch shader xong mới thả vào cảnh, không thì khung hình đầu khựng tới nửa giây
     dangDich = true;
     c.dich = ivtx.dichVat(nhom).catch((e) => console.warn("[ivtx] dich shader thu", c.mau, e)).then(() => {
       dangDich = false;
-      if (c.nhom === nhom) ivtx.scene.add(nhom);
+      c.daDich = true;
+      if (c.nhom === nhom) {
+        capNhatMucChiTiet(c, ivtx.player?.position, true);
+        ivtx.scene.add(nhom);
+      }
     });
   }
 
   function huyCon(c) {
     if (!c.nhom) return;
     const con = c.con;
+    const banNhe = c.banNhe;
     const nhom = c.nhom;
     c.nhom = null;
     c.con = null;
+    c.banNhe = null;
+    c.dangNhe = false;
+    c.daDich = false;
     daDung.delete(c);
     if (c.laTrum) {
       nhom.removeFromParent?.();
       c._nhomSan = nhom;
       c._conSan = con;
+      c._banNheSan = banNhe;
       return;
     }
-    c.dich.then(() => con.userData?.huy?.()); // huỷ vật liệu giữa lúc đang dịch thì three báo lỗi
+    c.dich.then(() => {
+      huyBanNhe(banNhe);
+      con.userData?.huy?.();
+    }); // huỷ vật liệu giữa lúc đang dịch thì three báo lỗi
     nhom.remove(con);
+    if (banNhe) nhom.remove(banNhe);
     nhom.removeFromParent?.();
   }
 
@@ -396,7 +441,8 @@ window.IVTX?.ready(async (ivtx) => {
         c.nhom.rotation.y = c.goc;
       }
 
-      c.con?.userData?.capNhat?.(tongThoiGian + c.pha);
+      if (c.daDich) capNhatMucChiTiet(c, pos);
+      if (!c.dangNhe) c.con?.userData?.capNhat?.(tongThoiGian + c.pha);
     }
   });
 });
