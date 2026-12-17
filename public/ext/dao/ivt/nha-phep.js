@@ -684,7 +684,7 @@ export function dungNhaPhep(ivtx, nhom) {
   const hinhKhoi = new T.IcosahedronGeometry(0.22, 0);
   const vlKhoi = vatLieu(T, 0xf1f5f9, { nham: 0.95, trongSuot: 0.65 });
   const meshKhoi = new T.InstancedMesh(hinhKhoi, vlKhoi, tongKhoi);
-  meshKhoi.frustumCulled = false;
+  meshKhoi.frustumCulled = true;
   nhom.add(meshKhoi);
 
   const capNhatHienThiKhoi = (mode) => {
@@ -716,6 +716,8 @@ export function dungNhaPhep(ivtx, nhom) {
     meshKhoi.instanceMatrix.needsUpdate = true;
   };
   capNhatKhoi(0);
+  meshKhoi.computeBoundingSphere();
+  if (meshKhoi.boundingSphere) meshKhoi.boundingSphere.radius += 3;
 
   let gio = 0;
   dangKy("IVT", (dt) => {

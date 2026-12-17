@@ -117,6 +117,7 @@ function buildCauTreo(T, c, ivtx) {
   }
   vanMesh.instanceMatrix.needsUpdate = true;
   if (vanMesh.instanceColor) vanMesh.instanceColor.needsUpdate = true;
+  vanMesh.computeBoundingSphere();
   g.add(vanMesh);
 
   // 2. Dam doc, lan can, 2 tru thap da kem cao 14 mai vang, mo neo 2 dau (1 draw call)

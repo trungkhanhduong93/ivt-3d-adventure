@@ -261,6 +261,8 @@ function dungDayRack(ivtx, nhom, dsPhatSang, layHeSoHoangHon) {
   }
   ledXanhMesh.instanceMatrix.needsUpdate = true;
   ledHongMesh.instanceMatrix.needsUpdate = true;
+  ledXanhMesh.computeBoundingSphere();
+  ledHongMesh.computeBoundingSphere();
   nhom.add(ledXanhMesh, ledHongMesh);
 
   const capNhatLed = (t) => {
@@ -424,6 +426,8 @@ function dungCap(ivtx, nhom, dsPhatSang) {
     vetMesh.instanceMatrix.needsUpdate = true;
   };
   capNhatVet(0);
+  vetMesh.computeBoundingSphere();
+  if (vetMesh.boundingSphere) vetMesh.boundingSphere.radius += 2;
 
   dangKy(
     "PMKT",

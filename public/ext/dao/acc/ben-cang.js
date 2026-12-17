@@ -129,7 +129,6 @@ export function dungBenCang(ivtx, nhom) {
     { x: 110.7, y: 1.84, z: -20.5, ry: 0.1, s: 0.88 },
   ];
   const meshThung = lapVat(T, hinhThung, vlThung, viTriThung);
-  meshThung.castShadow = true;
   nhom.add(meshThung);
 
   // 2 thuyen cho thung dap denh tren mat nuoc sau
@@ -164,9 +163,9 @@ export function dungBenCang(ivtx, nhom) {
   const meshThanChim = new T.InstancedMesh(hinhThanChim, vlChim, haiAu.length);
   const meshMoChim = new T.InstancedMesh(hinhMoChim, vlMo, haiAu.length);
   const meshCanhChim = new T.InstancedMesh(hinhCanh, vlChim, haiAu.length * 2);
-  meshThanChim.frustumCulled = false;
-  meshMoChim.frustumCulled = false;
-  meshCanhChim.frustumCulled = false;
+  meshThanChim.frustumCulled = true;
+  meshMoChim.frustumCulled = true;
+  meshCanhChim.frustumCulled = true;
   nhom.add(meshThanChim, meshMoChim, meshCanhChim);
 
   const objChim = new T.Object3D();
@@ -213,6 +212,13 @@ export function dungBenCang(ivtx, nhom) {
     meshCanhChim.instanceMatrix.needsUpdate = true;
   };
   capNhatHaiAu(0);
+  for (const m of [meshThanChim, meshMoChim, meshCanhChim]) {
+    m.computeBoundingSphere();
+    if (m.boundingSphere) {
+      m.boundingSphere.center.set(110, 9.3, -20);
+      m.boundingSphere.radius = 17;
+    }
+  }
 
   let gio = 0;
   dangKy("ACC", (dt) => {

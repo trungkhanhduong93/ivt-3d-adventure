@@ -6,7 +6,7 @@ function laCheDoUltra() {
 export function lapVat(T, hinh, vl, viTri) {
   const ds = laCheDoUltra() ? viTri.filter((_, i) => i % 2 === 0) : viTri;
   const mesh = new T.InstancedMesh(hinh, vl, ds.length);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
 
   const obj = new T.Object3D();
   for (let i = 0; i < ds.length; i++) {
@@ -20,5 +20,7 @@ export function lapVat(T, hinh, vl, viTri) {
     mesh.setMatrixAt(i, obj.matrix);
   }
   mesh.instanceMatrix.needsUpdate = true;
+  mesh.computeBoundingSphere();
+  if (ds.length > 0 && mesh.boundingSphere) mesh.boundingSphere.radius += 2;
   return mesh;
 }

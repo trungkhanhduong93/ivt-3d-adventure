@@ -114,7 +114,7 @@ export function dungThapSach(ivtx, nhom) {
   const hinhTrang = new T.BoxGeometry(1.18, 0.03, 1.48);
   hinhTrang.translate(0.59, 0, 0);
   const meshTrang = new T.InstancedMesh(hinhTrang, vlTrang, trangBay.length * 2);
-  meshTrang.frustumCulled = false;
+  meshTrang.frustumCulled = true;
   nhom.add(meshTrang);
 
   const objTrang = new T.Object3D();
@@ -133,6 +133,8 @@ export function dungThapSach(ivtx, nhom) {
     meshTrang.instanceMatrix.needsUpdate = true;
   };
   capNhatTrang(0);
+  meshTrang.computeBoundingSphere();
+  if (meshTrang.boundingSphere) meshTrang.boundingSphere.radius += 1.5;
 
   const hatGiay = taoHat(ivtx, {
     so: 14,

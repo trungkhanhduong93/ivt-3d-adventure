@@ -251,7 +251,7 @@ export function taoMepDao(ivtx, dao) {
   const hinhDa = new T.DodecahedronGeometry(1, 0);
   const vlDa = vatLieu(T, 0xb8b2a7, { nham: 0.92 });
   const daMesh = new T.InstancedMesh(hinhDa, vlDa, dsDa.length);
-  daMesh.frustumCulled = false;
+  daMesh.frustumCulled = true;
 
   const obj = new T.Object3D();
   for (let i = 0; i < dsDa.length; i++) {
@@ -263,6 +263,7 @@ export function taoMepDao(ivtx, dao) {
     daMesh.setMatrixAt(i, obj.matrix);
   }
   daMesh.instanceMatrix.needsUpdate = true;
+  daMesh.computeBoundingSphere();
   group.add(daMesh);
 
   // Cum co nho tran mep
@@ -282,7 +283,7 @@ export function taoMepDao(ivtx, dao) {
   const dsCoDung = laUltra ? dsCo.filter((_, i) => i % 2 === 0) : dsCo;
   const hinhCo = new T.IcosahedronGeometry(0.45, 0);
   const coMesh = new T.InstancedMesh(hinhCo, vatLieu(T, mauCo, { nham: 0.9 }), dsCoDung.length);
-  coMesh.frustumCulled = false;
+  coMesh.frustumCulled = true;
   for (let i = 0; i < dsCoDung.length; i++) {
     const p = dsCoDung[i];
     obj.position.set(p.x, p.y, p.z);
@@ -292,6 +293,7 @@ export function taoMepDao(ivtx, dao) {
     coMesh.setMatrixAt(i, obj.matrix);
   }
   coMesh.instanceMatrix.needsUpdate = true;
+  coMesh.computeBoundingSphere();
   group.add(coMesh);
 
   return group;

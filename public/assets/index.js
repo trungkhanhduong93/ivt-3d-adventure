@@ -1797,31 +1797,13 @@ gl_Position = projectionMatrix * mvPosition;`,zd=`#ifdef DITHERING
 			vec2 uv = shadowCoord.xy;
 			vec2 f = fract( uv * shadowMapSize + 0.5 );
 			uv -= f * texelSize;
-			shadow = (
-				texture2DCompare( shadowMap, uv, shadowCoord.z ) +
-				texture2DCompare( shadowMap, uv + vec2( dx, 0.0 ), shadowCoord.z ) +
-				texture2DCompare( shadowMap, uv + vec2( 0.0, dy ), shadowCoord.z ) +
-				texture2DCompare( shadowMap, uv + texelSize, shadowCoord.z ) +
-				mix( texture2DCompare( shadowMap, uv + vec2( -dx, 0.0 ), shadowCoord.z ),
-					 texture2DCompare( shadowMap, uv + vec2( 2.0 * dx, 0.0 ), shadowCoord.z ),
-					 f.x ) +
-				mix( texture2DCompare( shadowMap, uv + vec2( -dx, dy ), shadowCoord.z ),
-					 texture2DCompare( shadowMap, uv + vec2( 2.0 * dx, dy ), shadowCoord.z ),
-					 f.x ) +
-				mix( texture2DCompare( shadowMap, uv + vec2( 0.0, -dy ), shadowCoord.z ),
-					 texture2DCompare( shadowMap, uv + vec2( 0.0, 2.0 * dy ), shadowCoord.z ),
-					 f.y ) +
-				mix( texture2DCompare( shadowMap, uv + vec2( dx, -dy ), shadowCoord.z ),
-					 texture2DCompare( shadowMap, uv + vec2( dx, 2.0 * dy ), shadowCoord.z ),
-					 f.y ) +
-				mix( mix( texture2DCompare( shadowMap, uv + vec2( -dx, -dy ), shadowCoord.z ),
-						  texture2DCompare( shadowMap, uv + vec2( 2.0 * dx, -dy ), shadowCoord.z ),
-						  f.x ),
-					 mix( texture2DCompare( shadowMap, uv + vec2( -dx, 2.0 * dy ), shadowCoord.z ),
-						  texture2DCompare( shadowMap, uv + vec2( 2.0 * dx, 2.0 * dy ), shadowCoord.z ),
-						  f.x ),
-					 f.y )
-			) * ( 1.0 / 9.0 );
+			shadow = mix(
+				mix( texture2DCompare( shadowMap, uv, shadowCoord.z ),
+					 texture2DCompare( shadowMap, uv + vec2( dx, 0.0 ), shadowCoord.z ), f.x ),
+				mix( texture2DCompare( shadowMap, uv + vec2( 0.0, dy ), shadowCoord.z ),
+					 texture2DCompare( shadowMap, uv + texelSize, shadowCoord.z ), f.x ),
+				f.y
+			);
 		#elif defined( SHADOWMAP_TYPE_VSM )
 			shadow = VSMShadow( shadowMap, shadowCoord.xy, shadowCoord.z );
 		#else
@@ -3840,8 +3822,8 @@ void main() {
     window._perfMode=_savedPerf;
     this._pr=this.tranPr(_savedPerf);
     this.renderer.setPixelRatio(this._pr);
-    this.renderer.shadowMap.enabled=(_savedPerf!=="ultra");
-    this.renderer.shadowMap.type=io;this.renderer.outputColorSpace=Ut,this.renderer.toneMapping=xl,this.renderer.toneMappingExposure=1.12,this.renderer.setClearColor(Cs),this.scene.fog=new Na(Cs,150,560),this.scene.add(this.hemi=new Qh(15924223,6059612,_savedPerf==="ultra"?2.99:2.6)),this.sun=new nu(16773321,3.2),this.sun.castShadow=!0;const t=this._yeu?512:1024;this.sun.shadow.mapSize.set(t,t);if(_savedPerf==="ultra")this.sun.castShadow=!1;this.sun.shadow.normalBias=.045,this.sun.shadow.bias=-3e-4,this.scene.add(this.sun,this.sun.target),this.sky=this.createSky(),this.scene.add(this.sky),this.terrain(),this.village(),this.garden(),this.mathMeadow(),this.forest(),this.city(),this.tower(),this.westBank(),this.createPlayer(),this.createMilo(),this.createBridge(),this.scatter(),this.decorate(),this.createWorkstations(),this.scene.add(this.player,this.milo,this.bridge),this.mergeStatic(),this.player.position.set(-6,0,6),this.milo.position.set(-3,0,1.5),this.obstacles.push({x:-3,z:1.5,radius:.85}),this.observer=new ResizeObserver(()=>this.resize()),this.observer.observe(e.parentElement),this.resize();let n={x:0,y:0,btn:0,moved:!1,id:-1};e.addEventListener("contextmenu",r=>r.preventDefault());window.addEventListener("contextmenu",r=>{if(r.target.closest("#world,.game-shell,canvas"))r.preventDefault()});e.addEventListener("pointerdown",r=>{!this.active||this.paused||this._camOverride||(n={x:r.clientX,y:r.clientY,btn:r.button,moved:!1,id:r.pointerId},e.setPointerCapture(r.pointerId))}),e.addEventListener("pointermove",r=>{if(n.id!==r.pointerId||!this.active||this.paused||this._camOverride||_touchDist0>0)return;const s=r.clientX-n.x,a=r.clientY-n.y;Math.abs(s)+Math.abs(a)>2&&(n.moved=!0),this.yaw-=s*.006,this.pitch=fr.clamp(this.pitch+a*.003,.5,1.35),n.x=r.clientX,n.y=r.clientY}),e.addEventListener("pointerup",r=>{n.id===r.pointerId&&(!n.moved&&!this.paused&&!this._camOverride&&r.button!==2&&this.moveToScreen(r.clientX,r.clientY),n.id=-1)}),e.addEventListener("pointercancel",()=>{n.id=-1}),e.addEventListener("wheel",r=>{if(!this.active||this.paused||this._camOverride)return;r.preventDefault();const dw=Math.sign(r.deltaY)*Math.min(Math.abs(r.deltaY),70)*0.03;this.zoom(dw)},{passive:!1});
+    this.renderer.shadowMap.enabled=(_savedPerf!=="ultra");this.renderer.shadowMap.autoUpdate=!1;this.renderer.shadowMap.needsUpdate=!0;
+    this.renderer.shadowMap.type=_l;this.renderer.outputColorSpace=Ut,this.renderer.toneMapping=xl,this.renderer.toneMappingExposure=1.02,this.renderer.setClearColor(Cs),this.scene.fog=new Na(Cs,150,560),this.scene.add(this.hemi=new Qh(0xb8e0ff,0x607f6c,_savedPerf==="ultra"?2.55:1.85)),this.sun=new nu(0xffe7b3,3.45),this.sun.castShadow=!0;const t=this._yeu?512:1024;this.sun.shadow.mapSize.set(t,t);this.sun.shadow.intensity=0.82;if(_savedPerf==="ultra")this.sun.castShadow=!1;this.sun.shadow.normalBias=.035,this.sun.shadow.bias=-2e-4,this.scene.add(this.sun,this.sun.target),this.sky=this.createSky(),this.scene.add(this.sky),this.terrain(),this.village(),this.garden(),this.mathMeadow(),this.forest(),this.city(),this.tower(),this.westBank(),this.createPlayer(),this.createMilo(),this.createBridge(),this.scatter(),this.decorate(),this.createWorkstations(),this.scene.add(this.player,this.milo,this.bridge),this.mergeStatic(),this.player.position.set(-6,0,6),this.milo.position.set(-3,0,1.5),this.obstacles.push({x:-3,z:1.5,radius:.85}),this.observer=new ResizeObserver(()=>this.resize()),this.observer.observe(e.parentElement),this.resize();let n={x:0,y:0,btn:0,moved:!1,id:-1};e.addEventListener("contextmenu",r=>r.preventDefault());window.addEventListener("contextmenu",r=>{if(r.target.closest("#world,.game-shell,canvas"))r.preventDefault()});e.addEventListener("pointerdown",r=>{!this.active||this.paused||this._camOverride||(n={x:r.clientX,y:r.clientY,btn:r.button,moved:!1,id:r.pointerId},e.setPointerCapture(r.pointerId))}),e.addEventListener("pointermove",r=>{if(n.id!==r.pointerId||!this.active||this.paused||this._camOverride||_touchDist0>0)return;const s=r.clientX-n.x,a=r.clientY-n.y;Math.abs(s)+Math.abs(a)>2&&(n.moved=!0),this.yaw-=s*.006,this.pitch=fr.clamp(this.pitch+a*.003,.5,1.35),n.x=r.clientX,n.y=r.clientY}),e.addEventListener("pointerup",r=>{n.id===r.pointerId&&(!n.moved&&!this.paused&&!this._camOverride&&r.button!==2&&this.moveToScreen(r.clientX,r.clientY),n.id=-1)}),e.addEventListener("pointercancel",()=>{n.id=-1}),e.addEventListener("wheel",r=>{if(!this.active||this.paused||this._camOverride)return;r.preventDefault();const dw=Math.sign(r.deltaY)*Math.min(Math.abs(r.deltaY),70)*0.03;this.zoom(dw)},{passive:!1});
 let _touchDist0=0;
 e.addEventListener("touchstart",r=>{
   if(!this.active||this.paused||this._camOverride)return;
@@ -3983,6 +3965,7 @@ e.addEventListener("touchend",r=>{
       eng.clearInput(!0);eng.jumpVelocity=0;eng.player.position.set(+x,0,+z);
       const fh=eng.floorHeight();eng.player.position.y=fh;
       eng.wanted.copy(eng.player.position).setY(fh);eng.target.copy(eng.wanted);
+      eng.updateShadows(!0);
       eng._checkLand();
       if(eng.active){const nws=eng.nearWorkstation();if(nws?._ext)window._currentStation={_ext:nws._ext,type:nws.type,name:nws.name,hint:nws.hint,subs:[]}}
     },
@@ -4034,7 +4017,7 @@ e.addEventListener("touchend",r=>{
       const toLight=(typeof p.light==="number"&&Number.isFinite(p.light))?p.light:fromLight;
       if(dur<=0){
         u.top.value.copy(toTop);u.horizon.value.copy(toHor);eng.scene.fog.color.copy(toFog);
-        eng.renderer.setClearColor(toFog);eng._skyLight=toLight;eng.sun.intensity=eng._skyBaseSun*toLight,eng._hemi&&(eng._hemi.intensity=2.6*toLight);
+        eng.renderer.setClearColor(toFog);eng._skyLight=toLight;eng.sun.intensity=eng._skyBaseSun*toLight,eng._hemi&&(eng._hemi.intensity=(window._perfMode==="ultra"?2.55:1.85)*toLight);
         eng._skyAnim=null;
       }else{
         eng._skyAnim={t:0,dur,fromTop,fromHor,fromFog,fromLight,toTop,toHor,toFog,toLight};
@@ -4125,16 +4108,17 @@ e.addEventListener("touchend",r=>{
     }
   }
   setPerformanceMode(mode,tu){
-    if(!tu){try{localStorage.setItem("ivt_perf_tay","1")}catch(e){}this._bongThua=!1;this.renderer.shadowMap.autoUpdate=!0;this.renderer.shadowMap.needsUpdate=!0}
+    if(!tu){try{localStorage.setItem("ivt_perf_tay","1")}catch(e){}this._bongThua=!1;const t=this._yeu?512:1024;if(this.sun&&this.sun.shadow.mapSize.x!==t){this.sun.shadow.mapSize.set(t,t);if(this.sun.shadow.map){this.sun.shadow.map.dispose();this.sun.shadow.map=null}}}
     window._perfMode = mode;
     try{localStorage.setItem("ivt_perf_mode", mode);}catch(e){}
     this._pr=this.tranPr(mode);this._doNhanh=0;this._doCham=0;
     this.renderer.setPixelRatio(this._pr);
-    if(this.hemi)this.hemi.intensity=mode==="ultra"?2.99:2.6; // ultra không bóng: sáng thêm 15% cho đỡ phẳng
+    if(this.hemi)this.hemi.intensity=(mode==="ultra"?2.55:1.85)*(this._skyLight||1); // ultra không bóng: sáng thêm cho đỡ phẳng
     const prevShadows = this.sun ? this.sun.castShadow : (window._perfMode !== "ultra");
     const shadowsOn = (mode !== "ultra");
     this.renderer.shadowMap.enabled = shadowsOn;
     this.sun.castShadow = shadowsOn;
+    if(shadowsOn){this.renderer.shadowMap.autoUpdate=!1;this.renderer.shadowMap.needsUpdate=!0}
     if (shadowsOn !== prevShadows) {
       this.scene.traverse(obj=>{
         const m=obj.material;
@@ -4534,7 +4518,7 @@ nearMilo(){return Math.hypot(this.player.position.x-this.milo.position.x,this.pl
   this._pNDC.copy(e).project(this.camera);
   const n=this._cw||this.canvas.clientWidth,r=this._ch||this.canvas.clientHeight,s=(this._pNDC.x*.5+.5)*n,a=(-.5*this._pNDC.y+.5)*r;
   return{x:s,y:a,visible:this._pNDC.z>-1&&this._pNDC.z<1&&s>-40&&s<n+40&&a>-40&&a<r+40,distance:this.camera.position.distanceTo(e)}
-}get heading(){return this.yaw}updateShadows(){if(!this.sun.castShadow)return;const e=this.active?46:95;e!==this.shadowSize&&(this.shadowSize=e,Object.assign(this.sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:1,far:e*3.2}),this.sun.shadow.camera.updateProjectionMatrix()),this.sun.target.position.copy(this.target),this.sun.position.set(this.target.x-24,42,this.target.z+16)}animate=()=>{this.frame=requestAnimationFrame(this.animate);this.tuGiamTai();const e=Math.min(this.clock.getDelta(),.05);this.time+=e;if(this.powerAura){this.powerAura.rotation.y+=e*0.8;};
+}get heading(){return this.yaw}updateShadows(force=!1){if(!this.sun.castShadow){this._wasShadow=!1;return}const e=this.active?28:85;let dirty=force||!this._wasShadow;this._wasShadow=!0;if(e!==this.shadowSize){this.shadowSize=e;Object.assign(this.sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:1,far:Math.max(120,e*3.2)});this.sun.shadow.camera.updateProjectionMatrix();dirty=!0}if(!this._sunR){const lx=-24,ly=42,lz=16,ll=Math.hypot(lx,ly,lz);this._sunL=new F(lx/ll,ly/ll,lz/ll);this._sunR=new F(0,1,0).cross(this._sunL).normalize();this._sunU=new F().crossVectors(this._sunL,this._sunR);this._sunSnap=new F;this._lastShadowTgt=new F(1e9,0,1e9);this._lastCamPos=new F(1e9,0,1e9);this._lastPlrPos=new F(1e9,0,1e9)}const ms=this.sun.shadow.mapSize.x||1024,step=2*e/ms,rx=Math.round(this.target.dot(this._sunR)/step)*step,ry=Math.round(this.target.dot(this._sunU)/step)*step,rz=this.target.dot(this._sunL);this._sunSnap.set(0,0,0).addScaledVector(this._sunR,rx).addScaledVector(this._sunU,ry).addScaledVector(this._sunL,rz);this.sun.target.position.copy(this._sunSnap);this.sun.position.set(this._sunSnap.x-24,this._sunSnap.y+42,this._sunSnap.z+16);if(this._lastShadowTgt.distanceToSquared(this._sunSnap)>.25)dirty=!0;const moved=this._lastPlrPos.distanceToSquared(this.player.position)>1e-4||this._lastShadowTgt.distanceToSquared(this._sunSnap)>1e-6||this._lastCamPos.distanceToSquared(this.camera.position)>1e-4||this._bridgeAnim;this._bongDem=(this._bongDem||0)+1;const interval=this._bongThua?(moved?3:8):(moved?2:6);if(dirty||this._bongDem%interval===0){this.renderer.shadowMap.needsUpdate=!0;this._lastShadowTgt.copy(this._sunSnap);this._lastCamPos.copy(this.camera.position);this._lastPlrPos.copy(this.player.position)}}animate=()=>{this.frame=requestAnimationFrame(this.animate);this.tuGiamTai();const e=Math.min(this.clock.getDelta(),.05);this.time+=e;if(this.powerAura){this.powerAura.rotation.y+=e*0.8;};
 if(this.targetMarker&&this.targetMarker.visible){
   const tTime=this.time;
   const pulse=1+0.12*Math.sin(tTime*7);
@@ -4569,7 +4553,7 @@ if(this.masteredAuras&&this.masteredAuras.size>0){
       });
     }
   });
-};this.active&&!this.paused&&!this._camOverride&&this.movement(e),this.active&&(this._checkLand(),this.wanted.copy(this.player.position).setY(this.floorHeight())),!this.active&&(this.wanted.set(8,0,0),this.yaw+=e*.03);if(this._camOverride){this.camera.view?.enabled&&this.camera.clearViewOffset();try{this._camOverride(e,this.camera)}catch(err){console.error(err)}}else{this.target.lerp(this.wanted,1-Math.exp(-e*3));const t=1-Math.exp(-e*2.2),tDist=1-Math.exp(-e*5.5);this.viewDistance+=((this.active?this.distance:this.camera.aspect<.85?175:120)-this.viewDistance)*tDist,this.viewPitch+=((this.active?this.pitch:.72)-this.viewPitch)*t,this.viewShift+=((!this.active&&this.camera.aspect>1.25?.16:0)-this.viewShift)*t;const n=this._cw||this.canvas.clientWidth,r=this._ch||this.canvas.clientHeight;this.viewShift>.001?this.camera.setViewOffset(n,r,-this.viewShift*n,0,n,r):this.camera.view?.enabled&&this.camera.clearViewOffset();const s=this.viewDistance,a=this.viewPitch;this._camGoalPos.set(this.target.x+Math.sin(this.yaw)*Math.cos(a)*s,this.target.y+Math.sin(a)*s,this.target.z+Math.cos(this.yaw)*Math.cos(a)*s);this.camera.position.copy(this._camGoalPos);this.camera.lookAt(this.target);if(this._camReturn){this._camGoalQuat.copy(this.camera.quaternion);this._camReturn.t+=e;const u=Math.min(1,this._camReturn.t/this._camReturn.dur),al=u*u*(3-2*u);this.camera.position.copy(this._camReturn.fromPos).lerp(this._camGoalPos,al);this.camera.quaternion.copy(this._camReturn.fromQuat).slerp(this._camGoalQuat,al);if(u>=1)this._camReturn=null}}if(this._skyAnim){const sa=this._skyAnim;sa.t+=e;const u=sa.dur>0?Math.min(1,sa.t/sa.dur):1,uSky=this.sky.material.uniforms;uSky.top.value.lerpColors(sa.fromTop,sa.toTop,u);uSky.horizon.value.lerpColors(sa.fromHor,sa.toHor,u);this.scene.fog.color.lerpColors(sa.fromFog,sa.toFog,u);this.renderer.setClearColor(this.scene.fog.color);this._skyLight=sa.fromLight+(sa.toLight-sa.fromLight)*u;this.sun.intensity=this._skyBaseSun*this._skyLight,this._hemi&&(this._hemi.intensity=2.6*this._skyLight);if(u>=1)this._skyAnim=null}this.sky.position.copy(this.camera.position),this.updateShadows(),this.windmill.rotation.z-=e*.25;if(this._bridgeAnim){let ba=!1;for(const o of this.bridge.children)if(o.position.y>0){o.position.y=Math.max(0,o.position.y-e*5);o.position.y>0&&(ba=!0)}this._bridgeAnim=ba}for(let l=0;l<this.clouds.length;l++){const o=this.clouds[l];o.position.x+=e*.35,o.position.x>210&&(o.position.x=-190),o.position.y+=Math.sin(this.time*.2+l)*.002}for(let l=0;l<this.floaters.length;l++){const o=this.floaters[l];o.object.position.y=o.baseY+Math.sin(this.time*o.speed)*.25,o.object.rotation.y+=e*o.spin}this._miloBeacon&&(this._miloBeacon.position.y=3+Math.sin(this.time*2)*.15);for(let o=this.sparks.length-1;o>=0;o--){const l=this.sparks[o];l.life-=e,l.velocity.y-=e*6,l.mesh.position.addScaledVector(l.velocity,e),l.mesh.scale.setScalar(Math.max(0,l.life)),l.life<=0&&(this.scene.remove(l.mesh),l.mesh.geometry.dispose(),this.sparks.splice(o,1))}if(this._rippleInst&&Math.abs(this.target.x-7)<90){const dm=e*.25,el=this._rippleInst.instanceMatrix.array,rd=this._rippleData;for(let h=0;h<rd.length;h++){let z=rd[h].z+dm;z>43&&(z=-43);rd[h].z=z;el[h*16+14]=z}this._rippleInst.instanceMatrix.needsUpdate=!0}for(const fn of this._tickListeners)fn(e);if(this._bongThua&&(this._bongDem=(this._bongDem||0)+1)%2===0)this.renderer.shadowMap.needsUpdate=!0;this.renderer.render(this.scene,this.camera),this.onFrame?.(this.nearMilo(),this.player.position.x>12&&Math.abs(this.player.position.z)<4,1/Math.max(e,.001))};dispose(){cancelAnimationFrame(this.frame),this.observer.disconnect(),this.renderer.dispose()}}const Ga=()=>({version:1,xp:0,coins:0,bridge:0,questAccepted:!1,questComplete:!1,avatar:"girl",table:0,sound:!0,music:!1,combo:0,questionStats:{},review:[],started:!1,inventory:["item_pos"],equipped:{hat:"item_pos",tool:null,armor:null}}),Gn=(i,e=1e7)=>typeof i=="number"&&Number.isFinite(i)?Math.max(0,Math.min(e,Math.floor(i))):0;function Ym(i){
+};this.active&&!this.paused&&!this._camOverride&&this.movement(e),this.active&&(this._checkLand(),this.wanted.copy(this.player.position).setY(this.floorHeight())),!this.active&&(this.wanted.set(8,0,0),this.yaw+=e*.03);if(this._camOverride){this.camera.view?.enabled&&this.camera.clearViewOffset();try{this._camOverride(e,this.camera)}catch(err){console.error(err)}}else{this.target.lerp(this.wanted,1-Math.exp(-e*3));const t=1-Math.exp(-e*2.2),tDist=1-Math.exp(-e*5.5);this.viewDistance+=((this.active?this.distance:this.camera.aspect<.85?175:120)-this.viewDistance)*tDist,this.viewPitch+=((this.active?this.pitch:.72)-this.viewPitch)*t,this.viewShift+=((!this.active&&this.camera.aspect>1.25?.16:0)-this.viewShift)*t;const n=this._cw||this.canvas.clientWidth,r=this._ch||this.canvas.clientHeight;this.viewShift>.001?this.camera.setViewOffset(n,r,-this.viewShift*n,0,n,r):this.camera.view?.enabled&&this.camera.clearViewOffset();const s=this.viewDistance,a=this.viewPitch;this._camGoalPos.set(this.target.x+Math.sin(this.yaw)*Math.cos(a)*s,this.target.y+Math.sin(a)*s,this.target.z+Math.cos(this.yaw)*Math.cos(a)*s);this.camera.position.copy(this._camGoalPos);this.camera.lookAt(this.target);if(this._camReturn){this._camGoalQuat.copy(this.camera.quaternion);this._camReturn.t+=e;const u=Math.min(1,this._camReturn.t/this._camReturn.dur),al=u*u*(3-2*u);this.camera.position.copy(this._camReturn.fromPos).lerp(this._camGoalPos,al);this.camera.quaternion.copy(this._camReturn.fromQuat).slerp(this._camGoalQuat,al);if(u>=1)this._camReturn=null}}if(this._skyAnim){const sa=this._skyAnim;sa.t+=e;const u=sa.dur>0?Math.min(1,sa.t/sa.dur):1,uSky=this.sky.material.uniforms;uSky.top.value.lerpColors(sa.fromTop,sa.toTop,u);uSky.horizon.value.lerpColors(sa.fromHor,sa.toHor,u);this.scene.fog.color.lerpColors(sa.fromFog,sa.toFog,u);this.renderer.setClearColor(this.scene.fog.color);this._skyLight=sa.fromLight+(sa.toLight-sa.fromLight)*u;this.sun.intensity=this._skyBaseSun*this._skyLight,this._hemi&&(this._hemi.intensity=(window._perfMode==="ultra"?2.55:1.85)*this._skyLight);if(u>=1)this._skyAnim=null}this.sky.position.copy(this.camera.position),this.updateShadows(),this.windmill.rotation.z-=e*.25;if(this._bridgeAnim){let ba=!1;for(const o of this.bridge.children)if(o.position.y>0){o.position.y=Math.max(0,o.position.y-e*5);o.position.y>0&&(ba=!0)}this._bridgeAnim=ba}for(let l=0;l<this.clouds.length;l++){const o=this.clouds[l];o.position.x+=e*.35,o.position.x>210&&(o.position.x=-190),o.position.y+=Math.sin(this.time*.2+l)*.002}for(let l=0;l<this.floaters.length;l++){const o=this.floaters[l];o.object.position.y=o.baseY+Math.sin(this.time*o.speed)*.25,o.object.rotation.y+=e*o.spin}this._miloBeacon&&(this._miloBeacon.position.y=3+Math.sin(this.time*2)*.15);for(let o=this.sparks.length-1;o>=0;o--){const l=this.sparks[o];l.life-=e,l.velocity.y-=e*6,l.mesh.position.addScaledVector(l.velocity,e),l.mesh.scale.setScalar(Math.max(0,l.life)),l.life<=0&&(this.scene.remove(l.mesh),l.mesh.geometry.dispose(),this.sparks.splice(o,1))}if(this._rippleInst&&Math.abs(this.target.x-7)<90){const dm=e*.25,el=this._rippleInst.instanceMatrix.array,rd=this._rippleData;for(let h=0;h<rd.length;h++){let z=rd[h].z+dm;z>43&&(z=-43);rd[h].z=z;el[h*16+14]=z}this._rippleInst.instanceMatrix.needsUpdate=!0}for(const fn of this._tickListeners)fn(e);this.renderer.render(this.scene,this.camera),this.onFrame?.(this.nearMilo(),this.player.position.x>12&&Math.abs(this.player.position.z)<4,1/Math.max(e,.001))};dispose(){cancelAnimationFrame(this.frame),this.observer.disconnect(),this.renderer.dispose()}}const Ga=()=>({version:1,xp:0,coins:0,bridge:0,questAccepted:!1,questComplete:!1,avatar:"girl",table:0,sound:!0,music:!1,combo:0,questionStats:{},review:[],started:!1,inventory:["item_pos"],equipped:{hat:"item_pos",tool:null,armor:null}}),Gn=(i,e=1e7)=>typeof i=="number"&&Number.isFinite(i)?Math.max(0,Math.min(e,Math.floor(i))):0;function Ym(i){
   const e=Ga();
   if(!i)return e;
   try{

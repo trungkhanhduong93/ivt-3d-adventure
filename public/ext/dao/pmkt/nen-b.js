@@ -310,6 +310,9 @@ export function dungThapThanhPho(ivtx, nhom) {
   thanMesh.instanceMatrix.needsUpdate = true;
   xanhMesh.instanceMatrix.needsUpdate = true;
   timMesh.instanceMatrix.needsUpdate = true;
+  thanMesh.computeBoundingSphere();
+  xanhMesh.computeBoundingSphere();
+  timMesh.computeBoundingSphere();
   if (xanhMesh.instanceColor) xanhMesh.instanceColor.needsUpdate = true;
   if (timMesh.instanceColor) timMesh.instanceColor.needsUpdate = true;
   nhom.add(thanMesh, xanhMesh, timMesh);
@@ -402,10 +405,10 @@ export function dungDrone(ivtx, nhom) {
     { hinh: new T.BoxGeometry(1.85, 0.12, 0.18), ry: -Math.PI / 4, mau: 0x334155 },
   ]);
   const denGeo = gopHinh(T, [
-    { hinh: hinhVanh(T, 0.34, 0.06, 6, 10), x: 0.65, y: 0.08, z: 0.65, rx: Math.PI / 2, mau: 0xffffff },
-    { hinh: hinhVanh(T, 0.34, 0.06, 6, 10), x: -0.65, y: 0.08, z: 0.65, rx: Math.PI / 2, mau: 0xffffff },
-    { hinh: hinhVanh(T, 0.34, 0.06, 6, 10), x: 0.65, y: 0.08, z: -0.65, rx: Math.PI / 2, mau: 0xffffff },
-    { hinh: hinhVanh(T, 0.34, 0.06, 6, 10), x: -0.65, y: 0.08, z: -0.65, rx: Math.PI / 2, mau: 0xffffff },
+    { hinh: hinhVanh(T, 0.34, 0.06, 4, 5), x: 0.65, y: 0.08, z: 0.65, rx: Math.PI / 2, mau: 0xffffff },
+    { hinh: hinhVanh(T, 0.34, 0.06, 4, 5), x: -0.65, y: 0.08, z: 0.65, rx: Math.PI / 2, mau: 0xffffff },
+    { hinh: hinhVanh(T, 0.34, 0.06, 4, 5), x: 0.65, y: 0.08, z: -0.65, rx: Math.PI / 2, mau: 0xffffff },
+    { hinh: hinhVanh(T, 0.34, 0.06, 4, 5), x: -0.65, y: 0.08, z: -0.65, rx: Math.PI / 2, mau: 0xffffff },
     { hinh: new T.BoxGeometry(0.32, 0.18, 0.32), y: -0.22, mau: 0xffffff },
   ]);
 
@@ -440,6 +443,10 @@ export function dungDrone(ivtx, nhom) {
     denMesh.instanceMatrix.needsUpdate = true;
   };
   capNhat(0);
+  thanMesh.computeBoundingSphere();
+  denMesh.computeBoundingSphere();
+  if (thanMesh.boundingSphere) thanMesh.boundingSphere.radius += 24;
+  if (denMesh.boundingSphere) denMesh.boundingSphere.radius += 24;
 
   dangKy("PMKT", (_dt, t) => {
     capNhat(t);

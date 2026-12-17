@@ -278,7 +278,7 @@ export function dungHologram(ivtx, nhom) {
   ]);
   const khungVl = vatLieuPhatSang(T, 0x06b6d4, 0.7);
   const khungMesh = new T.InstancedMesh(khungGeo, khungVl, VI_TRI_HOLOGRAM.length);
-  khungMesh.frustumCulled = false;
+  khungMesh.frustumCulled = true;
   const tamGeo = new T.PlaneGeometry(3.3, 2.06);
   const manVl = [texA, texB].map(
     (tex) =>
@@ -325,6 +325,7 @@ export function dungHologram(ivtx, nhom) {
   deMesh.computeBoundingSphere();
   nhom.add(deMesh);
   tiaMesh.instanceMatrix.needsUpdate = true;
+  tiaMesh.computeBoundingSphere();
   nhom.add(tiaMesh);
   nhom.add(khungMesh);
 
@@ -341,6 +342,8 @@ export function dungHologram(ivtx, nhom) {
     khungMesh.instanceMatrix.needsUpdate = true;
   };
   capNhatHologram(0);
+  khungMesh.computeBoundingSphere();
+  if (khungMesh.boundingSphere) khungMesh.boundingSphere.radius += 1;
 
   dangKy("PMKT", (_dt, t) => {
     capNhatHologram(t);

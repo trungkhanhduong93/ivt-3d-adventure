@@ -85,7 +85,9 @@ function buildBadgeAtlasMesh(T, badges) {
     mesh.setMatrixAt(i, obj.matrix);
   }
   mesh.instanceMatrix.needsUpdate = true;
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
+  mesh.computeBoundingSphere();
+  if (mesh.boundingSphere) mesh.boundingSphere.radius += 3;
   return mesh;
 }
 

@@ -205,12 +205,13 @@ function taoBoBienNgoai(T, layYGoc) {
   );
   boMesh.receiveShadow = true;
 
-  const daMesh = lapVat(
-    T,
-    new T.DodecahedronGeometry(0.95, 0),
-    vatLieu(T, 0xb8b2a7, { nham: 0.92 }),
-    dsDa
-  );
+  const hinhDa = new T.DodecahedronGeometry(0.95, 0);
+  const vlDa = vatLieu(T, 0xb8b2a7, { nham: 0.92 });
+  const daMesh = new T.Group();
+  const dsDaAcc = dsDa.filter((p) => p.z >= -80);
+  const dsDaPmkt = dsDa.filter((p) => p.z < -80);
+  if (dsDaAcc.length) daMesh.add(lapVat(T, hinhDa, vlDa, dsDaAcc));
+  if (dsDaPmkt.length) daMesh.add(lapVat(T, hinhDa, vlDa, dsDaPmkt));
   return { boMesh, daMesh };
 }
 
@@ -329,7 +330,7 @@ function taoLuoiGonSong(T) {
 
   const taoMesh = (ds) => {
     const mesh = new T.InstancedMesh(hinh, vl, Math.max(1, ds.length));
-    mesh.frustumCulled = false;
+    mesh.frustumCulled = true;
     const obj = new T.Object3D();
     for (let i = 0; i < ds.length; i++) {
       const p = ds[i];
@@ -340,6 +341,8 @@ function taoLuoiGonSong(T) {
       mesh.setMatrixAt(i, obj.matrix);
     }
     mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    if (ds.length > 0 && mesh.boundingSphere) mesh.boundingSphere.radius += 1.5;
     return { mesh, ds };
   };
 
@@ -357,16 +360,16 @@ function tao6Phao(T) {
   ];
 
   const phan = [
-    { hinh: hinhTien(T, [[0, -0.25], [1.05, -0.22], [1.12, 0.08], [0.85, 0.22], [0.45, 0.22], [0, 0.22]], 10), mau: 0xb91c1c },
-    { hinh: new T.CylinderGeometry(0.4, 0.52, 0.22, 8), x: 0, y: 0.32, z: 0, mau: 0xfef3c7 },
-    { hinh: new T.CylinderGeometry(0.16, 0.28, 0.72, 8), x: 0, y: 0.78, z: 0, mau: 0xfef3c7 },
-    { hinh: new T.CylinderGeometry(0.24, 0.24, 0.16, 8), x: 0, y: 1.18, z: 0, mau: 0xb91c1c },
-    { hinh: new T.SphereGeometry(0.2, 6, 4), x: 0, y: 1.4, z: 0, mau: 0xf59e0b },
+    { hinh: hinhTien(T, [[0, -0.25], [1.05, -0.22], [1.12, 0.08], [0.85, 0.22], [0.45, 0.22], [0, 0.22]], 6), mau: 0xb91c1c },
+    { hinh: new T.CylinderGeometry(0.4, 0.52, 0.22, 6), x: 0, y: 0.32, z: 0, mau: 0xfef3c7 },
+    { hinh: new T.CylinderGeometry(0.16, 0.28, 0.72, 6), x: 0, y: 0.78, z: 0, mau: 0xfef3c7 },
+    { hinh: new T.CylinderGeometry(0.24, 0.24, 0.16, 6), x: 0, y: 1.18, z: 0, mau: 0xb91c1c },
+    { hinh: new T.SphereGeometry(0.2, 5, 3), x: 0, y: 1.4, z: 0, mau: 0xf59e0b },
   ];
   const geo = gopHinh(T, phan);
   const vl = vatLieu(T, null, { nham: 0.55, kimLoai: 0.15 });
   const mesh = new T.InstancedMesh(geo, vl, viTri.length);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
 
   const obj = new T.Object3D();
   const datViTri = (t) => {
@@ -382,6 +385,8 @@ function tao6Phao(T) {
     mesh.instanceMatrix.needsUpdate = true;
   };
   datViTri(0);
+  mesh.computeBoundingSphere();
+  if (mesh.boundingSphere) mesh.boundingSphere.radius += 1;
 
   return { mesh, datViTri };
 }

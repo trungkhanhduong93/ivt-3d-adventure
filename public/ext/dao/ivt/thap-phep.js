@@ -772,7 +772,7 @@ export function dungThapPhep(ivtx, nhom) {
   // 5. 8 cuon sach bay quanh dinh (InstancedMesh, quy dao nhap nho)
   const soSach = 8;
   const meshSach = new T.InstancedMesh(taoHinhSach(T), vatLieu(T, null, { nham: 0.65 }), soSach);
-  meshSach.frustumCulled = false;
+  meshSach.frustumCulled = true;
   nhom.add(meshSach);
   const dummySach = new T.Object3D();
   const capNhatSach = (t) => {
@@ -793,6 +793,8 @@ export function dungThapPhep(ivtx, nhom) {
     meshSach.instanceMatrix.needsUpdate = true;
   };
   capNhatSach(0);
+  meshSach.computeBoundingSphere();
+  if (meshSach.boundingSphere) meshSach.boundingSphere.radius += 2;
 
   // 6. Cot sang manh tim trong suot tu dinh chieu len troi (cao 30, mo dan)
   const vlCotSang = new T.MeshBasicMaterial({

@@ -335,7 +335,7 @@ function taoDomDom(T, nhom, rnd) {
   const hinh = new T.OctahedronGeometry(0.14, 0);
   const vl = vatLieuPhatSang(T, 0xd9ff26, 1.8);
   const mesh = new T.InstancedMesh(hinh, vl, so);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
 
   const gocHat = [];
   const obj = new T.Object3D();
@@ -357,6 +357,8 @@ function taoDomDom(T, nhom, rnd) {
     mesh.setMatrixAt(i, obj.matrix);
   }
   mesh.instanceMatrix.needsUpdate = true;
+  mesh.computeBoundingSphere();
+  if (mesh.boundingSphere) mesh.boundingSphere.radius += 2;
 
   const capNhatHienThi = () => {
     mesh.visible = !laCheDoUltra();
