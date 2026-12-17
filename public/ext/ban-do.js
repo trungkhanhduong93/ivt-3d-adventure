@@ -7,10 +7,10 @@ export const DAO = {
   PMKT: { ten: "Đảo Máy Chủ PMKT", minX: 145, maxX: 255, minZ: -200, maxZ: -110, ben: [175, -118] },
 };
 
-// Cầu: dải đất đi được nối hai đảo, rào đặt ở đầu cầu phía đảo đến.
+// Cầu: dải đất đi được nối hai đảo. Mỗi đầu một rào hỏi đề đảo phía đó: rao ở đầu đảo đến, raoTu ở đầu đảo đi.
 export const CAU = [
-  { id: "cau-ivt-acc", tu: "IVT", den: "ACC", minX: 70, maxX: 130, minZ: -2, maxZ: 2, rao: [126, 0] },
-  { id: "cau-acc-pmkt", tu: "ACC", den: "PMKT", minX: 198, maxX: 202, minZ: -110, maxZ: -50, rao: [200, -106] },
+  { id: "cau-ivt-acc", tu: "IVT", den: "ACC", minX: 70, maxX: 130, minZ: -2, maxZ: 2, rao: [126, 0], raoTu: [73, 0] },
+  { id: "cau-acc-pmkt", tu: "ACC", den: "PMKT", minX: 198, maxX: 202, minZ: -110, maxZ: -50, rao: [200, -106], raoTu: [200, -53] },
 ];
 
 // Cột mốc từng ngày học: [x, z].

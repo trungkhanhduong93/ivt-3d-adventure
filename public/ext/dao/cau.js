@@ -1,4 +1,4 @@
-import { CAU, DAO } from "../ban-do.js";
+import { CAU, DAO, daoTai } from "../ban-do.js";
 import { vatLieu, vatLieuPhatSang } from "./chung/vat-lieu.js";
 import { gopHinh, hinhOng, hinhTien, hinhVanh } from "./chung/hinh.js";
 import { quangSang } from "./chung/quang-sang.js";
@@ -411,8 +411,8 @@ function buildCauAnhSang(T, c, ivtx) {
 
 export function buildCau(ivtx) {
   const T = ivtx.THREE;
-  const barriers = new Map();
-  const opened = new Set();
+  const dauCau = []; // mỗi cầu 2 đầu: { c, pm, x, z, stationId, raoObj, lockGroup, obsId, mo }
+  const daCoDat = new Set();
   const bridges = {};
   const animList = [];
 
@@ -421,32 +421,30 @@ export function buildCau(ivtx) {
     const cauData = isX ? buildCauTreo(T, c, ivtx) : buildCauAnhSang(T, c, ivtx);
     ivtx.scene.add(cauData.group);
 
-    const chuBien = c.tu === "IVT" ? "Xong ngày 9 để mở" : "Xong ngày 16 để mở";
-    const { group: raoObj, lockGroup } = makeBarrierMesh(T, isX, chuBien);
-    const stationId = `rao-${c.id}`;
-    const obsId = ivtx.addObstacle({ x: c.rao[0], z: c.rao[1], radius: 2.2 });
-    barriers.set(c.id, { stationId, raoObj, lockGroup, obsId });
-
-    ivtx.addStation({
-      id: stationId,
-      land: c.den,
-      label: "Cầu đang đóng",
-      x: c.rao[0],
-      z: c.rao[1],
-      radius: 5,
-      object3d: raoObj,
-      onInteract() {
-        ivtx.toast(`Xong ngày cuối của ${DAO[c.tu].ten} để mở cầu, hoặc chọn đảo ở màn chọn phần mềm`);
-      },
-    });
+    for (const [pm, [x, z]] of [[c.tu, c.raoTu], [c.den, c.rao]]) {
+      const { group: raoObj, lockGroup } = makeBarrierMesh(T, isX, "Trả lời 5 câu để qua");
+      const d = { c, pm, x, z, stationId: `rao-${c.id}-${pm}`, raoObj, lockGroup, obsId: null, mo: false };
+      dauCau.push(d);
+      ivtx.addStation({
+        id: d.stationId,
+        land: pm,
+        label: "Cầu đang đóng",
+        x,
+        z,
+        radius: 5,
+        object3d: raoObj,
+        onInteract() {
+          document.dispatchEvent(new CustomEvent("ivtx:hoi-dau-cau", { detail: { tu: c.tu, den: c.den, pm, x, z } }));
+        },
+      });
+    }
 
     bridges[c.id] = {
       id: c.id,
-      rao: raoObj,
       datDen: cauData.datDen,
       soDoan: cauData.soDoan,
     };
-    animList.push({ c, cauData, raoObj, lockGroup });
+    animList.push({ c, cauData });
   }
 
   document.addEventListener("ivtx:perf", (e) => {
@@ -459,32 +457,44 @@ export function buildCau(ivtx) {
     const pz = ivtx.player.position.z;
     const ultra = ivtx.perf() === "ultra";
     for (const item of animList) {
-      const { c, cauData, lockGroup } = item;
+      const { c, cauData } = item;
       const near =
         px >= c.minX - 45 &&
         px <= c.maxX + 45 &&
         pz >= c.minZ - 45 &&
         pz <= c.maxZ + 45;
-      if (!near) continue;
-      if (!opened.has(c.id)) {
-        lockGroup.rotation.y += dt * 1.1;
+      if (near && !ultra) cauData.capNhat(dt);
+    }
+    // Rào một chiều: chỉ chặn người đang đứng trên đảo phía đầu đó, từ cầu đi vào đảo thì không chặn.
+    const dao = daoTai(px, pz);
+    for (const d of dauCau) {
+      if (d.mo) continue;
+      d.lockGroup.rotation.y += dt * 1.1;
+      const chan = dao === d.pm;
+      if (chan && !d.obsId) d.obsId = ivtx.addObstacle({ x: d.x, z: d.z, radius: 2.2 });
+      if (!chan && d.obsId) {
+        ivtx.removeObstacle(d.obsId);
+        d.obsId = null;
       }
-      if (!ultra) cauData.capNhat(dt);
     }
   });
 
+  // detail: { tu, den, pm } — pm là đảo phía đầu cầu được mở, thiếu thì là đầu đảo đi.
   document.addEventListener("ivtx:mo-cau", (e) => {
-    const { tu, den } = e.detail || {};
-    const c = CAU.find((item) => item.tu === tu && item.den === den);
-    if (!c || opened.has(c.id)) return;
-    opened.add(c.id);
+    const { tu, den, pm = tu } = e.detail || {};
+    const d = dauCau.find((item) => item.c.tu === tu && item.c.den === den && item.pm === pm);
+    if (!d || d.mo) return;
+    d.mo = true;
+    const c = d.c;
+    ivtx.removeStation(d.stationId);
+    if (d.obsId) ivtx.removeObstacle(d.obsId);
+    d.obsId = null;
 
-    const info = barriers.get(c.id);
-    if (info) {
-      ivtx.removeStation(info.stationId);
-      ivtx.removeObstacle(info.obsId);
+    if (daCoDat.has(c.id)) {
+      d.raoObj.removeFromParent();
+      return;
     }
-
+    daCoDat.add(c.id);
     ivtx.addLand({
       id: c.id,
       minX: c.tu === "IVT" ? c.minX - 3 : c.minX,
@@ -500,14 +510,14 @@ export function buildCau(ivtx) {
     const daCoCo = Boolean(ivtx.save.get()?.[flagKey]);
 
     if (!dangChoi || daCoCo) {
-      info?.raoObj.removeFromParent();
+      d.raoObj.removeFromParent();
       if (b) {
         for (let i = 0; i < b.soDoan; i++) b.datDen(i, true);
       }
       return;
     }
 
-    chayCanhMoCau(ivtx, { c, bridge: b, raoObj: info?.raoObj, flagKey });
+    chayCanhMoCau(ivtx, { c: { ...c, rao: [d.x, d.z] }, bridge: b, raoObj: d.raoObj, flagKey });
   });
 
   return bridges;

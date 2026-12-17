@@ -58,6 +58,13 @@ export function ghiThi(pm, phan_tram) {
 
 export function xoa() { bo = rong(); window.IVTX.save.set(bo); document.dispatchEvent(new CustomEvent("ivtx:tien-do", { detail: { id: null, dung: false } })); }
 
+// Đầu cầu đã qua bài hỏi, khoá "cau-ivt-acc-IVT".
+export const daQuaCau = (khoa) => !!lay().qua_cau?.[khoa];
+export function ghiQuaCau(khoa) {
+  (lay().qua_cau ||= {})[khoa] = true;
+  luu();
+}
+
 // Thú đã thu phục: id thú trong thu.json ("IVT-1-1") hoặc mã trùm ("trum-IVT").
 export const daThuPhuc = (id) => !!lay().thu_phuc?.[id];
 export function ghiThuPhuc(id) {
