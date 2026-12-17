@@ -65,6 +65,7 @@ NGHIỆM THU
 ## Trum chốt 17/12/2026
 
 - Máy yếu vẫn phải giữ đồ họa cao: không bớt thú (giữ 8 con), không tắt bóng, không hạ hình dáng, màu.
+  Được: thú đứng xa vẽ bản nhẹ (ít tam giác), đứng gần giữ hình đầy đủ (Trum duyệt 17/12/2026).
   Chỉ tối ưu cách vẽ: gộp lưới, InstancedMesh, dịch shader trước, bỏ tính cử động vật ngoài tầm nhìn, vẽ bóng thưa hơn.
 - Chỉ kiểm trên giao diện web. Không thử app, MuMu, điện thoại thật; điện thoại đo bằng giả lập trong trình duyệt.
 - Máy dev (AMD Radeon 610M, card onboard) là một máy yếu thật: đo trước khi sửa đạt 43–46 fps khi đi bộ, lần đầu sang IVT khựng 811 ms.
