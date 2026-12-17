@@ -5,6 +5,7 @@ import { lay, ngayDangHoc, tongVoucher, trangThai } from "../tien-do.js";
 import { dangKyPhim, moMan, napCss, phatAm } from "./goc.js";
 import { moBanDoLon } from "./ban-do-lon.js";
 import { moSoTay } from "./so-tay.js";
+import { moTuiThu } from "./tui-thu.js";
 
 export function khoiTaoHud(ivtx) {
   napCss();
@@ -73,7 +74,14 @@ export function khoiTaoHud(ivtx) {
   btnSoTay.innerHTML = `<span>Sổ tay</span><kbd>J</kbd>`;
   btnSoTay.onclick = () => moSoTay();
 
-  actions.append(btnDt, btnBanDo, btnSoTay);
+  const btnTuiThu = document.createElement("button");
+  btnTuiThu.type = "button";
+  btnTuiThu.className = "ivtx-hud-btn";
+  btnTuiThu.dataset.ivtxBtn = "tui-thu";
+  btnTuiThu.innerHTML = `<span>Túi thú</span><kbd>B</kbd>`;
+  btnTuiThu.onclick = () => moTuiThu();
+
+  actions.append(btnDt, btnBanDo, btnSoTay, btnTuiThu);
   root.append(info, actions);
   document.body.appendChild(root);
 
@@ -358,5 +366,6 @@ export function khoiTaoHud(ivtx) {
 
   dangKyPhim("m", () => moBanDoLon());
   dangKyPhim("j", () => moSoTay());
+  dangKyPhim("b", () => moTuiThu());
   dangKyPhim("p", ngheGoi);
 }

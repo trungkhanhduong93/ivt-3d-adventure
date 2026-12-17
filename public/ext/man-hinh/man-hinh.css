@@ -957,3 +957,117 @@ body.ivtx-overlay-open #interact {
     padding-right: 0;
   }
 }
+
+/* Màn Túi thú */
+.ivtx-tui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ivtx-tui-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--paper, #fffcf0);
+  border: 1.5px solid var(--line, #dce4d5);
+}
+
+.ivtx-tui-card.dang-mang {
+  border: 2px solid var(--ink, #194f42);
+  background: #f2fbf5;
+  box-shadow: 0 6px 18px rgba(25, 79, 66, 0.14);
+}
+
+.ivtx-tui-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ivtx-tui-he {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted, #5f7867);
+}
+
+.ivtx-tui-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #7c3aed;
+}
+
+.ivtx-tui-dot.he-dat { background: #b45309; }
+.ivtx-tui-dot.he-nuoc { background: #0284c7; }
+.ivtx-tui-dot.he-lua { background: #dc2626; }
+.ivtx-tui-dot.he-gio { background: #059669; }
+.ivtx-tui-dot.he-tong { background: #7c3aed; }
+
+.ivtx-tui-ten {
+  font-family: var(--font-display, "Baloo 2", Nunito, sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink, #194f42);
+  word-break: break-word;
+}
+
+.ivtx-tui-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ivtx-tui-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--paper-2, #f2f3e6);
+  color: var(--ink, #194f42);
+  border: 1px solid var(--line, #dce4d5);
+}
+
+.ivtx-tui-chip.trum {
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  color: #78350f;
+  border-color: #d97706;
+}
+
+.ivtx-tui-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 44px;
+}
+
+.ivtx-tui-empty {
+  margin: 0;
+  padding: 22px 16px;
+  border-radius: 16px;
+  background: var(--paper-2, #f2f3e6);
+  border: 1px solid var(--line, #e2e6d4);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted, #5f7867);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .ivtx-tui-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

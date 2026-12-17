@@ -225,6 +225,10 @@ document.addEventListener(
         e.preventDefault();
         e.stopImmediatePropagation();
         dongMan("so-tay");
+      } else if (manHienTai.id === "tui-thu" && e.key.toLowerCase() === "b") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        dongMan("tui-thu");
       }
       return;
     }
