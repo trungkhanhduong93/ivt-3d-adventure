@@ -85,3 +85,9 @@ NGHIỆM THU
 - build và 10 bộ kiem_* xanh trên 27f0491, kể cả canh, tong 6/6, do_hoa --kiem, muot.
 - Còn nợ: lần đầu sang IVT máy yếu còn 297 ms (đích < 200); ACC khựng 600 ms khi tuGiamTai đổi sang ultra (dịch lại shader); máy yếu đi bộ 16-20 fps (đích 40). Chỗ tốn còn lại: updateMatrixWorld, cập nhật bóng mỗi khung (thử vẽ bóng thưa hơn), getProgramInfoLog.
 - Số đo MY25 chỉ một lần lúc máy tải cao, cần đo lại trước khi sửa tiếp.
+
+## Tiến độ 17/12/2026 tối (bản a8fa967)
+
+- Xong MY26 (so-do-MY26.md): bỏ tự sang ultra, máy chậm vẽ bóng 2 khung một lần, cỡ 512; tắt checkShaderErrors; không hạ độ nét lúc vừa sang đảo.
+  Máy dev (hồ sơ khoe): ACC khựng 106.5 ms (trước 600 ms), đi 52/56/60 fps. Đích fps đo trên máy dev thật (Trum chốt 17/12), hồ sơ chậm 4 lần chỉ để so.
+- Còn nợ: lần đầu sang IVT trên máy dev 370 ms (trung vị 3 lần), đích < 200. Thủ phạm là phần vẽ giao diện HUD, không phải thú (so-do-MY27.md mục 2).
