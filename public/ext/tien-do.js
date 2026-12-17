@@ -72,3 +72,11 @@ export function ghiThuPhuc(id) {
   luu();
   document.dispatchEvent(new CustomEvent("ivtx:thu-phuc", { detail: { id } }));
 }
+
+// Pet đang mang theo: id thú đã thu phục, null khi cất vào túi.
+export const petDangMang = () => lay().pet ?? null;
+export function ghiPetMang(id) {
+  lay().pet = id;
+  luu();
+  document.dispatchEvent(new CustomEvent("ivtx:pet", { detail: { id } }));
+}
