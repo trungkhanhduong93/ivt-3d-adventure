@@ -1,15 +1,45 @@
 import * as T from "../lib/three/three.module.js";
 import { dungThu } from "../quai/hinh.js";
 
+function apShaderPixel(nhom) {
+  nhom.traverse((o) => {
+    if (!o.isMesh || !o.material) return;
+    const ds = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of ds) {
+      if (m.userData?._pixelDone) continue;
+      m.userData = { ...m.userData, _pixelDone: true };
+      const truoc = m.onBeforeCompile;
+      m.onBeforeCompile = function (shader, r) {
+        if (typeof truoc === "function") truoc.call(this, shader, r);
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `outgoingLight = max(mix(vec3(dot(outgoingLight, vec3(0.299, 0.587, 0.114))), outgoingLight, 1.25), 0.0);
+          { float l = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);
+            if (l > 0.0) { float s = pow(l, 1.0 / 2.2); float q = floor(s * 6.0 + 0.5) / 6.0;
+              outgoingLight *= pow(q, 2.2) / l; } }
+          #include <opaque_fragment>`
+        );
+      };
+      const khoaCu = m.customProgramCacheKey;
+      m.customProgramCacheKey = function () {
+        return (typeof khoaCu === "function" ? khoaCu.call(this) : "") + "|pixel6";
+      };
+      m.needsUpdate = true;
+    }
+  });
+}
+
 export function moKhungThu(ivtx, thu, cha) {
   if (!T?.WebGLRenderer || !cha) return () => {};
 
+  const laPixel = /[?&]pixel=1/.test(location.search);
   const canvas = document.createElement("canvas");
   canvas.className = "quai-canvas";
+  if (laPixel) canvas.style.imageRendering = "pixelated";
   cha.appendChild(canvas);
 
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !laPixel, alpha: true });
+  renderer.setPixelRatio(laPixel ? 1 / 3 : Math.min(window.devicePixelRatio || 1, 2));
 
   const rong = Math.max(cha.clientWidth || 0, 120);
   const cao = Math.max(cha.clientHeight || 0, 120);
@@ -26,6 +56,7 @@ export function moKhungThu(ivtx, thu, cha) {
   scene.add(denChinh);
 
   const nhom = dungThu(T, thu?.mau);
+  if (laPixel) apShaderPixel(nhom);
   scene.add(nhom);
 
   let daDong = false;
@@ -52,6 +83,7 @@ export function moKhungThu(ivtx, thu, cha) {
       return;
     }
     if (daDong) return;
+    if (laPixel) apShaderPixel(nhom);
     const gocQuay = nhom.rotation.y;
     nhom.rotation.y = 0;
     nhom.updateMatrixWorld(true);
