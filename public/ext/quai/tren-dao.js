@@ -14,6 +14,19 @@ const TOC_DO_DI = 0.5;
 const BAN_KINH_DI = 2.2;
 const BAN_KINH_TRAM = 3.5;
 const TAM_NHIN_TRUM = 15;
+// Cao trên đảo: hạng D bằng nhân vật (2.2), mỗi hạng sau to hơn hạng trước 25%.
+// Bạch Trạch Kim Giáp (trum-TONG) tính trên trùm một bậc.
+const CAO_NHAN_VAT = 2.2;
+const BUOC_HANG = 1.25;
+const BAC_HANG = { D: 0, C: 1, B: 2, A: 3, S: 4, TRUM: 5, TONG: 6 };
+
+function bacCua(mau) {
+  if (mau === "trum-TONG") return BAC_HANG.TONG;
+  if (mau.startsWith("trum-")) return BAC_HANG.TRUM;
+  return BAC_HANG[mau.split("-")[1]] ?? 0;
+}
+
+const caoTrenDao = (mau) => CAO_NHAN_VAT * BUOC_HANG ** bacCua(mau);
 
 function hopLeTrenDao(pm, x, z) {
   if (daoTai(x, z) !== pm) return false;
@@ -130,7 +143,7 @@ window.IVTX?.ready(async (ivtx) => {
       x: c.nhaX,
       z: c.nhaZ,
       object3d: null,
-      radius: BAN_KINH_TRAM,
+      radius: Math.max(BAN_KINH_TRAM, caoTrenDao(c.mau) * 0.6 + 1.5), // con to thì vòng bấm rộng theo
       async onInteract() {
         if (dangChay || dangMoHop()) return;
         dangChay = true;
@@ -189,6 +202,7 @@ window.IVTX?.ready(async (ivtx) => {
     if (c.nhom) return;
     if (!c.daSoat) tranhVatCan(c);
     const con = dungThanThu(T, c.mau);
+    con.scale.setScalar(caoTrenDao(c.mau) / (con.userData.cao || 1));
     const nhom = new T.Group();
     nhom.name = `quai_${c.id}`;
     nhom.position.set(c.x, c.y, c.z);

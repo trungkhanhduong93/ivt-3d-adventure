@@ -31,9 +31,11 @@ export function dungThanThu(T, ma) {
   const boVL = taoBoVatLieu(T);
   const dsDong = [];
   mau.dung(T, goc, boVL, dsDong);
+  const hop = new T.Box3().setFromObject(goc);
+  goc.userData.cao = hop.max.y; // tren-dao.js phong co theo hang
+  goc.userData.ngang = Math.max(hop.max.x - hop.min.x, hop.max.z - hop.min.z);
   if (mau.hang !== "S" && mau.hang !== "TRUM") return dongGoiThu(T, goc, dsDong, boVL);
   // Hang S, trum: gan hieu ung nang luong theo he, co theo khung than
-  const hop = new T.Box3().setFromObject(goc);
   const H = Math.max(1, hop.max.y);
   const R = Math.min(1.6, Math.max(0.7, Math.max(hop.max.x - hop.min.x, hop.max.z - hop.min.z) * 0.42));
   const nangLuong = new T.Group();
