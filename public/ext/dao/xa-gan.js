@@ -58,13 +58,20 @@ function damBaoNghePerf() {
   });
 }
 
+export function dangHien(dao) {
+  for (let i = 0; i < danhSach.length; i++) {
+    if (danhSach[i].dao === dao) return danhSach[i].nhom.visible;
+  }
+  return true;
+}
+
 export function theoDoiXa(ivtx, dao, nhom) {
   const vung = DAO[dao];
   if (!ivtx || !vung || !nhom) return;
   ivtxChinh = ivtx;
   damBaoNghePerf();
 
-  const muc = { vung, nhom };
+  const muc = { dao, vung, nhom };
   danhSach.push(muc);
 
   const nguong = layNguong(ivtx);

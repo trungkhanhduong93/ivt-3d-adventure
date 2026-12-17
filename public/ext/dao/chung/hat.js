@@ -58,7 +58,7 @@ export function taoHat(ivtx, cauHinh = {}) {
   });
 
   function capNhat(dt) {
-    if (!dangBat || laUltra) return;
+    if (!dangBat || laUltra || !group.visible) return;
     const buoc = Math.min(dt, 0.1);
 
     for (let i = 0; i < so; i++) {

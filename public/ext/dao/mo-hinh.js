@@ -1,4 +1,5 @@
 import { DAO, MOC, DAI_SAT_HACH, TONG_DAI, THU_TU } from "../ban-do.js";
+import { mergeGeometries } from "../lib/three/utils/BufferGeometryUtils.js";
 
 const PM_COLOR = { IVT: 0x0284c7, ACC: 0x059669, PMKT: 0x4f46e5 };
 const PM_HEX = { IVT: "#0284c7", ACC: "#059669", PMKT: "#4f46e5" };
@@ -47,19 +48,30 @@ export function buildMoHinh(ivtx) {
   const goldMat = new T.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35 });
   const stoneMat = new T.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.7 });
 
+  const obj = new T.Object3D();
+
   for (const pm of THU_TU) {
     const pmMat = new T.MeshStandardMaterial({ color: PM_COLOR[pm], roughness: 0.55 });
     const hex = PM_HEX[pm];
     const root = new T.Group();
 
-    // Cot moc theo ngay
-    for (const [so, [x, z]] of Object.entries(MOC[pm])) {
-      const p = new T.Mesh(pillarGeo, pmMat);
-      p.position.set(x, 0.75, z);
+    // Cot moc theo ngay (gop InstancedMesh giu 100% cot o moi che do)
+    const mocEntries = Object.entries(MOC[pm]);
+    const pillars = new T.InstancedMesh(pillarGeo, pmMat, mocEntries.length);
+    for (let i = 0; i < mocEntries.length; i++) {
+      const [so, [x, z]] = mocEntries[i];
+      obj.position.set(x, 0.75, z);
+      obj.rotation.set(0, 0, 0);
+      obj.scale.set(1, 1, 1);
+      obj.updateMatrix();
+      pillars.setMatrixAt(i, obj.matrix);
       const sp = makeBadgeSprite(T, `${so}`, hex, 128, 96, 1.15, 0.85);
       sp.position.set(x, 2.05, z);
-      root.add(p, sp);
+      root.add(sp);
     }
+    pillars.instanceMatrix.needsUpdate = true;
+    pillars.computeBoundingSphere();
+    root.add(pillars);
 
     // Dai Sat Hach
     const [dx, dz] = DAI_SAT_HACH[pm];
@@ -85,17 +97,17 @@ export function buildMoHinh(ivtx) {
     tsp.position.set(tx, 3.25, tz);
     root.add(booth, glass, roof, tsp);
 
-    // Ben tau
+    // Ben tau (gop san + 2 coc thanh 1 luoi)
     const [bx, bz] = DAO[pm].ben;
-    const dock = new T.Mesh(dockGeo, woodMat);
-    dock.position.set(bx, 0.03, bz);
-    const p1 = new T.Mesh(postGeo, woodMat);
-    p1.position.set(bx - 1.3, 0.6, bz - 0.9);
-    const p2 = new T.Mesh(postGeo, woodMat);
-    p2.position.set(bx + 1.3, 0.6, bz - 0.9);
+    const dockMerged = mergeGeometries([
+      dockGeo.clone().translate(bx, 0.03, bz),
+      postGeo.clone().translate(bx - 1.3, 0.6, bz - 0.9),
+      postGeo.clone().translate(bx + 1.3, 0.6, bz - 0.9),
+    ]);
+    const dockMesh = new T.Mesh(dockMerged, woodMat);
     const bsp = makeBadgeSprite(T, "Bến Tàu", "#92400e", 224, 84, 2.1, 0.8);
     bsp.position.set(bx, 1.9, bz);
-    root.add(dock, p1, p2, bsp);
+    root.add(dockMesh, bsp);
 
     ivtx.scene.add(root);
     const moc = Object.values(MOC[pm]);

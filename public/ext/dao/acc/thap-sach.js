@@ -100,18 +100,8 @@ export function dungThapSach(ivtx, nhom) {
     datLech(0.7, 0.28, 0, 1.38, 0.12, 1.66, 0xfef9eb, 0.34);
     datLech(0, 0.04, 0, 0.28, 0.14, 1.82, 0xf59e0b, 0);
 
-    // Trang giay bay phap phoi (dong)
-    const cumTrang = new T.Group();
-    cumTrang.position.set(cfg.x, topY + 0.32, cfg.z);
-    cumTrang.rotation.y = topRy;
-    const vlTrang = vatLieu(T, 0xfef9eb, { nham: 0.7 });
-    const hinhTrang = new T.BoxGeometry(1.18, 0.03, 1.48);
-    hinhTrang.translate(0.59, 0, 0);
-    const la1 = new T.Mesh(hinhTrang, vlTrang);
-    const la2 = new T.Mesh(hinhTrang, vlTrang);
-    cumTrang.add(la1, la2);
-    nhom.add(cumTrang);
-    trangBay.push({ la1, la2, pha: t * 1.9 });
+    // Trang giay bay phap phoi (gop InstancedMesh)
+    trangBay.push({ x: cfg.x, y: topY + 0.32, z: cfg.z, ry: topRy, pha: t * 1.9 });
   }
 
   const hinhThap = gopHinh(T, dsTinh);
@@ -119,6 +109,30 @@ export function dungThapSach(ivtx, nhom) {
   meshThap.castShadow = true;
   meshThap.receiveShadow = true;
   nhom.add(meshThap);
+
+  const vlTrang = vatLieu(T, 0xfef9eb, { nham: 0.7 });
+  const hinhTrang = new T.BoxGeometry(1.18, 0.03, 1.48);
+  hinhTrang.translate(0.59, 0, 0);
+  const meshTrang = new T.InstancedMesh(hinhTrang, vlTrang, trangBay.length * 2);
+  meshTrang.frustumCulled = false;
+  nhom.add(meshTrang);
+
+  const objTrang = new T.Object3D();
+  const capNhatTrang = (t) => {
+    for (let i = 0; i < trangBay.length; i++) {
+      const p = trangBay[i];
+      objTrang.position.set(p.x, p.y, p.z);
+      objTrang.rotation.set(0, p.ry, 0.42 + Math.sin(t * 3.2 + p.pha) * 0.48, "YXZ");
+      objTrang.updateMatrix();
+      meshTrang.setMatrixAt(i * 2, objTrang.matrix);
+
+      objTrang.rotation.set(0, p.ry, 2.65 + Math.cos(t * 2.7 + p.pha) * 0.42, "YXZ");
+      objTrang.updateMatrix();
+      meshTrang.setMatrixAt(i * 2 + 1, objTrang.matrix);
+    }
+    meshTrang.instanceMatrix.needsUpdate = true;
+  };
+  capNhatTrang(0);
 
   const hatGiay = taoHat(ivtx, {
     so: 14,
@@ -132,11 +146,7 @@ export function dungThapSach(ivtx, nhom) {
   let gio = 0;
   dangKy("ACC", (dt) => {
     gio += dt;
-    for (let i = 0; i < trangBay.length; i++) {
-      const p = trangBay[i];
-      p.la1.rotation.z = 0.42 + Math.sin(gio * 3.2 + p.pha) * 0.48;
-      p.la2.rotation.z = 2.65 + Math.cos(gio * 2.7 + p.pha) * 0.42;
-    }
+    capNhatTrang(gio);
     hatGiay.capNhat(dt);
   }, { nang: true });
 }
