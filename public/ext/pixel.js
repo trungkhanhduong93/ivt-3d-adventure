@@ -75,13 +75,30 @@ window.IVTX?.ready((ivtx) => {
     shader.fragmentShader = `${def}${vary}uniform float uTime;\nuniform float uSmooth;\nfloat _pxBayer4(vec2 p) {\n  vec2 c = floor(mod(p, 4.0));\n  float lx = mod(c.x, 2.0), ly = mod(c.y, 2.0);\n  float hx = floor(c.x * 0.5), hy = floor(c.y * 0.5);\n  return (4.0 * (2.0 * abs(lx - ly) + ly) + (2.0 * abs(hx - hy) + hy) + 0.5) / 16.0;\n}\n` + shader.fragmentShader.replace(
       "#include <opaque_fragment>",
       `#ifdef PIXEL_WATER
-        { vec2 _wp = floor(vPxWorld.xz * 3.0) / 3.0;
-          float _wv = 0.5 * (sin(_wp.x * 2.2 + _wp.y * 1.4 - uTime * 2.0) + sin(_wp.x * -1.7 + _wp.y * 2.3 - uTime * 1.4));
-          outgoingLight *= mix(vec3(0.74, 0.86, 1.02), vec3(1.12, 1.22, 1.28), smoothstep(-0.35, 0.45, _wv));
-          if (vPxWorld.y > 0.0) {
-            float _sp = fract(sin(dot(_wp, vec2(12.9898, 78.233)) + floor(uTime * 4.0) * 0.37) * 43758.5453);
-            outgoingLight += vec3(0.60, 0.76, 0.82) * (step(0.945, _sp) * step(0.18, _wv));
-          } }
+        if (vPxWorld.y > 0.0) {
+          vec2 _wp = floor(vPxWorld.xz * 6.0) / 6.0;
+          float _shore = (vPxWorld.x > 0.0)
+            ? min(max(_wp.x - 4.0, 0.0), max(10.0 - _wp.x, 0.0))
+            : max(4.6 - length(_wp - vec2(-38.0, -11.0)), 0.0);
+          float _sd = _shore + 0.08 * sin(_wp.y * 2.4 + _wp.x * 1.7 + uTime * 2.2);
+          outgoingLight *= mix(vec3(0.98, 1.08, 1.12), vec3(0.76, 0.94, 1.06), smoothstep(0.25, 1.1, _shore));
+          float _fh = fract(sin(dot(_wp, vec2(41.3, 97.7))) * 43758.5453);
+          float _foam = step(_sd, 0.24) + step(_sd, 0.42) * step(0.62, _fh) * 0.6;
+          outgoingLight = mix(outgoingLight, vec3(0.86, 0.96, 1.0), clamp(_foam, 0.0, 0.85));
+          if (_shore > 0.35) {
+            float _rz = floor((vPxWorld.z - uTime * 0.45) * 6.0);
+            float _rh = fract(sin(_rz * 78.233) * 43758.5453);
+            float _rx = vPxWorld.x * 1.35 + _rh * 5.0 + sin(uTime * 1.1 + _rz * 0.7) * 0.25;
+            float _seg = floor(_rx);
+            float _inS = fract(_rx);
+            float _sh = fract(sin(dot(vec2(_seg, _rz), vec2(12.9898, 78.233))) * 43758.5453);
+            float _on = step(0.66, fract(_rz * 0.31 + _rh)) * step(0.76, _sh) * step(0.28, _inS) * step(_inS, 0.72);
+            float _tw = 0.45 + 0.55 * step(0.45, sin(uTime * 4.0 + _sh * 19.0));
+            float _gl = step(0.86, fract(sin(dot(floor(vPxWorld.xz * 6.0), vec2(19.1, 53.7)) + floor(uTime * 3.0) * 0.41) * 43758.5453));
+            outgoingLight += vec3(0.42, 0.56, 0.62) * (_on * _tw) + vec3(0.32, 0.38, 0.42) * (_on * _gl);
+          }
+          outgoingLight = min(outgoingLight, vec3(0.98));
+        }
       #endif
       #ifdef PIXEL_GROUND
         if (uSmooth > 0.5) {
@@ -102,7 +119,13 @@ window.IVTX?.ready((ivtx) => {
       { float l = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);
         if (l > 0.0) {
           float s = pow(l, 1.0 / 2.2);
-          float d = (uSmooth > 0.5) ? (_pxBayer4(gl_FragCoord.xy) - 0.5) * (0.55 / 6.0) : 0.0;
+          float d = 0.0;
+          #if !defined(PIXEL_GROUND) && !defined(PIXEL_WATER)
+            if (uSmooth > 0.5) {
+              float _band = 1.0 - smoothstep(0.025, 0.065, abs(fract(s * 6.0) - 0.5));
+              d = (_pxBayer4(gl_FragCoord.xy) - 0.5) * (0.28 / 6.0) * _band;
+            }
+          #endif
           float q = max(floor((s + d) * 6.0 + 0.5) / 6.0, 0.0);
           outgoingLight *= pow(q, 2.2) / l;
         } }
