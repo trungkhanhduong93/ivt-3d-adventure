@@ -770,8 +770,8 @@ body.ivtx-overlay-open #interact {
 
 /* Hộp bắt thú 2 cột (#dialog.co-quai) */
 #dialog.co-quai[open] {
-  width: min(920px, calc(100vw - 28px)) !important;
-  max-width: 920px !important;
+  width: min(1200px, calc(100vw - 28px)) !important;
+  max-width: 1200px !important;
   max-height: calc(100dvh - 24px) !important;
   padding: 24px 26px !important;
   display: grid;
@@ -818,15 +818,18 @@ body.ivtx-overlay-open #interact {
 #dialog.co-quai .quai-san {
   position: relative;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 260px;
   width: 100%;
   border-radius: 14px;
   overflow: hidden;
   background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.9), rgba(196, 221, 210, 0.55));
 }
 
+/* Canvas nằm tuyệt đối: cỡ canvas không đẩy cỡ khung, tránh khung tự phình dần */
 #dialog.co-quai .quai-canvas {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }

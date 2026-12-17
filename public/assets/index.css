@@ -2014,13 +2014,13 @@ dialog h2 {
 
 
 
-/* Graphics 3-Column Grid */
+/* Graphics 2-Column Grid */
 
 .perf-cards-grid {
 
   display: grid;
 
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   gap: 10px;
 

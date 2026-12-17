@@ -34,6 +34,10 @@ export function dungThanThu(T, ma) {
   const hop = new T.Box3().setFromObject(goc);
   goc.userData.cao = hop.max.y; // tren-dao.js phong co theo hang
   goc.userData.ngang = Math.max(hop.max.x - hop.min.x, hop.max.z - hop.min.z);
+  // Hạng A, S, trùm: vòng sáng xoay chậm một nửa cho đỡ rối mắt
+  if (mau.hang === "A" || mau.hang === "S" || mau.hang === "TRUM") {
+    for (const d of dsDong) if (d.kieu === "xoayY" || d.kieu === "xoayZ") d.tocDo = (d.tocDo ?? 1.5) * 0.5;
+  }
   if (mau.hang !== "S" && mau.hang !== "TRUM") return dongGoiThu(T, goc, dsDong, boVL);
   // Hang S, trum: gan hieu ung nang luong theo he, co theo khung than
   const H = Math.max(1, hop.max.y);
@@ -42,11 +46,13 @@ export function dungThanThu(T, ma) {
   nangLuong.name = "nang_luong";
   goc.add(nangLuong);
   const dsHam = themNangLuong(T, nangLuong, { he: mau.nt, cap: mau.hang, H, R });
+  // Giảm năng lượng: mờ còn 60%, xoay chậm một nửa
+  nangLuong.traverse((o) => { if (o.material) o.material.opacity *= 0.6; });
   dongGoiThu(T, goc, dsDong, boVL);
   const capNhatGoc = goc.userData.capNhat;
   goc.userData.capNhat = (t = 0) => {
     capNhatGoc(t);
-    for (const f of dsHam) f(t);
+    for (const f of dsHam) f(t * 0.5);
   };
   return goc;
 }
