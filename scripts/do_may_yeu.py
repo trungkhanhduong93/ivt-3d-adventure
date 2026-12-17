@@ -7,6 +7,7 @@ Chạy:
 import argparse
 import json
 from pathlib import Path
+import statistics
 import subprocess
 import sys
 
@@ -54,6 +55,37 @@ DO_KHUNG = """async (ms) => {
   d.sort((a, b) => a - b);
   const q = (p) => +d[Math.min(d.length - 1, Math.floor(d.length * p))].toFixed(1);
   return {fps: Math.round(1000 * d.length / tong), p50: q(0.5), p95: q(0.95), max: +d.at(-1).toFixed(1), tb: +(tong / d.length).toFixed(2)};
+}"""
+
+# Đo riêng thời gian khung trung bình cho --boc, lọc bỏ khung khựng (> max(100, 2.5*p50)) và cắt 10% hai đầu nếu đủ mẫu
+DO_KHUNG_BOC = """async (ms) => {
+  const d = []; let t0 = performance.now(), last = t0;
+  await new Promise((r) => {
+    const f = () => { const now = performance.now(); d.push(now - last); last = now;
+      if (now - t0 < ms) requestAnimationFrame(f); else r(); };
+    requestAnimationFrame(f);
+  });
+  d.shift(); if (!d.length) return {tb: 0, bo_khung: 0, n: 0};
+  const s = [...d].sort((a, b) => a - b);
+  const p50 = s[Math.floor(s.length / 2)];
+  const nguong = Math.max(100, p50 * 2.5);
+  const loc = d.filter((x) => x <= nguong);
+  const dung = loc.length ? [...loc].sort((a, b) => a - b) : s;
+  const cat = dung.length >= 10 ? Math.floor(dung.length / 10) : 0;
+  const lay = dung.slice(cat, dung.length - cat);
+  const tong = lay.reduce((a, b) => a + b, 0);
+  return {tb: +(tong / lay.length).toFixed(3), bo_khung: d.length - loc.length, n: lay.length};
+}"""
+
+CARD_DO_HOA = """() => {
+  const gl = IVTX.renderer?.getContext?.() || (() => {
+    const cs = [...document.querySelectorAll('canvas')];
+    const cv = cs.sort((a, b) => (b.clientWidth * b.clientHeight) - (a.clientWidth * a.clientHeight))[0];
+    return cv && (cv.getContext('webgl2') || cv.getContext('webgl'));
+  })();
+  if (!gl) return 'khong_co_webgl';
+  const ext = gl.getExtension('WEBGL_debug_renderer_info');
+  return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
 }"""
 
 THONG_TIN = """() => {
@@ -122,6 +154,7 @@ TOP_CON = """() => {
 
 
 def doi_raf(pg):
+    pg.wait_for_timeout(400)
     pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
 
 
@@ -145,34 +178,122 @@ def do_thuong(pg, ten_hs):
     return kq
 
 
-def do_boc(pg, ten_hs):
+def ghi_bang_ho_so(duong_dan, ten_hs, card, so_vong, dao_kq):
+    p = Path(duong_dan)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    dong = [f"\n## Hồ sơ `{ten_hs}` (vòng={so_vong})\n", f"- Card đồ họa: `{card}`\n"]
+    for ten, d in dao_kq.items():
+        dong.append(f"\n### {ten_hs} — Đảo {ten}\n")
+        dong.append("| Nhóm | Số vật | Trung vị tiết kiệm (ms) | Khoảng min–max (ms) | % so với tb_bat | tb_bat trung vị (ms) |\n")
+        dong.append("|---|---:|---:|---:|---:|---:|\n")
+        ds_nhom = sorted(
+            d["nhom"].items(),
+            key=lambda kv: (kv[1]["so_vat"] > 0, kv[1].get("trung_vi_chenh", -1e9)),
+            reverse=True,
+        )
+        for nhom, v in ds_nhom:
+            if v["so_vat"] == 0:
+                dong.append(f"| {nhom} | 0 | 0.00 | - | 0.0% | - |\n")
+            else:
+                dong.append(
+                    f"| {nhom} | {v['so_vat']} | {v['trung_vi_chenh']:+.2f} | "
+                    f"[{v['min_chenh']:+.2f}, {v['max_chenh']:+.2f}] | "
+                    f"{v['phan_tram']:+.1f}% | {v['trung_vi_bat']:.2f} |\n"
+                )
+        tg5 = ", ".join(f"{r['ten']}{r['pos']} ({r['tg']} tg / {r['luoi']} lưới)" for r in d["top_tg"][:5])
+        luoi5 = ", ".join(f"{r['ten']}{r['pos']} ({r['luoi']} lưới / {r['tg']} tg)" for r in d["top_luoi"][:5])
+        dong.append(f"\n- Top 5 tam giác: {tg5}\n")
+        dong.append(f"- Top 5 lưới: {luoi5}\n")
+    with p.open("a", encoding="utf-8") as f:
+        f.writelines(dong)
+
+
+def do_boc(pg, ten_hs, so_vong=5):
+    card = pg.evaluate(CARD_DO_HOA)
+    print(f"[{ten_hs}] card: {card}")
     kq = {}
     for ten, (x, z) in DAO.items():
         pg.evaluate("([x, z]) => IVTX.teleport(x, z)", [x, z])
-        pg.wait_for_timeout(3000)
-        goc = pg.evaluate(DO_KHUNG, 1500)["tb"]
-        nhom_kq, chuoi = {}, []
+        pg.wait_for_timeout(5000)
+        ds_chenh = {nhom: [] for nhom in NHOM_BOC}
+        ds_bat = {nhom: [] for nhom in NHOM_BOC}
+        so_vat = {nhom: None for nhom in NHOM_BOC}
+        bo_khung = {nhom: 0 for nhom in NHOM_BOC}
+        for vong in range(so_vong):
+            for nhom in NHOM_BOC:
+                if so_vat[nhom] == 0:
+                    continue
+                if vong % 2 == 0:
+                    r_bat = pg.evaluate(DO_KHUNG_BOC, 1000)
+                    dem = pg.evaluate(TAT_NHOM, nhom)
+                    so_vat[nhom] = dem
+                    if dem == 0:
+                        pg.evaluate(BAT_LAI)
+                        continue
+                    try:
+                        doi_raf(pg)
+                        r_tat = pg.evaluate(DO_KHUNG_BOC, 1000)
+                    finally:
+                        pg.evaluate(BAT_LAI)
+                        doi_raf(pg)
+                else:
+                    dem = pg.evaluate(TAT_NHOM, nhom)
+                    so_vat[nhom] = dem
+                    if dem == 0:
+                        pg.evaluate(BAT_LAI)
+                        continue
+                    try:
+                        doi_raf(pg)
+                        r_tat = pg.evaluate(DO_KHUNG_BOC, 1000)
+                    finally:
+                        pg.evaluate(BAT_LAI)
+                        doi_raf(pg)
+                    r_bat = pg.evaluate(DO_KHUNG_BOC, 1000)
+                ds_bat[nhom].append(r_bat["tb"])
+                ds_chenh[nhom].append(round(r_bat["tb"] - r_tat["tb"], 3))
+                bo_khung[nhom] += r_bat["bo_khung"] + r_tat["bo_khung"]
+
+        nhom_kq = {}
         for nhom in NHOM_BOC:
-            dem = pg.evaluate(TAT_NHOM, nhom)
-            if dem == 0:
+            dem = so_vat[nhom] or 0
+            if dem == 0 or not ds_chenh[nhom]:
                 nhom_kq[nhom] = {"so_vat": 0}
-                chuoi.append(f"{nhom}: 0 vật")
                 continue
-            try:
-                doi_raf(pg)
-                tb = pg.evaluate(DO_KHUNG, 1500)["tb"]
-            finally:
-                pg.evaluate(BAT_LAI)
-                doi_raf(pg)
-            chenh = round(goc - tb, 2)
-            nhom_kq[nhom] = {"so_vat": dem, "tb_ms": tb, "giam_ms": chenh}
-            chuoi.append(f"{nhom}({dem}): {tb}ms ({chenh:+.2f}ms)")
+            med = round(statistics.median(ds_chenh[nhom]), 2)
+            mn = round(min(ds_chenh[nhom]), 2)
+            mx = round(max(ds_chenh[nhom]), 2)
+            med_bat = round(statistics.median(ds_bat[nhom]), 2)
+            pct = round(100 * med / med_bat, 1) if med_bat else 0.0
+            nhom_kq[nhom] = {
+                "so_vat": dem,
+                "trung_vi_chenh": med,
+                "min_chenh": mn,
+                "max_chenh": mx,
+                "trung_vi_bat": med_bat,
+                "phan_tram": pct,
+                "chenh_vong": ds_chenh[nhom],
+                "bo_khung": bo_khung[nhom],
+            }
+
+        ds_in = sorted(
+            nhom_kq.items(),
+            key=lambda kv: (kv[1]["so_vat"] > 0, kv[1].get("trung_vi_chenh", -1e9)),
+            reverse=True,
+        )
+        chuoi = []
+        for nhom, v in ds_in:
+            if v["so_vat"] == 0:
+                chuoi.append(f"{nhom}: 0 vật")
+            else:
+                bo = f" (bỏ {v['bo_khung']}kh>100ms)" if v["bo_khung"] else ""
+                chuoi.append(f"{nhom}({v['so_vat']}): {v['trung_vi_chenh']:+.2f}ms [min {v['min_chenh']:+.2f} max {v['max_chenh']:+.2f}]{bo}")
+
         top = pg.evaluate(TOP_CON)
-        kq[ten] = {"goc_ms": goc, "nhom": nhom_kq, **top}
-        print(f"[{ten_hs}] {ten:4} goc {goc}ms | " + " | ".join(chuoi))
-        print("  top10 tam giac: " + ", ".join(f"{r['ten']}{r['pos']}({r['tg']}tg/{r['luoi']}l)" for r in top["top_tg"]))
-        print("  top10 luoi:     " + ", ".join(f"{r['ten']}{r['pos']}({r['luoi']}l/{r['tg']}tg)" for r in top["top_luoi"]))
-    return kq
+        kq[ten] = {"nhom": nhom_kq, **top}
+        print(f"[{ten_hs}] {ten:4} | " + " | ".join(chuoi))
+        print("  top5 tam giac: " + ", ".join(f"{r['ten']}{r['pos']}({r['tg']}tg/{r['luoi']}l)" for r in top["top_tg"][:5]))
+        print("  top5 luoi:     " + ", ".join(f"{r['ten']}{r['pos']}({r['luoi']}l/{r['tg']}tg)" for r in top["top_luoi"][:5]))
+    return kq, card
 
 
 def main():
@@ -180,6 +301,8 @@ def main():
     ap.add_argument("--ho-so", choices=list(HO_SO))
     ap.add_argument("--json")
     ap.add_argument("--boc", action="store_true")
+    ap.add_argument("--vong", type=int, default=5)
+    ap.add_argument("--bang")
     args = ap.parse_args()
 
     ds_hs = [args.ho_so] if args.ho_so else list(HO_SO)
@@ -209,8 +332,14 @@ def main():
                         k.enter_game(pg)
                         pg.evaluate(MO_KHOA_CANH)
                         pg.context.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": hs["cpu"]})
-                        dao_kq = do_boc(pg, ten_hs) if args.boc else do_thuong(pg, ten_hs)
-                        ket_qua[ten_hs] = {"dao": dao_kq, "pageerror": loi_trang}
+                        if args.boc:
+                            dao_kq, card = do_boc(pg, ten_hs, args.vong)
+                            ket_qua[ten_hs] = {"card": card, "dao": dao_kq, "pageerror": loi_trang}
+                            if args.bang:
+                                ghi_bang_ho_so(args.bang, ten_hs, card, args.vong, dao_kq)
+                        else:
+                            dao_kq = do_thuong(pg, ten_hs)
+                            ket_qua[ten_hs] = {"dao": dao_kq, "pageerror": loi_trang}
                         if loi_trang:
                             print(f"[{ten_hs}] pageerror ({len(loi_trang)}): {loi_trang[0][:200]}")
                     finally:
