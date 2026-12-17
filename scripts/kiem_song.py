@@ -99,8 +99,7 @@ def milo(pg):
     return ra + ([f"tra loi Milo xong cau van {so}/6"] if so != 6 else [])
 
 
-npx = "npx.cmd" if sys.platform == "win32" else "npx"
-proc = subprocess.Popen([npx, "vite", "--port", str(CONG), "--strictPort"], cwd=str(k.ROOT),
+proc = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--port", str(CONG), "--strictPort"], cwd=str(k.ROOT),
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 loi = []
 try:

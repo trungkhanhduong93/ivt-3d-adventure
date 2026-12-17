@@ -28,8 +28,7 @@ SAU_DICH = """async ([x, z]) => { window.__cb.length = 0; IVTX.teleport(x, z);
   await new Promise((r) => setTimeout(r, 1200));
   const cb = window.__cb.splice(0); return cb.length ? +Math.max(...cb).toFixed(1) : 0; }"""
 
-npx = "npx.cmd" if sys.platform == "win32" else "npx"
-proc = subprocess.Popen([npx, "vite", "--port", str(CONG), "--strictPort"], cwd=str(k.ROOT),
+proc = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--port", str(CONG), "--strictPort"], cwd=str(k.ROOT),
                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 loi = []
 try:

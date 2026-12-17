@@ -678,9 +678,8 @@ def ca6_old_game_quest(browser) -> tuple[bool, str]:
 
 def main() -> int:
     run_build()
-    npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
     proc = subprocess.Popen(
-        [npx_cmd, "vite", "preview", "--port", str(PORT), "--strictPort"],
+        ["node", "node_modules/vite/bin/vite.js", "preview", "--port", str(PORT), "--strictPort"],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT,

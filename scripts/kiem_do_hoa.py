@@ -284,10 +284,9 @@ def main() -> int:
 
     dao_list = [args.dao] if args.dao else list(TARGETS.keys())
     base_url = f"http://127.0.0.1:{args.port}"
-    npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
 
     proc = subprocess.Popen(
-        [npx_cmd, "vite", "--port", str(args.port), "--strictPort"],
+        ["node", "node_modules/vite/bin/vite.js", "--port", str(args.port), "--strictPort"],
         cwd=str(ROOT),
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,

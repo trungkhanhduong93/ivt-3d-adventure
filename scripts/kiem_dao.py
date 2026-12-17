@@ -150,9 +150,8 @@ def check_mobile_fps(browser) -> None:
 
 
 def main() -> int:
-    npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
     proc = subprocess.Popen(
-        [npx_cmd, "vite", "--port", str(PORT), "--strictPort"],
+        ["node", "node_modules/vite/bin/vite.js", "--port", str(PORT), "--strictPort"],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.STDOUT,
