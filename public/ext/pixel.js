@@ -2,6 +2,8 @@
 // Độ phân giải thấp nằm ở tranPr() trong assets/index.js; file này lo phần phóng to giữ ô vuông và tô màu thành từng nấc.
 const canvas = document.getElementById("world");
 if (canvas) canvas.style.imageRendering = "pixelated";
+// Giao diện pixel (CSS) chỉ áp dưới html.pixel
+document.documentElement.classList.add("pixel");
 
 window.IVTX?.ready((ivtx) => {
   const VL = ivtx.THREE.MeshStandardMaterial;
