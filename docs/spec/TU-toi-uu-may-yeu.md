@@ -25,11 +25,18 @@ HIỆN TRẠNG
 - Thư mục public/ext/quai/glb nặng 13 MB. Trum bảo giữ lại, không xóa.
 
 CÒN NỢ TỪ PHIÊN TRƯỚC, làm trước tiên
-- Nhánh trungkhanhduong93/game-zuize có commit chưa push: sửa màn thi không mở khi mạng chậm (public/ext/de.js),
-  sửa 5 bộ kiểm tắt sạch server thử sau khi chạy (cong_noi, dao, man_hinh, tong, tram).
-- npm run build rồi chạy lần lượt đủ 10 bộ, riêng man_hinh chạy 3 lần. Trum đã cho phép: xanh hết thì push lên main.
-- man_hinh từng lúc xanh lúc đỏ. Một lần bắt được là do server thử tắt giữa chừng. Chưa chứng minh được cách sửa đã hết hẳn.
-- Cổng 4179, 4181, 4199 còn server thử cũ. Hỏi Trum trước khi tắt. Khởi động lại máy thì tự hết.
+- Mọi commit tới 4648251 đã lên main. Lần chạy đủ bộ trên 3aeb2e9 (17/12/2026) còn 4 bộ đỏ, đều có từ trước:
+  - canh: lúc xanh lúc đỏ. Lỗi hay gặp: "Bi ket di chuyen sau khi bo qua canh len dao: moved=0.000" (ca 4),
+    "Phat lan hai van chay canh" (ca 1). Bản c65d25d cũng đỏ 1/7 lần. Commit 4648251 báo đã hết kẹt,
+    chạy canh 5 lần liền để xác nhận.
+  - tong 4/6: ca 2 (sang ACC qua cầu) và ca 4 (Tổng đài PMKT hotline) hết giờ chờ 5 giây.
+    Tìm xem game chậm thật hay bộ kiểm chờ thiếu. Commit 927d652 đổi luật mở cầu, có thể phải sửa kịch bản ca 2.
+  - do_hoa --kiem: đảo IVT trên điện thoại 48.4–49.6 fps, ngưỡng 50. Lúc PMKT đỏ (44.1), lúc xanh.
+  - muot: có lần khựng sau khi dịch shader 150–357 ms, ngưỡng 120 (IVT, ACC).
+- Việc tối ưu dưới đây phải làm cho 3 bộ do_hoa, muot, tong xanh bền, không hạ ngưỡng.
+- Mỗi lúc chỉ một phiên chạy bộ kiểm. Hai phiên chạy cùng lúc dùng chung cổng, đá server của nhau, ra đỏ giả
+  (trang tự tải lại, "Vite server did not start"). Trước khi chạy, xem có python kiem_* nào đang chạy không.
+- Bộ nào đỏ: chạy lại trên bản gốc (git worktree add --detach ở commit trước) để biết lỗi mới hay cũ.
 
 VIỆC LÀM, theo thứ tự
 1. Đo trước khi sửa. Viết scripts/do_may_yeu.py chạy 3 hồ sơ: máy khỏe; máy yếu (CPU chậm 4 lần qua CDP);
