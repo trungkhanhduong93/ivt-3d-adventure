@@ -3,6 +3,10 @@
 Nguồn (chỉ đọc): ngày học, hỏi nhanh, hotline lấy từ site/public/<pm>.json (bản trang đang chạy);
 câu thi viết lấy từ noi-dung/<pm>.json mục thi_viet (trang chép vào db de-thi từ đây).
 Chạy: python scripts/chep_de.py [thư mục _dao-tao-ky-thuat]
+
+CẢNH BÁO: de.json đã sửa tay ngày 18/12/2026 theo docs/ra-soat-cau-hoi-2026-12-18.md (bỏ câu trùng,
+ẩn 3 câu HKD lợi nhuận, tách ACC-TV-13/14, chuyển câu PMKT sang đúng chủ đề). Chép lại sẽ mất các sửa đó,
+và mã câu đánh theo thứ tự sẽ lệch dap-an-sai/*.json cùng tiến độ người chơi đã lưu.
 """
 import json, sys, datetime, pathlib
 
