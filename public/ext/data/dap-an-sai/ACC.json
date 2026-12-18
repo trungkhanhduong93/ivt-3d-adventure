@@ -39,11 +39,6 @@
     "Thẻ kho không có trong menu Báo cáo. Muốn mở Thẻ kho, vào Danh mục > Hàng hoá, mở chi tiết mặt hàng rồi chuyển sang tab Trạng thái để xem chi tiết từng lần xuất nhập tồn.",
     "Thẻ kho chỉ xem được khi vào màn Kiểm kê kho rồi bấm vào từng dòng hàng hoá đã lưu phiếu kiểm kê, hoặc mở trực tiếp trên ứng dụng FABi Manager ở tab Bán hàng POS."
   ],
-  "ACC-TV-09": [
-    "Nhóm 1 (dưới 1 tỷ/năm) dùng S2a-HKD. Từ Nhóm 2 chọn Theo doanh thu dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 2 chọn Theo lợi nhuận, Nhóm 3, Nhóm 4 chỉ dùng 2 sổ S2b-HKD và S2c-HKD ngay trên gói Standard.",
-    "Nhóm 1 và Nhóm 2 đều dùng chung sổ S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 3 dùng S2a-HKD theo doanh thu, còn riêng Nhóm 4 mới dùng bộ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD (mở sẵn trên gói Standard).",
-    "Nhóm 1 (dưới 1 tỷ/năm) dùng sổ S1-DNSN theo TT58/2026. Nhóm 2 chọn Theo doanh thu dùng cả S1a-HKD và S2a-HKD. Nhóm 3 và Nhóm 4 dùng duy nhất sổ S2e-HKD để tổng hợp doanh thu và chi phí kinh doanh."
-  ],
   "ACC-TV-10": [
     "Thuế GTGT = Doanh thu tính thuế x 1,5%. Thuế TNCN = Doanh thu tính thuế x 3% (không áp dụng mức giảm trừ 1.000.000.000 đ). Kỳ kê khai của Nhóm 2 là theo Tháng theo mẫu TT50/2026.",
     "Thuế GTGT = (Doanh thu tính thuế - Giảm trừ 1.000.000.000 đ) x 3%. Thuế TNCN = Doanh thu tính thuế x 1,5%. Kỳ kê khai của Nhóm 2 là theo Năm (mẫu TT50/2026 cho cả 4 quý).",
@@ -60,9 +55,9 @@
     "Chế độ kế toán TT99/2025 và TT133/2016 có từ gói Plus; công thức chế biến và thêm nhiều kho cho một cửa hàng chỉ có ở gói Pro."
   ],
   "ACC-HN-10-01": [
-    "Cả hai nút đều nằm trong mục Cấu hình kế toán ở góc phải ứng dụng FABi Manager. Nếu chưa thấy là do tài khoản chưa bật quyền Thêm đơn vị, cần đăng xuất rồi đăng nhập lại ứng dụng.",
-    "Ứng dụng trên FABi Manager đã có nút Thêm đơn vị kế toán ở màn đầu, nhưng chưa có nút Thêm mới phương thức thanh toán. Muốn thêm phương thức thanh toán phải vào Danh mục > Quỹ tiền tạo thủ công trên web.",
-    "Phương thức thanh toán tự đồng bộ từ POS nên ứng dụng không có nút thêm. Còn Thêm đơn vị kế toán không làm được ở cả web lẫn ứng dụng mà phải gửi yêu cầu sang bộ phận hỗ trợ iPOS tạo giúp."
+    "Ứng dụng chưa có nút này. Phải vào web Danh mục > Quỹ tiền bấm Thêm mới để tạo phương thức thanh toán bằng tay rồi gán cho quỹ.",
+    "Nút Thêm mới bị ẩn do tài khoản chưa được cấp quyền Cấu hình kế toán. Cần nhờ chủ đơn vị cấp quyền rồi đăng xuất, đăng nhập lại ứng dụng.",
+    "Phương thức thanh toán chỉ thêm được sau khi khoá sổ tháng đầu tiên. Trước đó phần mềm dùng tạm phương thức Tiền mặt cho mọi đơn bán."
   ],
   "ACC-HN-10-02": [
     "Phương thức đó đang bị tắt trên máy POS FABi nên phần mềm khoá lại. Phải mở máy POS bật lại phương thức thanh toán rồi bấm Đồng bộ lại thì ô tích ở quỹ mới sẽ sáng lên.",
@@ -236,18 +231,6 @@
       "Vào Danh mục > Cửa hàng bấm Đồng bộ lại để kéo danh sách đối tượng từ máy POS FABi về thay vì thêm mới trên web."
     ]
   },
-  "ACC-HL-07": {
-    "nguyen_nhan": [
-      "Do chưa bấm Khoá sổ tháng cuối quý ở Hệ thống > Khoá sổ nên phần mềm không cho tạo tờ khai thuế 01/CNKD.",
-      "Do trên Báo cáo kết quả kinh doanh chưa có phiếu mua hàng nguyên vật liệu nào được ghi nhận trong kỳ kê khai.",
-      "Do khách chưa bấm Đã nộp CQT cho tờ khai của kỳ trước đó nên phần mềm khoá chức năng Thêm mới tờ khai."
-    ],
-    "huong_xu_ly": [
-      "Vào Hệ thống > Khoá sổ bấm khoá lần lượt tất cả các tháng trong quý cần kê khai rồi quay lại Kê khai thuế bấm Thêm mới để lập tờ khai.",
-      "Vào phân hệ Mua hàng tạo thêm phiếu mua hàng nguyên vật liệu trong kỳ kê khai đó, chạy Tạo xuất kho BH ở Bán hàng POS rồi lập lại tờ khai 01/CNKD.",
-      "Vào Kê khai thuế bấm Tải xuống xml của tờ khai kỳ trước rồi bấm Đã nộp CQT để phần mềm mở khoá nút Thêm mới và cho phép chọn kỳ hiện tại."
-    ]
-  },
   "ACC-HL-08": {
     "nguyen_nhan": [
       "Sau khi bấm Đã nộp CQT, tờ khai cũ tự động bị xoá khỏi hệ thống để tiết kiệm dung lượng lưu trữ.",
@@ -324,11 +307,6 @@
     "Hiển thị đầy đủ cả 4 cột số lượng và 4 cột thành tiền vốn cho Tồn đầu, Nhập, Xuất, Tồn cuối giống hệt gói Plus và Pro.",
     "Chỉ hiển thị cột Nhập và cột Tồn cuối theo số lượng; muốn xem Tồn đầu và Xuất trong kỳ phải mở từng Thẻ kho cộng tay.",
     "Hiển thị cột số lượng và cột đơn giá bình quân gia quyền cuối kỳ, nhưng ẩn cột tổng giá trị tồn kho ở chân bảng."
-  ],
-  "ACC-HN-14-06": [
-    "Có. Trong Báo cáo hiện đủ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD ngay trên gói Standard cho mọi hộ kinh doanh theo lợi nhuận.",
-    "Không có sổ S2b-HKD nhưng phần mềm tự hiển thị sổ S2a-HKD thay thế và ẩn luôn menu Kê khai thuế ở thanh điều hướng bên trái.",
-    "Chỉ hộ kinh doanh Nhóm 2 theo lợi nhuận mới thấy sổ S2b-HKD ở gói Standard, còn Nhóm 3 và Nhóm 4 dùng sổ S1-DNSN theo TT58."
   ],
   "ACC-HN-14-07": [
     "Hiển thị đầy đủ cả Sổ doanh thu S1-DNSN, Sổ chi tiết tiền, Sổ công nợ người bán và Bộ báo cáo tài chính theo TT58/2026.",
@@ -466,13 +444,23 @@
     ]
   },
   "ACC-TV-13": [
-    "Đầu kỳ tháng 12 phải nhập tay lại ở màn Số dư ban đầu cho từng quỹ, công nợ nhà cung cấp và công nợ khách hàng; tồn kho tháng 12 bắt đầu từ 0 tới khi lập phiếu mua mới. Khoản phân bổ tháng 12 phải lập thêm phiếu chi cho mỗi thẻ. Sổ theo quý chỉ lấy số của tháng cuối quý.",
-    "Đầu kỳ tháng 12 chỉ chuyển số dư quỹ tiền mặt, còn quỹ ngân hàng và công nợ về 0 sau khi khoá sổ; tồn kho lấy theo phiếu mua hàng đầu tiên của tháng 12. Thẻ chi phí chỉ phân bổ trong tháng tạo thẻ, sang tháng sau phải tạo thẻ mới. Sổ theo quý lấy trung bình các tháng.",
-    "Đầu kỳ tháng 12 lấy từ số dư FABi gửi về mỗi đầu tháng, không liên quan cuối kỳ tháng 11; tồn kho lấy theo tồn trên máy POS. Tháng 12 không tự có chi phí phân bổ tới khi khoá sổ tháng 11 và bấm Phân bổ lại. Sổ theo quý chỉ xem được sau khi khoá đủ 3 tháng."
+    "Đầu kỳ tháng 12 phải nhập tay lại ở màn Số dư ban đầu cho từng quỹ, công nợ nhà cung cấp và công nợ khách hàng; tồn kho tháng 12 bắt đầu từ 0 tới khi lập phiếu mua mới.",
+    "Đầu kỳ tháng 12 chỉ chuyển số dư quỹ tiền mặt, còn quỹ ngân hàng và công nợ về 0 sau khi khoá sổ; tồn kho lấy theo phiếu mua hàng đầu tiên của tháng 12.",
+    "Đầu kỳ tháng 12 lấy từ số dư FABi gửi về mỗi đầu tháng, không liên quan cuối kỳ tháng 11; tồn kho lấy theo tồn trên máy POS."
   ],
   "ACC-TV-14": [
-    "Thẻ Lãi lỗ lấy tổng thu trừ tổng chi của sổ quỹ. Chi phí trong tháng cộng mọi phiếu chi, kể cả trả nợ nhà cung cấp và chuyển quỹ; bấm một dòng mở Danh mục lý do. Mua hàng chỉ lấy tiền hàng chưa gồm thuế, Công nợ NCC là tổng tiền đã mua; số trên ứng dụng cập nhật sau web một ngày.",
-    "Thẻ Lãi lỗ lấy doanh thu FABi trừ giá vốn theo công thức chế biến. Chi phí trong tháng chỉ gồm chi phí phân bổ, không gồm phiếu chi thường; bấm một dòng mở Báo cáo kết quả kinh doanh. Mua hàng là số phiếu mua đã trả tiền, hao hụt lấy theo máy POS; khối trên ứng dụng không bấm vào được.",
-    "Thẻ Lãi lỗ chỉ hiện sau khi khoá sổ tháng. Chi phí trong tháng gom theo nhà cung cấp, không theo lý do; bấm một dòng mở danh sách nhà cung cấp. Mua hàng gồm cả phiếu chuyển quỹ, Công nợ NCC là số đã trả trong tháng, hao hụt là tồn kho cuối kỳ; số trên ứng dụng khác web vì tính riêng."
+    "Thẻ Lãi lỗ lấy tổng thu trừ tổng chi của sổ quỹ. Chi phí trong tháng cộng mọi phiếu chi, kể cả trả nợ nhà cung cấp và chuyển quỹ; bấm một dòng mở Danh mục lý do.",
+    "Thẻ Lãi lỗ lấy doanh thu FABi trừ giá vốn theo công thức chế biến. Chi phí trong tháng chỉ gồm chi phí phân bổ, không gồm phiếu chi thường; bấm một dòng mở Báo cáo kết quả kinh doanh.",
+    "Thẻ Lãi lỗ chỉ hiện sau khi khoá sổ tháng. Chi phí trong tháng gom theo nhà cung cấp, không theo lý do; bấm một dòng mở danh sách nhà cung cấp."
+  ],
+  "ACC-TV-15": [
+    "Khoản phân bổ tháng 12 phải lập thêm phiếu chi cho mỗi thẻ còn kỳ. Xem sổ theo quý thì số chỉ lấy theo tháng cuối quý.",
+    "Thẻ chi phí chỉ phân bổ trong tháng tạo thẻ, sang tháng sau phải tạo thẻ mới. Xem sổ theo quý thì số lấy trung bình các tháng.",
+    "Tháng 12 không tự có chi phí phân bổ tới khi khoá sổ tháng 11 và bấm Phân bổ lại. Sổ theo quý chỉ xem được sau khi khoá đủ 3 tháng."
+  ],
+  "ACC-TV-16": [
+    "Mua hàng chỉ lấy tiền hàng chưa gồm thuế, Công nợ NCC là tổng tiền đã mua, hao hụt lấy theo phiếu xuất huỷ. Số trên ứng dụng cập nhật sau web một ngày.",
+    "Mua hàng là số phiếu mua đã trả tiền, Công nợ NCC là số đã trả, hao hụt lấy theo máy POS. Khối trên ứng dụng không bấm vào được.",
+    "Mua hàng gồm cả phiếu chuyển quỹ, Công nợ NCC là số đã trả trong tháng, hao hụt là tồn kho cuối kỳ. Số trên ứng dụng khác web vì tính riêng."
   ]
 }

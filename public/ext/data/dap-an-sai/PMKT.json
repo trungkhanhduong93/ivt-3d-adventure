@@ -74,11 +74,6 @@
     "Không cần khai báo trong Danh mục > Danh mục phương thức thanh toán trước. Khi Nhận dữ liệu từ POS, chỉ cần tích ô Thu/Cnợ (Thu/Công nợ) là phần mềm tự tạo mã và tài khoản mới.",
     "Khai báo trước mã phương thức thanh toán và tài khoản trong Tổng hợp > Kết chuyển cuối kỳ. Sau đó chạy Tiện ích > Tạo xuất kho định lượng ngay sau bước Nhận dữ liệu từ POS."
   ],
-  "PMKT-HN-18-01": [
-    "Có. Bạn sửa trực tiếp vào bảng định mức cũ rồi chạy lại Tính giá vốn cuối kỳ là các chứng từ mới tự nhận công thức mới.",
-    "Phải xoá bảng định mức cũ đi rồi nhập lại từ đầu không cần điền ngày hiệu lực, để phần mềm tự áp dụng cho cả tháng.",
-    "Có thể sửa thẳng vào bảng định mức cũ nếu đã chạy Kết chuyển cuối kỳ cho tháng trước, vì chứng từ cũ đã bị khoá."
-  ],
   "PMKT-HN-18-02": [
     "Chạy Bước 2 và Bước 3 cho thành phẩm bán trước, rồi mới chạy ngược lại bán thành phẩm cấp cuối, cấp 2, cấp 1 và cuối cùng là Bước 1.",
     "Chỉ cần chạy Bước 1, Bước 2 và Bước 3 một lần duy nhất cho thành phẩm bán, phần mềm sẽ tự động tính dây chuyền qua mọi cấp bán thành phẩm.",
@@ -214,20 +209,10 @@
     "Hai bước này chạy độc lập theo thứ tự nào cũng cho ra cùng một số liệu lãi lỗ và chi phí trên báo cáo cuối kỳ.",
     "Khi bấm Tổng hợp > Kết chuyển cuối kỳ, phần mềm tự động chạy luôn Tính khấu hao TSCĐ nên không cần chạy riêng."
   ],
-  "PMKT-HN-20-09": [
-    "Mặt hàng kiểm kê ra bằng 0 thì xoá dòng khỏi giao diện kiểm kê; mặt hàng không kiểm kê đến thì giữ nguyên dòng và gõ số lượng bằng 0.",
-    "Cả mặt hàng kiểm kê bằng 0 lẫn mặt hàng không kiểm kê đến đều để trống ô số lượng trên giao diện kiểm kê rồi bấm Lưu.",
-    "Cả hai trường hợp đều phải gõ đúng số lượng đang hiện trên sổ sách để phần mềm không tự sinh phiếu điều chỉnh."
-  ],
   "PMKT-HN-20-10": [
     "Xoá bớt index sẽ làm phần mềm mất khả năng lưu chứng từ mới, làm hỏng liên kết khoá ngoại và tự động bật lại chế độ AUTO_CLOSE trên cả cơ sở dữ liệu model.",
     "Nút thắt lưu phiếu nằm ở tốc độ đọc đĩa và ghi log giao dịch quá chậm, nên kỹ thuật phải tạo thêm thật nhiều index mới vào ban ngày để tăng tốc độ lưu phiếu.",
     "Xoá bớt index chỉ làm chậm bước Kết chuyển cuối kỳ; khi lưu phiếu đơn lẻ nguyên nhân chính là ứng dụng máy trạm 32-bit bị tràn giới hạn bộ nhớ 2.048 MB."
-  ],
-  "PMKT-HN-20-11": [
-    "Có. Chỉ cần nhập cả 2 phần bán thành phẩm trên cùng một chứng từ tại màn hình Nhập mua sơ chế rồi chia tỷ lệ giá vốn.",
-    "Có, miễn là hai phần bán thành phẩm cùng đưa vào một kho chung và chưa chạy bước Tính giá vốn cuối kỳ.",
-    "Không, màn hình Nhập mua sơ chế chỉ dùng khi sơ chế từ 2 loại bán thành phẩm trở lên, không dùng cho 1 loại."
   ],
   "PMKT-HL-01": {
     "nguyen_nhan": [

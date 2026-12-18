@@ -1,0 +1,48 @@
+{
+ "ACC-HN-14-06": {
+  "cau": {
+   "id": "ACC-HN-14-06",
+   "hoi": "Ở gói Standard, hộ kinh doanh Nhóm 3 hoặc Nhóm 2 tính thuế theo lợi nhuận có thấy sổ S2b-HKD trong Báo cáo không?",
+   "dap_an": "Không có. Sổ S2b-HKD ẩn ở gói Standard (chỉ mở từ gói Plus trở lên); các báo cáo kho, thu chi, KQKD và Kê khai thuế vẫn có."
+  },
+  "dap_an_sai": [
+   "Có. Trong Báo cáo hiện đủ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD ngay trên gói Standard cho mọi hộ kinh doanh theo lợi nhuận.",
+   "Không có sổ S2b-HKD nhưng phần mềm tự hiển thị sổ S2a-HKD thay thế và ẩn luôn menu Kê khai thuế ở thanh điều hướng bên trái.",
+   "Chỉ hộ kinh doanh Nhóm 2 theo lợi nhuận mới thấy sổ S2b-HKD ở gói Standard, còn Nhóm 3 và Nhóm 4 dùng sổ S1-DNSN theo TT58."
+  ]
+ },
+ "ACC-TV-09": {
+  "cau": {
+   "id": "ACC-TV-09",
+   "hoi": "Phân biệt các mẫu sổ kế toán theo Thông tư 152/2025/TT-BTC theo từng nhóm hộ kinh doanh và gói phần mềm.",
+   "dap_an": "Nhóm 1 (dưới 1 tỷ/năm) dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Từ Nhóm 2 chọn Theo doanh thu dùng S2a-HKD. Nhóm 2 chọn Theo lợi nhuận, Nhóm 3, Nhóm 4 dùng 4 sổ S2b-HKD đến S2e-HKD (mở từ gói Plus, ẩn ở gói Standard).",
+   "link": "https://iposvni.gitbook.io/accounting/huong-dan/bao-cao/so-sach-tt152"
+  },
+  "dap_an_sai": [
+   "Nhóm 1 (dưới 1 tỷ/năm) dùng S2a-HKD. Từ Nhóm 2 chọn Theo doanh thu dùng S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 2 chọn Theo lợi nhuận, Nhóm 3, Nhóm 4 chỉ dùng 2 sổ S2b-HKD và S2c-HKD ngay trên gói Standard.",
+   "Nhóm 1 và Nhóm 2 đều dùng chung sổ S1a-HKD (Sổ chi tiết doanh thu bán hàng hoá, dịch vụ). Nhóm 3 dùng S2a-HKD theo doanh thu, còn riêng Nhóm 4 mới dùng bộ 4 sổ S2b-HKD, S2c-HKD, S2d-HKD và S2e-HKD (mở sẵn trên gói Standard).",
+   "Nhóm 1 (dưới 1 tỷ/năm) dùng sổ S1-DNSN theo TT58/2026. Nhóm 2 chọn Theo doanh thu dùng cả S1a-HKD và S2a-HKD. Nhóm 3 và Nhóm 4 dùng duy nhất sổ S2e-HKD để tổng hợp doanh thu và chi phí kinh doanh."
+  ]
+ },
+ "ACC-HL-07": {
+  "cau": {
+   "id": "ACC-HL-07",
+   "khach_noi": "Không lập được tờ khai thuế hoặc báo 'Kỳ kê khai trước ngày bắt đầu trong cấu hình kê khai'.",
+   "nguyen_nhan": "Kỳ đang chọn nằm trước Thời gian bắt đầu kê khai. Hoặc khách chọn cách tính thuế theo lợi nhuận/Nhóm 3-4 trên gói Standard.",
+   "huong_xu_ly": "Mở Hệ thống > Thông tin đơn vị kiểm tra Loại hình, Nhóm doanh thu, Phương pháp thuế TNCN và Ngày bắt đầu; chọn lại kỳ từ ngày bắt đầu trở đi hoặc tư vấn gói Plus.",
+   "link": "https://iposvni.gitbook.io/accounting/huong-dan/ke-khai-thue/to-khai"
+  },
+  "dap_an_sai": {
+   "nguyen_nhan": [
+    "Do chưa bấm Khoá sổ tháng cuối quý ở Hệ thống > Khoá sổ nên phần mềm không cho tạo tờ khai thuế 01/CNKD.",
+    "Do trên Báo cáo kết quả kinh doanh chưa có phiếu mua hàng nguyên vật liệu nào được ghi nhận trong kỳ kê khai.",
+    "Do khách chưa bấm Đã nộp CQT cho tờ khai của kỳ trước đó nên phần mềm khoá chức năng Thêm mới tờ khai."
+   ],
+   "huong_xu_ly": [
+    "Vào Hệ thống > Khoá sổ bấm khoá lần lượt tất cả các tháng trong quý cần kê khai rồi quay lại Kê khai thuế bấm Thêm mới để lập tờ khai.",
+    "Vào phân hệ Mua hàng tạo thêm phiếu mua hàng nguyên vật liệu trong kỳ kê khai đó, chạy Tạo xuất kho BH ở Bán hàng POS rồi lập lại tờ khai 01/CNKD.",
+    "Vào Kê khai thuế bấm Tải xuống xml của tờ khai kỳ trước rồi bấm Đã nộp CQT để phần mềm mở khoá nút Thêm mới và cho phép chọn kỳ hiện tại."
+   ]
+  }
+ }
+}

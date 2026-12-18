@@ -60,9 +60,9 @@
     "Dùng để mở khoá dữ liệu các tháng đã chạy lịch khoá sổ và đổi lại giá bán niêm yết trên máy POS. Chỉ lập được cho ngày cuối cùng của tháng hiện tại và không làm ảnh hưởng tới các kỳ Tính giá vốn tháng sau."
   ],
   "IVT-TV-13": [
-    "Thanh toán theo hoá đơn cho phép trả gộp nhiều nhà cung cấp cùng lúc; thanh toán toàn bộ (vo) nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ mới nhất trước.",
-    "Thanh toán theo hoá đơn chỉ dùng khi trả đủ 100% tiền phiếu nhập; thanh toán toàn bộ (vo) chia đều số tiền vừa nhập theo tỷ lệ phần trăm cho toàn bộ hoá đơn đang nợ.",
-    "Thanh toán toàn bộ (vo) cho phép gõ số tiền trả đích danh từng phiếu nhập mua theo ý muốn; thanh toán theo hoá đơn tự trừ một tổng tiền vào phiếu có giá trị lớn nhất."
+    "Thanh toán theo hoá đơn cho phép trả gộp nhiều nhà cung cấp cùng lúc; thanh toán toàn bộ nhập một tổng tiền để hệ thống tự trừ vào các hoá đơn nợ mới nhất trước.",
+    "Thanh toán theo hoá đơn chỉ dùng khi trả đủ 100% tiền phiếu nhập; thanh toán toàn bộ chia đều số tiền vừa nhập theo tỷ lệ phần trăm cho toàn bộ hoá đơn đang nợ.",
+    "Thanh toán toàn bộ cho phép gõ số tiền trả đích danh từng phiếu nhập mua theo ý muốn; thanh toán theo hoá đơn tự trừ một tổng tiền vào phiếu có giá trị lớn nhất."
   ],
   "IVT-TV-14": [
     "Sơ chế gộp nhiều nguyên liệu thành 1 bán thành phẩm, theo dõi qua C03 (Hiệu quả chế biến) và D02 (Giá thành chế biến). Chế biến tách 1 nguyên liệu gốc thành nhiều phần nhỏ hơn, theo dõi qua C01 (Tỷ lệ thu hồi) và C02 (Hiệu quả sơ chế).",
